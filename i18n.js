@@ -17,9 +17,9 @@
     /* nav + chrome */
     "Services": "服務",
     "Products": "產品",
-    "Case Studies": "案例",
+    "Case studies": "案例",
     "Team": "團隊",
-    "Contact Us": "聯絡我們",
+    "Contact us": "聯絡我們",
     "Skip the tour ↓": "略過導覽 ↓",
     "Scroll": "向下捲動",
     "↺ Back to the story": "↺ 回到故事",
@@ -31,28 +31,28 @@
     "Watch ideas ship": "看想法變成產品",
 
     /* the fly-through captions */
-    "The Office": "辦公室",
+    "The office": "辦公室",
     "Welcome to our world": "歡迎來到我們的世界",
     "This is BCT Taipei. Everything you're about to see was designed, built and shipped by our team. The tour takes a minute.":
       "這裡是 BCT 台北。接下來看到的一切，都由我們的團隊設計、開發並上線。導覽只需要一分鐘。",
-    "The Stand-up": "每日站會",
+    "The stand-up": "每日站會",
     "Aligned every morning": "每天早上對齊方向",
     "Fifteen minutes every morning: visible progress, honest blockers, and no surprises in week twelve.":
       "每天早上十五分鐘：進度看得見、卡點說得出，第十二週不會有意外。",
-    "The Work": "我們的作品",
+    "The work": "我們的作品",
     "Projects that ship": "真正上線的專案",
     "Every product in this showcase is live in production. The measure we trust most: clients who come back.":
       "這裡展示的每個產品都在正式環境運行。我們最看重的指標：回頭的客戶。",
-    "The Meeting": "會議室",
+    "The meeting": "會議室",
     "The next seat is yours": "下一個位子是你的",
     "Bring an idea. Scope, design and delivery get worked out at this table, before a single line of code.":
       "帶著想法來。範圍、設計與交付都在這張桌子上談定，然後才開始寫程式。",
-    "The Pantry": "茶水間",
+    "The pantry": "茶水間",
     "Good work, good coffee": "好作品，好咖啡",
     "Pour-over, darts and the Taipei skyline. This is where the team recharges between sprints.":
       "手沖咖啡、飛鏢與台北的天際線。這是團隊在衝刺之間充電的地方。",
-    "The Team": "團隊",
-    "We're BCT Taipei 👋": "我們是 BCT 台北 👋",
+    "The team": "團隊",
+    "We're BCT Taipei 👋": "我們是 BCT\u00A0台北\u00A0👋",
     "The whole team, in one frame. Tell us about your next product, or come build it with us.":
       "全團隊，同一個畫面。告訴我們你的下一個產品，或加入我們一起打造。",
     "↓ Keep scrolling, there's more to explore": "↓ 繼續往下捲，還有更多",
