@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<link href="https://api.fontshare.com/v2/css?f[]=general-sans@300,400,500,600,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,8 +12,8 @@
     /* type scale, padding and gutters follow fitting.html (the case-study reference) */
     :root {
       --bg:     #04050d;
-      --accent: #5cc8ff;
-      --blue:   #0a7bc4;
+      --accent: #7DDBF5;
+      --blue:   #0092D7;
       --dark:   #121212;
       --dim:    rgba(255,255,255,0.55);
     }
@@ -27,7 +27,7 @@
 
     /* ── HERO: miniature platform scene, layered for motion (assets: img/hero/) ── */
 .hero{position:relative;height:100vh;min-height:720px;max-height:1000px;overflow:hidden;background:#f3f4f6;--mx:0;--my:0;color:#121212;
-  --g1:#0a7bc4;--g2:#38c6f4;--g3:#7ee8e0}
+  --g1:#0092D7;--g2:#7DDBF5;--g3:#C2F1FF}
 .hero-stage{position:absolute;inset:0}
 
 /* ── scene: a box with the render's own aspect; every layer is placed in % of it ── */
@@ -54,7 +54,7 @@
   background-position:0 100%;mix-blend-mode:screen;opacity:0}
 /* a ring that leaves the pedestal each time a comet sets off */
 .hub-ring{position:absolute;left:65.1%;top:59.27%;width:8.2%;aspect-ratio:2.6/1;translate:-50% -50%;pointer-events:none;overflow:visible;opacity:0;filter:drop-shadow(0 0 1px rgba(0,170,255,.45))}
-.hub-ring ellipse{fill:url(#ringfill);stroke:#00aaff;stroke-width:.5;vector-effect:non-scaling-stroke}
+.hub-ring ellipse{fill:url(#ringfill);stroke:#0092D7;stroke-width:.5;vector-effect:non-scaling-stroke}
 /* parallax groups: wrappers move, children keep their own animations */
 .px{position:absolute;inset:0}
 .px-back{--d:3px}.px-mid{--d:6px}.px-front{--d:10px}
@@ -63,16 +63,16 @@
 .hero-chip{position:absolute;display:flex;align-items:center;gap:9px;padding:9px 13px 9px 11px;border-radius:12px;
   background:#fff;border:1px solid #eef1f5;
   box-shadow:0 8px 24px rgba(20,40,60,.10);font-size:13px;font-weight:500;color:#1b2430;white-space:nowrap;transform:translate(-50%,-50%)}
-.hero-chip i{width:8px;height:8px;border-radius:50%;background:#0a7bc4;box-shadow:0 0 0 4px rgba(10,123,196,.22)}
+.hero-chip i{width:8px;height:8px;border-radius:50%;background:#0092D7;box-shadow:0 0 0 4px rgba(0,146,215,.22)}
 .hero-chip b{font-weight:600}.hero-chip small{color:#6b7684;font-weight:400;margin-left:-2px}
 .hero-chip small::before{content:"·";margin-right:5px;color:#9aa4b0}
 
 /* ── copy, fade, card ── */
 .hero-fade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(243,244,246,.9) 0%,rgba(243,244,246,.5) 10%,rgba(243,244,246,0) 20%)}
 .hero-copy{position:absolute;left:80px;top:50%;transform:translateY(-62%);z-index:2;max-width:560px}
-.hero-eyebrow{font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#0a7bc4;margin-bottom:22px}
+.hero-eyebrow{font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#0092D7;margin-bottom:22px}
 .hero-title{font-size:40px;font-weight:700;line-height:1.15;letter-spacing:-.02em;color:#121212;margin-bottom:24px;text-shadow:none}
-.hero-title span{display:block;color:#0a7bc4;background:linear-gradient(135deg,#2a9ee0 0%,#0a7bc4 45%,#1b2f6b 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-right:.08em}
+.hero-title span{display:block;color:#0092D7;background:linear-gradient(135deg,#7DDBF5 0%,#0092D7 45%,#052870 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-right:.08em}
 .hero-sub{font-size:16px;line-height:1.6;color:#6d777f;max-width:34ch}
 /* the hero ground fades into a flat band so the card can hang over the hero/section edge with its bottom visible */
 .hero-cardwrap{background:linear-gradient(180deg,#f3f4f6 0%,#f3f4f6 28%,#f8f9fa 60%,#fff 100%);padding:0 80px 104px}
@@ -157,7 +157,7 @@
 .pc:hover .obj img{transform:translateY(-4px) scale(1.02)}
 .pc:first-child .obj img{max-width:72%;max-height:200px;translate:0 22px}   /* the bike sits lower, nearer the card's floor */
 .pc .txt{padding:22px 26px 26px}
-.pc .n{font-size:12px;font-weight:600;letter-spacing:2px;color:#0a7bc4;margin-bottom:10px}
+.pc .n{font-size:12px;font-weight:600;letter-spacing:2px;color:#0092D7;margin-bottom:10px}
 .pc h3{font-size:16px;font-weight:600;line-height:1.3;color:#121212;margin-bottom:6px}
 .pc p{font-size:13.5px;line-height:1.5;color:#666;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
@@ -173,16 +173,16 @@
     .why-cmp .before { clip-path: inset(0 calc(100% - var(--x)) 0 0); }
     .why-rule { position: absolute; top: 2%; bottom: 2%; left: var(--x); border-left: 1px dashed rgba(27,36,48,.35); }
     .why-knob { position: absolute; top: 50%; left: var(--x); width: 44px; height: 44px; translate: -50% -50%; border-radius: 50%; background: #fff; box-shadow: 0 6px 20px rgba(20,40,60,.18); display: grid; place-items: center; outline: none; }
-    .why-knob:focus-visible { box-shadow: 0 0 0 3px rgba(10,123,196,.35), 0 6px 20px rgba(20,40,60,.18); }
+    .why-knob:focus-visible { box-shadow: 0 0 0 3px rgba(0,146,215,.35), 0 6px 20px rgba(20,40,60,.18); }
     .why-knob svg { width: 20px; height: 20px; stroke: #1b2430; stroke-width: 1.6; fill: none; }
     .why-side { position: absolute; top: 2.5%; z-index: 1; padding: 6px 12px; border-radius: 999px; background: #fff; border: 1px solid #eef1f5; box-shadow: 0 4px 14px rgba(20,40,60,.08); font-size: 11px; font-weight: 600; line-height: 1; letter-spacing: .8px; text-transform: uppercase; transition: opacity .3s; }
-    .why-side.b { left: 0; color: #8a96a3; } .why-side.a { right: 0; color: #0a7bc4; }
+    .why-side.b { left: 0; color: #8a96a3; } .why-side.a { right: 0; color: #0092D7; }
     /* what each column is: channels, the middle (changes with the slider), regional ERP */
     .why-labs { position: relative; max-width: 760px; height: 40px; margin: 6px auto 0; }
     .why-lab { position: absolute; top: 0; translate: -50% 0; text-align: center; pointer-events: none; white-space: nowrap; transition: opacity .35s; }
     .why-lab b { display: block; font-size: 11px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; color: #1b2430; }
     .why-lab small { display: block; margin-top: 4px; font-size: 12px; color: #6d777f; }
-    .why-lab.mp b { color: #0a7bc4; }
+    .why-lab.mp b { color: #0092D7; }
     .why-labs .why-lab.m { transition: opacity .2s; } .why-labs .why-lab.p2p { transition-delay: .2s; }   /* one fades out before the other fades in */
     .why-labs .why-lab.mp { opacity: 0; } .why-labs.show-after .why-lab.mp { opacity: 1; transition-delay: .2s; } .why-labs.show-after .why-lab.p2p { opacity: 0; transition-delay: 0s; }
     .why-cmp.glide .before, .why-cmp.glide .why-rule, .why-cmp.glide .why-knob { transition: clip-path 2.6s cubic-bezier(.45,0,.25,1), left 2.6s cubic-bezier(.45,0,.25,1); }
@@ -192,10 +192,10 @@
     .why-lists h3 { display: flex; align-items: baseline; gap: 10px; font-size: 12px; font-weight: 600; letter-spacing: .8px; text-transform: uppercase; color: #8a96a3; margin-bottom: 12px; }
     .why-lists h3 b { font-size: 22px; letter-spacing: -.3px; color: #9aa8b6; }
     .why-lists h3 small { font-size: 12.5px; letter-spacing: 0; text-transform: none; font-weight: 500; color: #6b7684; }
-    .why-lists .a h3, .why-lists .a h3 b { color: #0a7bc4; }
+    .why-lists .a h3, .why-lists .a h3 b { color: #0092D7; }
     .why-lists ul { list-style: none; display: grid; gap: 8px; }
     .why-lists li { font-size: 14px; line-height: 1.5; color: #555; display: flex; gap: 10px; }
-    .why-lists li::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; margin-top: 7px; background: #b7c2cd; } .why-lists .a li::before { background: #0a7bc4; }
+    .why-lists li::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; margin-top: 7px; background: #b7c2cd; } .why-lists .a li::before { background: #0092D7; }
     @media (max-width: 900px) {
       .why { padding: 0 6vw 64px; }
       .why-labs { height: 54px; } .why-lab small { white-space: normal; width: 110px; }
@@ -228,13 +228,13 @@
     .s1-tiers { position: absolute; left: 60px; top: 0; bottom: 0; pointer-events: none; }
     .s1-tiers i { position: absolute; left: 0; border-top: 1px dotted #b9c3ce; }   /* each runs in until it meets the figure */
     .s1-tier { position: absolute; left: 60px; font-size: 11px; font-weight: 600; line-height: 1; letter-spacing: .6px; text-transform: uppercase; color: #1b2430; }
-    .s1-tier.mid { color: #0a7bc4; }
+    .s1-tier.mid { color: #0092D7; }
     .s1-tier small.erp + small.erp { margin-top: 10px; }
     .s1-tier small.erp b { display: block; font-weight: 500; color: #4b5560; }   /* quieter than the ERP heading */
     .s1-tier small { display: block; margin-top: 8px; font-size: 12.5px; line-height: 1.5; font-weight: 400; letter-spacing: 0; text-transform: none; color: #6d777f; }
     /* services: titles only; hovering one opens its line, pushes the rest down and leaves only its slab lit */
     .s1-note { position: absolute; left: 640px; width: 220px; cursor: default; outline: none; }
-    .s1-note .n { display: inline; margin-right: 8px; font-size: 11.5px; font-weight: 600; letter-spacing: 2px; color: #0a7bc4; }
+    .s1-note .n { display: inline; margin-right: 8px; font-size: 11.5px; font-weight: 600; letter-spacing: 2px; color: #0092D7; }
     .s1-note h3 { display: inline; font-size: 16px; font-weight: 600; color: #0a0a12; }
     .s1-note p { position: absolute; left: 0; top: 100%; width: 210px; margin-top: 4px; font-size: 13.5px !important; line-height: 1.5 !important; color: #666; opacity: 0; transform: translateY(-4px); transition: opacity .3s, transform .3s; pointer-events: none; }
     .s1-note.on p { opacity: 1; transform: none; }
@@ -249,8 +249,8 @@
        A · the white-hot seams in the four chevrons breathe together, slowly
        B · particles leave the four lid ports in small bursts (1–3 at a time) and drift up toward the channels, fading as they go */
     .s1-life { position: absolute; inset: 0; pointer-events: none; }
-    .s1-cores i { position: absolute; width: 170px; height: 110px; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,1), rgba(150,230,255,.85) 35%, rgba(56,198,244,.35) 65%, rgba(56,198,244,0)); mix-blend-mode: screen; opacity: 0; }
-    .s1-sparks i { position: absolute; width: var(--s); height: var(--s); translate: -50% -50%; border-radius: 50%; background: #fff; box-shadow: 0 0 5px 1px rgba(56,198,244,.7); opacity: 0; }
+    .s1-cores i { position: absolute; width: 170px; height: 110px; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,1), rgba(150,230,255,.85) 35%, rgba(125,219,245,.35) 65%, rgba(125,219,245,0)); mix-blend-mode: screen; opacity: 0; }
+    .s1-sparks i { position: absolute; width: var(--s); height: var(--s); translate: -50% -50%; border-radius: 50%; background: #fff; box-shadow: 0 0 5px 1px rgba(125,219,245,.7); opacity: 0; }
     @media (prefers-reduced-motion: no-preference) {
       .s1.lived .s1-cores i { animation: s1Core 6s ease-in-out infinite; }
       .s1.lived .s1-sparks i { animation: s1Spark 13s cubic-bezier(.25,.4,.45,1) var(--d) infinite; }
@@ -301,7 +301,7 @@
     .d1-live { position: absolute; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 7px; background: #fff; border: 1px solid #eef1f5; border-radius: 999px; padding: 6px 12px 6px 10px; font-size: 12px; font-weight: 600; color: #1b2430; box-shadow: 0 8px 20px rgba(20,40,60,.1); white-space: nowrap; }
     .d1-live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #2cc08b; box-shadow: 0 0 0 3px rgba(44,192,139,.18); }
     .d1-erp { position: absolute; z-index: 2; transform: translate(-50%, -50%); font-size: 10.5px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; white-space: nowrap; text-shadow: 0 0 6px rgba(255,255,255,.9), 0 0 2px rgba(255,255,255,.9); }
-    .d1-erp.old { color: #5c6672; } .d1-erp.new { color: #0a7bc4; }
+    .d1-erp.old { color: #5c6672; } .d1-erp.new { color: #0092D7; }
     /* the world arc: a half globe over the row; its left foot is legacy ERP, its right foot SAP, and each region sits where its move stands */
     .d1-world { position: relative; margin-top: 120px; }
     .d1-arc { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
@@ -317,12 +317,12 @@
     }
     .d1-pin { position: absolute; left: 0; top: 0; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; z-index: 2; }
     .d1-pin i { position: absolute; inset: 0; border-radius: 50%; background: #c3ccd6; box-shadow: 0 0 0 4px rgba(195,204,214,.35), 0 0 0 1.5px #fff inset; }
-    .d1-pin.sap i { background: #0a7bc4; box-shadow: 0 0 0 4px rgba(10,123,196,.18); }
-    .d1-pin.mid i { background: #38c6f4; box-shadow: 0 0 0 4px rgba(56,198,244,.25); }
+    .d1-pin.sap i { background: #0092D7; box-shadow: 0 0 0 4px rgba(0,146,215,.18); }
+    .d1-pin.mid i { background: #7DDBF5; box-shadow: 0 0 0 4px rgba(125,219,245,.25); }
     .d1-pin b { position: absolute; left: 50%; bottom: calc(100% + 9px); transform: translateX(-50%); font-size: 12px; font-weight: 600; color: #1b2430; background: #fff; border: 1px solid #eef1f5; border-radius: 999px; padding: 4px 10px; box-shadow: 0 6px 16px rgba(20,40,60,.08); white-space: nowrap; }
     .d1-pin b small { font-weight: 500; color: #8a96a3; margin-left: 5px; font-size: 11.5px; }
-    .d1-pin.sap b small { color: #0a7bc4; } .d1-pin.mid b small { color: #2a9ee0; }
-    @keyframes d1ping { 0% { box-shadow: 0 0 0 0 rgba(56,198,244,.55); } 100% { box-shadow: 0 0 0 14px rgba(56,198,244,0); } }
+    .d1-pin.sap b small { color: #0092D7; } .d1-pin.mid b small { color: #7DDBF5; }
+    @keyframes d1ping { 0% { box-shadow: 0 0 0 0 rgba(125,219,245,.55); } 100% { box-shadow: 0 0 0 14px rgba(125,219,245,0); } }
     .d1-world .d1-fig { margin-top: 0; }
     .d1-sub { font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: #aaa; margin: 64px 0 20px; }
     .d1-say { font-size: 24px; font-weight: 600; line-height: 1.35; letter-spacing: -.2px; color: #0a0a12; max-width: 760px; margin: -6px 0 28px; }
@@ -493,7 +493,7 @@
       <img class="L-factory" src="img/hero/factory.webp" alt="">
     </div>
     <div class="px px-mid">
-      <svg width="0" height="0" style="position:absolute"><defs><radialGradient id="ringfill"><stop offset="0" stop-color="#1ea0e6" stop-opacity=".05"/><stop offset=".6" stop-color="#1ea0e6" stop-opacity=".16"/><stop offset=".9" stop-color="#1ea0e6" stop-opacity=".38"/><stop offset="1" stop-color="#1ea0e6" stop-opacity=".2"/></radialGradient></defs></svg>
+      <svg width="0" height="0" style="position:absolute"><defs><radialGradient id="ringfill"><stop offset="0" stop-color="#0092D7" stop-opacity=".05"/><stop offset=".6" stop-color="#0092D7" stop-opacity=".16"/><stop offset=".9" stop-color="#0092D7" stop-opacity=".38"/><stop offset="1" stop-color="#0092D7" stop-opacity=".2"/></radialGradient></defs></svg>
       <svg class="hub-ring" viewBox="0 0 260 100" preserveAspectRatio="none"><ellipse cx="130" cy="50" rx="129" ry="49"/></svg>
       <svg class="hub-ring r2" viewBox="0 0 260 100" preserveAspectRatio="none"><ellipse cx="130" cy="50" rx="129" ry="49"/></svg>
       <svg class="hub-ring r3" viewBox="0 0 260 100" preserveAspectRatio="none"><ellipse cx="130" cy="50" rx="129" ry="49"/></svg>
@@ -626,10 +626,10 @@
       <div class="d1-fig">
         <svg class="d1-arc" viewBox="0 0 1000 403" preserveAspectRatio="none" aria-hidden="true">
           <defs>
-            <!-- grey (legacy ERP) up to US, which is mid-move, blue (SAP) from there on --><linearGradient id="d1g" gradientUnits="userSpaceOnUse" x1="181.8" x2="815"><stop offset="0" stop-color="#9aa8b6"/><stop offset=".45" stop-color="#9aa8b6"/><stop offset=".55" stop-color="#0a7bc4"/><stop offset="1" stop-color="#0a7bc4"/></linearGradient><linearGradient id="d1h" gradientUnits="userSpaceOnUse" x1="181.8" x2="815"><stop offset=".45" stop-color="#fff"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="d1left" maskUnits="userSpaceOnUse" x="0" y="-200" width="1000" height="603"><rect y="-200" width="1000" height="603" fill="url(#d1h)"/></mask><radialGradient id="d1fillg" gradientUnits="userSpaceOnUse" cx="498" cy="316" r="317"><stop offset=".6" stop-color="#eef1f4" stop-opacity="0"/><stop offset="1" stop-color="#e2e7ec" stop-opacity=".85"/></radialGradient>
+            <!-- grey (legacy ERP) up to US, which is mid-move, blue (SAP) from there on --><linearGradient id="d1g" gradientUnits="userSpaceOnUse" x1="181.8" x2="815"><stop offset="0" stop-color="#9aa8b6"/><stop offset=".45" stop-color="#9aa8b6"/><stop offset=".55" stop-color="#0092D7"/><stop offset="1" stop-color="#0092D7"/></linearGradient><linearGradient id="d1h" gradientUnits="userSpaceOnUse" x1="181.8" x2="815"><stop offset=".45" stop-color="#fff"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="d1left" maskUnits="userSpaceOnUse" x="0" y="-200" width="1000" height="603"><rect y="-200" width="1000" height="603" fill="url(#d1h)"/></mask><radialGradient id="d1fillg" gradientUnits="userSpaceOnUse" cx="498" cy="316" r="317"><stop offset=".6" stop-color="#eef1f4" stop-opacity="0"/><stop offset="1" stop-color="#e2e7ec" stop-opacity=".85"/></radialGradient>
             <linearGradient id="d1v" gradientUnits="userSpaceOnUse" x1="0" y1="-13.1" x2="0" y2="235.3"><stop offset="0" stop-color="#fff"/><stop offset=".874" stop-color="#fff" stop-opacity="0"/></linearGradient>
             <mask id="d1m" maskUnits="userSpaceOnUse" x="0" y="-200" width="1000" height="603"><rect y="-200" width="1000" height="603" fill="url(#d1v)"/></mask>
-            <radialGradient id="d1fill" gradientUnits="userSpaceOnUse" cx="498" cy="316" r="317"><stop offset=".6" stop-color="#e6f2fb" stop-opacity="0"/><stop offset="1" stop-color="#d6eaf8" stop-opacity=".75"/></radialGradient>
+            <radialGradient id="d1fill" gradientUnits="userSpaceOnUse" cx="498" cy="316" r="317"><stop offset=".6" stop-color="#E5F6FC" stop-opacity="0"/><stop offset="1" stop-color="#C2F1FF" stop-opacity=".75"/></radialGradient>
             <pattern id="d1dot" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r=".7" fill="#b3c4d4"/></pattern>
             <clipPath id="d1clip"><path class="d1-glass" d="M181.8 315.9 A316.6 329.0 0 1 1 815.0 315.9 A316.6 329.0 0 1 1 181.8 315.9 Z"/></clipPath>
           </defs>

@@ -8,7 +8,7 @@
    1. Tokens            — colors / font stack / gutter from the homepage
    2. Shared header     — #bctnav (clone of the homepage nav; .on-dark variant)
    3. Shared footer     — #bctftr (+ dark variant via body.bct-dark)
-   4. Font unification  — General Sans everywhere (webfont loaded per page)
+   4. Font unification  — Poppins for English, PingFang TC / Noto Sans TC for Chinese
    5. Type scale        — opt-in via body.bct-scale (h1 40 / h2 30 / h3 22 /
                           h4-6 18 / body 16); pages with hand-tuned sizes
                           (fitting) omit the class
@@ -17,8 +17,8 @@
 
 /* ---- 1. Tokens (from the homepage) ---- */
 :root{
-  --bct-blue:#0a7bc4;
-  --bct-blue-deep:#0b5a91;
+  --bct-blue:#0092D7;
+  --bct-blue-deep:#0042B7;
   --bct-ink:#1a1a1a;
   --bct-paper:#f7f4ef;
   --bct-muted:#5d6673;
@@ -27,7 +27,7 @@
   /* running body copy: ONE size per page (see DESIGN.md §4) */
   --bct-body-size:16px;
   --bct-body-lh:1.6;
-  --bct-font:"General Sans",-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,"PingFang TC","Noto Sans TC",sans-serif;
+  --bct-font:"Poppins",-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,"PingFang TC","Noto Sans TC",sans-serif;
   --bct-ease:cubic-bezier(.22,.61,.36,1);
 }
 
@@ -64,7 +64,7 @@
 #bctnav .dropmenu a{color:#3b4552;font-size:13px;font-weight:500;text-align:left;padding:10px 18px;border-radius:12px;white-space:nowrap;text-decoration:none;transition:color .18s var(--bct-ease),background .18s var(--bct-ease)}
 #bctnav .dropmenu a:hover{color:var(--bct-blue-deep);background:rgba(20,40,60,.06)}
 #bctnav .cta{font-size:12.5px;font-weight:700;color:#fff;background:var(--bct-blue);text-decoration:none;padding:7px 15px;border-radius:999px;white-space:nowrap;transition:transform .18s var(--bct-ease),box-shadow .18s var(--bct-ease)}
-#bctnav .cta:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(10,123,196,.35)}
+#bctnav .cta:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(0,146,215,.35)}
 #bctnav .navmenu{display:none}
 /* dark-page theme: white bar text/logo */
 #bctnav.on-dark .menu>a,#bctnav.on-dark .droptrig{color:rgba(255,255,255,.82)}
