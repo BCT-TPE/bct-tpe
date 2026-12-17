@@ -70,7 +70,7 @@
 /* ── copy, fade, card ── */
 .hero-fade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(243,244,246,.9) 0%,rgba(243,244,246,.5) 10%,rgba(243,244,246,0) 20%)}
 .hero-copy{position:absolute;left:80px;top:50%;transform:translateY(-62%);z-index:2;max-width:560px}
-.hero-eyebrow{font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#0092D7;margin-bottom:22px}
+.hero-eyebrow{font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#0042B7;margin-bottom:22px}
 .hero-title{font-size:40px;font-weight:700;line-height:1.15;letter-spacing:-.02em;color:#121212;margin-bottom:24px;text-shadow:none}
 .hero-title span{display:block;color:#0092D7;background:linear-gradient(135deg,#7DDBF5 0%,#0092D7 45%,#052870 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-right:.08em}
 .hero-sub{font-size:16px;line-height:1.6;color:#6d777f;max-width:34ch}
@@ -127,7 +127,7 @@
       .hero-title { font-size: 34px; }
       .hero-sub { font-size: 16px; line-height: 1.6; }
       .hero-stage { position: relative; height: 78vw; margin-top: 8px; overflow: hidden; }
-      .scene { height: 140%; top: -16%; right: -34%; }
+      .scene { height: 140%; top: -16%; left: 50%; right: auto; translate: -64% 0; }
       .hero-chip { display: none; }
       .hero-cardwrap { padding: 0 16px 48px; }
       .hero-card { margin: -40px auto 0; padding: 22px 20px 24px; grid-template-columns: 1fr 1fr; gap: 20px 10px; border-radius: 16px; }
@@ -149,17 +149,16 @@
       color: #0a0a12; margin-bottom: 20px;
     }
     .sec2-lede { font-size: var(--bct-body-size, 16px); color: #555; line-height: var(--bct-body-lh, 1.6); max-width: 600px; margin: 0 auto; }
-    /* three pain cards: an object on a soft panel, copy underneath */
-.pains{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:64px;text-align:left}
-.pc{background:#fff;border:1px solid #edf0f4;border-radius:22px;overflow:hidden;box-shadow:0 18px 44px rgba(20,40,60,.08);display:flex;flex-direction:column}
-.pc .obj{height:280px;display:grid;place-items:center;background:radial-gradient(ellipse 70% 70% at 50% 62%,#eef5fb,#fff 74%);border-bottom:1px solid #f0f3f6}
-.pc .obj img{max-width:84%;max-height:244px;width:auto;height:auto;transition:transform .6s cubic-bezier(.22,.61,.36,1)}
+    /* three pain cards: picture on the left, the full sentence on the right */
+.pains{display:flex;flex-direction:column;gap:16px;margin-top:48px;text-align:left}
+.pc{background:#fff;border:1px solid #edf0f4;border-radius:22px;overflow:hidden;box-shadow:0 18px 44px rgba(20,40,60,.08);display:flex;flex-direction:row;align-items:stretch}
+.pc .obj{flex:0 0 168px;min-height:132px;display:grid;place-items:center;background:radial-gradient(ellipse 70% 70% at 50% 62%,#eef5fb,#fff 74%);border-right:1px solid #f0f3f6}
+.pc .obj img{max-width:78%;max-height:104px;width:auto;height:auto;transition:transform .6s cubic-bezier(.22,.61,.36,1)}
 .pc:hover .obj img{transform:translateY(-4px) scale(1.02)}
-.pc:first-child .obj img{max-width:72%;max-height:200px;translate:0 22px}   /* the bike sits lower, nearer the card's floor */
-.pc .txt{padding:22px 26px 26px}
-.pc .n{font-size:12px;font-weight:600;letter-spacing:2px;color:#0092D7;margin-bottom:10px}
-.pc h3{font-size:16px;font-weight:600;line-height:1.3;color:#121212;margin-bottom:6px}
-.pc p{font-size:13.5px;line-height:1.5;color:#666;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pc .txt{padding:22px 24px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.pc .n{font-size:12px;font-weight:600;letter-spacing:2px;color:#0042B7;margin-bottom:10px}
+.pc h3{font-size:18px;font-weight:600;line-height:1.3;color:#121212;margin-bottom:6px}
+.pc p{font-size:15px;line-height:1.5;color:#666}
 
 
 
@@ -180,9 +179,10 @@
     /* what each column is: channels, the middle (changes with the slider), regional ERP */
     .why-labs { position: relative; max-width: 760px; height: 40px; margin: 6px auto 0; }
     .why-lab { position: absolute; top: 0; translate: -50% 0; text-align: center; pointer-events: none; white-space: nowrap; transition: opacity .35s; }
+    .why-lab.l { left: 18%; } .why-lab.m { left: 50%; } .why-lab.r { left: 82%; }
     .why-lab b { display: block; font-size: 11px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; color: #1b2430; }
     .why-lab small { display: block; margin-top: 4px; font-size: 12px; color: #6d777f; }
-    .why-lab.mp b { color: #0092D7; }
+    .why-lab.mp b { color: #0042B7; }
     .why-labs .why-lab.m { transition: opacity .2s; } .why-labs .why-lab.p2p { transition-delay: .2s; }   /* one fades out before the other fades in */
     .why-labs .why-lab.mp { opacity: 0; } .why-labs.show-after .why-lab.mp { opacity: 1; transition-delay: .2s; } .why-labs.show-after .why-lab.p2p { opacity: 0; transition-delay: 0s; }
     .why-cmp.glide .before, .why-cmp.glide .why-rule, .why-cmp.glide .why-knob { transition: clip-path 2.6s cubic-bezier(.45,0,.25,1), left 2.6s cubic-bezier(.45,0,.25,1); }
@@ -192,15 +192,20 @@
     .why-lists h3 { display: flex; align-items: baseline; gap: 10px; font-size: 12px; font-weight: 600; letter-spacing: .8px; text-transform: uppercase; color: #8a96a3; margin-bottom: 12px; }
     .why-lists h3 b { font-size: 22px; letter-spacing: -.3px; color: #9aa8b6; }
     .why-lists h3 small { font-size: 12.5px; letter-spacing: 0; text-transform: none; font-weight: 500; color: #6b7684; }
-    .why-lists .a h3, .why-lists .a h3 b { color: #0092D7; }
+    .why-lists .a h3 { color: #0042B7; } .why-lists .a h3 b { color: #0092D7; }
     .why-lists ul { list-style: none; display: grid; gap: 8px; }
     .why-lists li { font-size: 14px; line-height: 1.5; color: #555; display: flex; gap: 10px; }
     .why-lists li::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; margin-top: 7px; background: #b7c2cd; } .why-lists .a li::before { background: #0092D7; }
     @media (max-width: 900px) {
       .why { padding: 0 6vw 64px; }
-      .why-labs { height: 54px; } .why-lab small { white-space: normal; width: 110px; }
+      .why-labs { height: 64px; } .why-lab small { white-space: normal; width: 110px; }
+      .why-lab.l small { width: 212px; }   /* one line, so App is not stranded */
       .why-lists { flex-direction: column; gap: 24px; }
       .why-lists > div { opacity: 1 !important; }
+    }
+    @media (max-width: 580px) {
+      .why-lab.l { left: 14%; }
+      .why-lab.l small { width: 136px; }   /* "Dealer portal · Stores ·" / "Online · App" */
     }
     /* ── S1: the platform cut open (stage is drawn at 880px and scaled to fit) ── */
     .sec3.s1 { padding: 96px 80px 110px; background: #f5f8fb; }   /* .sec3 is declared later; this must win */
@@ -228,13 +233,13 @@
     .s1-tiers { position: absolute; left: 60px; top: 0; bottom: 0; pointer-events: none; }
     .s1-tiers i { position: absolute; left: 0; border-top: 1px dotted #b9c3ce; }   /* each runs in until it meets the figure */
     .s1-tier { position: absolute; left: 60px; font-size: 11px; font-weight: 600; line-height: 1; letter-spacing: .6px; text-transform: uppercase; color: #1b2430; }
-    .s1-tier.mid { color: #0092D7; }
+    .s1-tier.mid { color: #0042B7; }
     .s1-tier small.erp + small.erp { margin-top: 10px; }
     .s1-tier small.erp b { display: block; font-weight: 500; color: #4b5560; }   /* quieter than the ERP heading */
     .s1-tier small { display: block; margin-top: 8px; font-size: 12.5px; line-height: 1.5; font-weight: 400; letter-spacing: 0; text-transform: none; color: #6d777f; }
     /* services: titles only; hovering one opens its line, pushes the rest down and leaves only its slab lit */
     .s1-note { position: absolute; left: 640px; width: 220px; cursor: default; outline: none; }
-    .s1-note .n { display: inline; margin-right: 8px; font-size: 11.5px; font-weight: 600; letter-spacing: 2px; color: #0092D7; }
+    .s1-note .n { display: inline; margin-right: 8px; font-size: 11.5px; font-weight: 600; letter-spacing: 2px; color: #0042B7; }
     .s1-note h3 { display: inline; font-size: 16px; font-weight: 600; color: #0a0a12; }
     .s1-note p { position: absolute; left: 0; top: 100%; width: 210px; margin-top: 4px; font-size: 13.5px !important; line-height: 1.5 !important; color: #666; opacity: 0; transform: translateY(-4px); transition: opacity .3s, transform .3s; pointer-events: none; }
     .s1-note.on p { opacity: 1; transform: none; }
@@ -301,7 +306,7 @@
     .d1-live { position: absolute; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 7px; background: #fff; border: 1px solid #eef1f5; border-radius: 999px; padding: 6px 12px 6px 10px; font-size: 12px; font-weight: 600; color: #1b2430; box-shadow: 0 8px 20px rgba(20,40,60,.1); white-space: nowrap; }
     .d1-live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #2cc08b; box-shadow: 0 0 0 3px rgba(44,192,139,.18); }
     .d1-erp { position: absolute; z-index: 2; transform: translate(-50%, -50%); font-size: 10.5px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; white-space: nowrap; text-shadow: 0 0 6px rgba(255,255,255,.9), 0 0 2px rgba(255,255,255,.9); }
-    .d1-erp.old { color: #5c6672; } .d1-erp.new { color: #0092D7; }
+    .d1-erp.old { color: #5c6672; } .d1-erp.new { color: #0042B7; }
     /* the world arc: a half globe over the row; its left foot is legacy ERP, its right foot SAP, and each region sits where its move stands */
     .d1-world { position: relative; margin-top: 120px; }
     .d1-arc { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
@@ -321,7 +326,7 @@
     .d1-pin.mid i { background: #7DDBF5; box-shadow: 0 0 0 4px rgba(125,219,245,.25); }
     .d1-pin b { position: absolute; left: 50%; bottom: calc(100% + 9px); transform: translateX(-50%); font-size: 12px; font-weight: 600; color: #1b2430; background: #fff; border: 1px solid #eef1f5; border-radius: 999px; padding: 4px 10px; box-shadow: 0 6px 16px rgba(20,40,60,.08); white-space: nowrap; }
     .d1-pin b small { font-weight: 500; color: #8a96a3; margin-left: 5px; font-size: 11.5px; }
-    .d1-pin.sap b small { color: #0092D7; } .d1-pin.mid b small { color: #7DDBF5; }
+    .d1-pin.sap b small { color: #0042B7; } .d1-pin.mid b small { color: #7DDBF5; }
     @keyframes d1ping { 0% { box-shadow: 0 0 0 0 rgba(125,219,245,.55); } 100% { box-shadow: 0 0 0 14px rgba(125,219,245,0); } }
     .d1-world .d1-fig { margin-top: 0; }
     .d1-sub { font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: #aaa; margin: 64px 0 20px; }
@@ -407,7 +412,11 @@
       .deliver-close { font-size: 16px; line-height: 1.7; margin-top: 36px; }
     }
   </style>
-<link rel="stylesheet" href="../../bct-system.css">
+<link rel="stylesheet" href="../../bct-system.css?v=header">
+<style>
+  /* header sits on the hero; keep the same canvas colour, including while scrolling */
+  #bctnav{background:#f3f4f6!important}
+</style>
 <script src="../../bct-system.js" defer></script>
 </head>
 <body class="bct-dark">
@@ -573,10 +582,10 @@
       <span class="why-knob" role="slider" tabindex="0" aria-label="Compare before and after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5 2 10l5 5M13 5l5 5-5 5"/></svg></span>
     </div>
     <div class="why-labs" id="whyLabs">
-        <span class="why-lab l" style="left:18%"><b data-tc="通路">Channels</b><small data-tc="經銷商入口 · 門市 · 電商 · App">Dealer portal · Stores · Online · App</small></span>
-        <span class="why-lab m p2p" style="left:50%"><b data-tc="點對點串接">Point-to-point</b><small data-tc="每個通路接每套 ERP">Every channel to every ERP</small></span>
-        <span class="why-lab m mp" style="left:50%"><b data-tc="中台">Middle platform</b><small data-tc="一層共用服務">One shared layer</small></span>
-        <span class="why-lab r" style="left:82%"><b data-tc="各區 ERP">Regional ERP</b><small data-tc="舊 ERP 或 SAP">Legacy ERP or SAP</small></span>
+        <span class="why-lab l"><b data-tc="通路">Channels</b><small data-tc="經銷商入口 · 門市 · 電商 · App">Dealer portal · Stores · Online · App</small></span>
+        <span class="why-lab m p2p"><b data-tc="點對點串接">Point-to-point</b><small data-tc="每個通路接每套 ERP">Every channel to every ERP</small></span>
+        <span class="why-lab m mp"><b data-tc="中台">Middle platform</b><small data-tc="一層共用服務">One shared layer</small></span>
+        <span class="why-lab r"><b data-tc="各區 ERP">Regional ERP</b><small data-tc="舊 ERP 或 SAP">Legacy ERP or SAP</small></span>
     </div>
     <div class="why-lists">
       <div class="b"><h3><span data-tc="之前">Before</span><b>16</b><small data-tc="條串接">integrations</small></h3>
@@ -720,7 +729,7 @@
   reveals.forEach(el => io.observe(el));
 </script>
 <footer id="bctftr">© 2026 BCT Taipei. All rights reserved. · Bahwan CyberTek Group</footer>
-<script src="../../i18n.js?v=20261019a"></script>
+<script src="../../i18n.js?v=20261217a"></script>
 <script>
 (function(){
   const hero=document.getElementById('hero');

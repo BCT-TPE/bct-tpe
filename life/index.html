@@ -14,18 +14,18 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://api.fontshare.com">
-<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
-<link href="https://api.fontshare.com/v2/css?f[]=general-sans@300,400,500,600,700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --blue:#0a7bc4; --blue-deep:#0b5a91; --ink:#1a1a1a; --paper:#f7f4ef;
+    --blue:#0092d7; --blue-deep:#0042b7; --ink:#191d1f; --paper:#faf8f5;
     --shadow:0 10px 40px rgba(20,40,60,.18);
     --ease:cubic-bezier(.22,.61,.36,1);
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html,body{height:100%;overflow:hidden}  /* step-based: no native scroll */
-  body{font-family:"General Sans",-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,"PingFang TC","Noto Sans TC",sans-serif;
+  body{font-family:"Poppins",-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,"PingFang TC","Noto Sans TC",sans-serif;
     background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
 
   /* ---------- station stage (z1) ---------- */
@@ -75,7 +75,7 @@
   .caption .num{font-size:12.5px;letter-spacing:.3em;color:#8a93a0;font-weight:600;margin-bottom:10px}
   .caption .kick,#finale .kick{display:inline-block;position:relative;background:var(--blue);color:#fff;
     font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;
-    padding:5px 11px;border-radius:999px;margin-bottom:14px;box-shadow:0 6px 16px rgba(10,123,196,.26);
+    padding:5px 11px;border-radius:999px;margin-bottom:14px;box-shadow:0 6px 16px rgba(0,146,215,.26);
     opacity:0;transform:translateY(14px) scale(.5);transform-origin:left center}
   .caption .kick::after,#finale .kick::after{content:"";position:absolute;left:13px;bottom:-4px;width:8px;height:8px;
     background:inherit;border-radius:50% 50% 50% 0;transform:rotate(-45deg)}
@@ -106,7 +106,7 @@
   .btn{display:inline-block;padding:12px 26px;border-radius:999px;font-weight:700;font-size:15px;
     text-decoration:none;transition:transform .18s var(--ease)}
   .btn:hover{transform:translateY(-2px)}
-  .btn-primary{background:var(--blue);color:#fff;box-shadow:0 6px 22px rgba(10,123,196,.38)}
+  .btn-primary{background:var(--blue);color:#fff;box-shadow:0 6px 22px rgba(0,146,215,.38)}
   .btn-ghost{border:2px solid var(--blue);color:var(--blue-deep);background:#fff}
 
   /* ---------- hero (z6) ---------- */
@@ -139,7 +139,7 @@
      video sits higher at the sides, dips at the centre */
   #hero .visual::before{content:"";position:absolute;left:-8%;right:-8%;top:-2px;height:84px;
     background:var(--paper);border-radius:0 0 50% 50% / 0 0 84px 84px;
-    box-shadow:0 12px 22px var(--paper),0 28px 46px rgba(247,244,239,.6),0 48px 76px rgba(247,244,239,.3);
+    box-shadow:0 12px 22px var(--paper),0 28px 46px rgba(250,248,245,.6),0 48px 76px rgba(250,248,245,.3);
     pointer-events:none;z-index:1;transition:opacity .5s}
   #hero.expanding .visual::before{opacity:0}
   /* expanding = the moment the journey starts */
@@ -149,7 +149,7 @@
 
   /* ---------- nav (z10) ---------- */
   #nav{position:fixed;top:0;left:0;right:0;z-index:10;padding:20px 6vw;
-    transition:transform .35s var(--ease)}
+    background:#fff;transition:transform .35s var(--ease)}
   #nav.navhid:not(.menuopen){transform:translateY(-110%)}
   #nav .bar{display:flex;align-items:center;gap:18px;position:relative;z-index:2}
   #nav .logo img{height:32px;display:block}
@@ -169,8 +169,8 @@
   #nav.menuopen #navmenu{opacity:1;visibility:visible;transform:none}
   #nav.menuopen ~ #dots,#nav.menuopen ~ #skip,#nav.menuopen ~ #hint{display:none}
   /* top-level items (Services / Work / Team) */
-  #navmenu>a,#navmenu .nm-worktrig{font-family:"General Sans","PingFang TC","Noto Sans TC",sans-serif;
-    font-size:clamp(44px,11vw,72px);font-weight:700;color:var(--ink);text-decoration:none;
+  #navmenu>a,#navmenu .nm-worktrig{font-family:"Poppins","PingFang TC","Noto Sans TC",sans-serif;
+    font-size:clamp(32px,7.5vw,48px);font-weight:700;color:var(--ink);text-decoration:none;
     letter-spacing:-.02em;line-height:1.28;width:max-content;
     opacity:0;transform:translateY(18px);transition:color .2s var(--ease)}
   #navmenu .nm-worktrig{display:inline-flex;align-items:center;gap:14px;background:none;border:none;cursor:pointer;padding:0}
@@ -239,7 +239,7 @@
   #nav .cta{font-size:12.5px;font-weight:700;color:#fff;background:var(--blue);
     text-decoration:none;padding:7px 15px;border-radius:999px;white-space:nowrap;
     transition:transform .18s var(--ease),box-shadow .18s var(--ease)}
-  #nav .cta:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(10,123,196,.35)}
+  #nav .cta:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(0,146,215,.35)}
   @media(max-width:760px){
     #nav .menu{display:none}                       /* desktop inline nav hidden */
     #nav .navburger{display:flex}                  /* hamburger shown */
@@ -257,7 +257,7 @@
   #dots button{position:relative;z-index:1;width:11px;height:11px;border-radius:50%;border:none;cursor:pointer;
     background:#b8b0a2;transition:background .25s var(--ease),box-shadow .25s var(--ease)}
   #dots button.on{background:var(--blue);
-    box-shadow:0 0 0 3px var(--paper),0 0 0 6px rgba(10,123,196,.35),0 0 0 9px rgba(10,123,196,.12)}
+    box-shadow:0 0 0 3px var(--paper),0 0 0 6px rgba(0,146,215,.35),0 0 0 9px rgba(0,146,215,.12)}
   #dots button::before{content:attr(data-label);position:absolute;bottom:22px;left:50%;
     transform:translateX(-50%) translateY(6px);background:#fff;color:var(--ink);
     font-weight:700;font-size:12.5px;padding:6px 14px;border-radius:999px;white-space:nowrap;
@@ -324,7 +324,7 @@
   #products .lead{margin-inline:auto}
   .prow{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,5vw,80px);
     align-items:center;padding:64px 0 64px;text-align:left}
-  .pcopy .pk{display:block;font-size:13.5px;font-weight:600;letter-spacing:.005em;color:var(--blue)}
+  .pcopy .pk{display:block;font-size:13.5px;font-weight:600;letter-spacing:.005em;color:var(--blue-deep)}
   .pcopy h3{font-size:clamp(24px,2.2vw,32px);font-weight:700;letter-spacing:-.01em;line-height:1.15;margin-top:8px}
   .pfeat{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-direction:column;gap:9px}
   .pfeat li{position:relative;padding-left:22px;font-size:15px;color:#2b3542}
@@ -334,7 +334,7 @@
   .pbtn{display:inline-flex;align-items:center;gap:7px;margin-top:26px;background:var(--blue);color:#fff;
     font-size:14px;font-weight:700;padding:12px 24px;border-radius:999px;text-decoration:none;
     transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
-  .pbtn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(10,123,196,.35)}
+  .pbtn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,146,215,.35)}
   .pbtn .parr{font-weight:400}
   /* shared panel shell */
   .pvis{position:relative;border-radius:16px;aspect-ratio:3/2;min-height:340px;overflow:hidden;
@@ -350,7 +350,7 @@
     animation:nvglow 10s ease-in-out infinite}
   .nvcanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
   .nvbeat{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-    font:600 clamp(16px,1.7vw,23px)/1.3 "General Sans",system-ui,sans-serif;font-style:normal;
+    font:600 clamp(16px,1.7vw,23px)/1.3 "Poppins",system-ui,sans-serif;font-style:normal;
     color:#070402;opacity:0;pointer-events:none}
   /* soft cream scrim floating under the caption - the particles pass behind it */
   .nvbeat::before{content:"";position:absolute;left:50%;top:50%;width:min(74%,540px);height:132px;
@@ -372,8 +372,8 @@
   .opcap{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;
     gap:6px;text-align:center;opacity:0;transition:opacity .6s var(--ease);pointer-events:none}
   .opcap.on{opacity:1}
-  .opcap i{font-style:normal;font:600 clamp(13px,1.3vw,17px)/1.3 "General Sans",system-ui,sans-serif;color:#2b3542}
-  .opcap b{font:700 clamp(20px,2.2vw,30px)/1.25 "General Sans",system-ui,sans-serif;color:#0b0d13;
+  .opcap i{font-style:normal;font:600 clamp(13px,1.3vw,17px)/1.3 "Poppins",system-ui,sans-serif;color:#2b3542}
+  .opcap b{font:700 clamp(20px,2.2vw,30px)/1.25 "Poppins",system-ui,sans-serif;color:#0b0d13;
     text-shadow:0 1px 16px rgba(255,255,255,.8)}
   #cases2 .wrap{width:88vw;max-width:none;padding:0;margin:0 auto;position:relative;text-align:center}  /* 6vw gutters like Six ways / case pages; undoes #act2 .wrap's 1080px cap + padding */
   #cases2 .lead{margin-inline:auto}   /* the 62ch lead is a left-hugging block by default; centre it under the h2 */
@@ -443,8 +443,8 @@
   .step2 summary{list-style:none;cursor:pointer;font-weight:700;font-size:15px;position:relative;padding-right:18px}
   .step2 summary::-webkit-details-marker{display:none}
   .step2 summary::before{counter-increment:st;content:counter(st,decimal-leading-zero);display:block;
-    font-size:12px;color:var(--blue);font-weight:700;margin-bottom:6px}
-  .step2 summary::after{content:"+";position:absolute;right:0;top:0;color:var(--blue);font-weight:600;
+    font-size:12px;color:var(--blue-deep);font-weight:700;margin-bottom:6px}
+  .step2 summary::after{content:"+";position:absolute;right:0;top:0;color:var(--blue-deep);font-weight:600;
     transition:transform .25s var(--ease)}
   .step2[open] summary::after{transform:rotate(45deg)}
   .step2 .one{font-size:13px;color:#414b59;margin-top:6px;line-height:1.55;font-weight:400}
@@ -472,7 +472,7 @@
   #proc .stn .ic{width:clamp(70px,7vw,96px);aspect-ratio:1;margin:0 auto;border-radius:22%;
     background:#fff center/cover;box-shadow:0 8px 20px rgba(20,40,60,.16);border:3px solid #fff}
   #proc .stn .lbl{position:absolute;left:50%;transform:translateX(-50%);width:136px;top:calc(50% + 62px)}
-  #proc .stn .no{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--blue)}
+  #proc .stn .no{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--blue-deep)}
   #proc .stn b{display:block;font-size:14px;line-height:1.2;margin:3px 0 4px;letter-spacing:-.01em}
   #proc .stn span{font-size:11px;line-height:1.45;color:#5d6673}
   /* milestone stat flags floating above the rail */
@@ -523,7 +523,7 @@
   #svc:not(.static) .svcstage{width:auto;margin:0 6vw}
   .svcline{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);width:min(1120px,94%);
     text-align:center;font-size:clamp(30px,4.2vw,52px);line-height:1.28;font-weight:700;color:var(--ink);
-    font-family:"General Sans","PingFang TC","Noto Sans TC",sans-serif;letter-spacing:-.015em}
+    font-family:"Poppins","PingFang TC","Noto Sans TC",sans-serif;letter-spacing:-.015em}
   .svcline b{color:var(--blue);font-weight:700}
   .svcline .dim{color:#b3bac3}
   .svcline p{margin:0}
@@ -551,7 +551,7 @@
     .svcpill{opacity:1;transform:rotate(var(--tr,0deg));animation:none}}
   .svchead{position:absolute;left:0;top:46%;transform:translateY(-50%);width:29%;opacity:0}
   .svchead h2{font-size:clamp(28px,2.9vw,42px);line-height:1.15;font-weight:700;letter-spacing:-.015em;
-    font-family:"General Sans","PingFang TC","Noto Sans TC",sans-serif}
+    font-family:"Poppins","PingFang TC","Noto Sans TC",sans-serif}
   .svchead p{margin-top:14px;font-size:15.5px;line-height:1.7;color:#414b59}
   /* falling line-icon chips (ref: Etsy showreel bottom-left cluster) */
   .svchead .chips{position:relative;height:130px;margin-top:30px}
@@ -653,7 +653,7 @@
   .svc a:hover{background:#fffdf9}
   .svc b{flex:0 0 200px;font-size:17px}
   .svc span{font-size:14px;color:#414b59}
-  .svc .go{margin-left:auto;color:var(--blue);opacity:0;transform:translateX(-6px);
+  .svc .go{margin-left:auto;color:var(--blue-deep);opacity:0;transform:translateX(-6px);
     transition:opacity .25s var(--ease),transform .25s var(--ease)}
   .svc a:hover .go,.svc a:focus-visible .go{opacity:1;transform:none}
   /* ---------- culture / join us (ref 0:21 — two rows of tiles drift right→left, text in centre) ---------- */
@@ -734,7 +734,7 @@
   #cult h2 .w{display:inline-block;opacity:0;transform:translateY(24px);
     transition:opacity .7s var(--ease),transform .75s var(--ease)}
   #cult.in h2 .w{opacity:1;transform:none}
-  #cult h2 .si{color:#0C7BC5}
+  #cult h2 .si{color:#0092d7}
   #cult .cfade{opacity:0;transform:translateY(26px);
     transition:opacity .6s var(--ease),transform .7s var(--ease) var(--d,0s)}
   #cult.in .cfade{opacity:1;transform:none}
@@ -742,10 +742,10 @@
     .tiletrack,.tile .tw,.tile .bub{animation:none}
     .tile{opacity:1;transform:translateY(var(--o,0px))}
     #cult h2 .w{opacity:1;transform:none}#cult .spark{opacity:.55;transform:none}}
-  .joinlink{display:inline-block;margin-top:22px;font-weight:700;color:var(--blue);text-decoration:none;transition:color .28s var(--ease)}
+  .joinlink{display:inline-block;margin-top:22px;font-weight:700;color:var(--blue-deep);text-decoration:none;transition:color .28s var(--ease)}
     .joinlink .jltext{background-image:linear-gradient(currentColor,currentColor);background-repeat:no-repeat;background-position:0 100%;background-size:0 2px;transition:background-size .3s var(--ease)}
     .joinlink .jlarrow{display:inline-block;transition:transform .3s var(--ease)}
-    .joinlink:hover{color:var(--blue-deep)}
+    .joinlink:hover{color:#052870}
     .joinlink:hover .jltext{background-size:100% 2px}
     .joinlink:hover .jlarrow{transform:translateX(6px)}
   /* committed close: the one drenched-blue moment of the page */
@@ -807,7 +807,7 @@
     color:var(--blue-deep);background:rgba(255,255,255,.85);border:1.5px solid rgba(11,90,145,.3);
     padding:9px 18px;border-radius:999px;cursor:pointer}
   #backstory{display:none!important}   /* removed per request */
-  .scrollmore,#finale p.scrollmore{margin-top:18px;font-size:14px;font-weight:700;color:var(--blue)}
+  .scrollmore,#finale p.scrollmore{margin-top:18px;font-size:14px;font-weight:700;color:var(--ink)}
 
   @media (max-width:640px){
     /* join-us: tiles are small on phones, so shrink the tall rows & tighten the gap
@@ -2288,6 +2288,6 @@ setInterval(()=>{
   if(!busy){ primeConn(); primeConnR(); }
 },700);
 </script>
-<script src="../i18n.js?v=20261019a"></script>
+<script src="../i18n.js?v=20261217a"></script>
 </body>
 </html>

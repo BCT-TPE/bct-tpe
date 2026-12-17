@@ -1,170 +1,147 @@
-# DESIGN.md — BCT Taipei
+# DESIGN.md — BCT Taipei Visual Guidelines 2026
 
-## 1. Product brief (read before any token)
+Local preview decisions through 17 Dec 2026. Use this file to check a page before calling it done.
+Tokens live in the homepage `:root` and in `bct-system.css`.
 
-BCT Taipei is the marketing/portfolio site for Bahwan CyberTek's Taipei studio — a software,
-data-platform, and AI consulting shop. It serves two audiences: prospective clients evaluating BCT
-for outsourced technical work, and prospective hires or partners assessing the studio's credibility.
-The UI's job is to make BCT's technical capability legible fast. Every case study must read as real,
-shipped proof of work — not marketing copy that happens to have screenshots in it.
+Out of this check:
 
-## 2. Design principles (what the UI must always do — checkable)
+- NOVA (`work/Claude/BCT Taipei Dark.html`) keeps its own shell.
+- Design Team (`design/index.html`) stays as it is until 23 Dec 2026.
+- Drug Review AI, Dynamic Cycling Fit, and FLIR keep their own palettes.
+- Clay service-card photographs stay the original clay images. Their field colours are part of the photo, not UI colour.
 
-- Every case study reads as proof of work: real product screens, short copy, no filler. (DataLake's
-  intro copy was deliberately cut from ~280 to ~180 words because it read as filler, not evidence.)
-- One shared shell (header + footer + type scale) across every page, so the site feels like one
-  product — except NOVA, which is a deliberate, permanent exception (see §6).
-- The header always reads against whatever is behind it. It adapts live; it never gets to be
-  illegible against a section it wasn't designed for.
-- Mobile is checked, not assumed. Every layout is verified at the smallest supported width before
-  it's called done — most real bugs this system has shipped were "worked at 1280px, broke at 375px."
-- Nothing essential is ever hidden behind a decorative layer. A caption sits beside or below the
-  graphic it describes — never as a mask over it.
+## 1. Colour
 
-## 3. Tokens (value → intent → boundary)
+### Palette
 
-### Colour
-- `--blue` `#0a7bc4` / `--blue-deep` `#0b5a91` — CTAs, links, active nav state, gradient accents.
-  Never a full-bleed background; it's an accent, not a surface.
-- `--ink` `#1a1a1a` — headings and primary body text on light surfaces. Not for large fills.
-- `--paper` `#f7f4ef` — the page background everywhere except NOVA and photographic sections. Warm
-  off-white, deliberately not pure `#fff` — a stark white surface reads as a colder, different
-  product. Keep it `--paper`, don't "clean it up" to white.
-- `--muted` `#5d6673` (body copy) / `--nav-text` `#4a5462` (nav links) — secondary text, captions,
-  nav labels. Never for anything the visitor must act on (a button label, a link that matters).
-- `#e6e1d8` — hairline dividers (footer border, card separators) on light surfaces only.
-- Clay accent palette — service-card art only: `#e8996b` terracotta, `#e3c065` gold, `#9b8ecf`
-  lavender, `#7fb4d9` sky. These sit behind service-card photography as a warm backdrop tint. This
-  is a photography treatment, not a UI palette — never reach for these for buttons, badges, or
-  status.
-- Dark-page inversion: `#1a1a1a` background + `rgba(255,255,255,.72)` text. Used only when the
-  section above is already dark. A light footer must never trail a dark page, and a dark footer
-  must never trail a light one — the header and footer invert as a pair, always.
+| Role | Name | Hex | Use |
+| --- | --- | --- | --- |
+| Primary | BCT Blue | `#0092D7` | Links, the Contact button, hero accents, blue labels, dots |
+| Primary | Deepsea | `#0042B7` | Large blue fields, approved gradients. Not a substitute for a small blue label |
+| Primary | Noctics | `#0B0D0E` | Near-black marks inside the logo |
+| Primary | White | `#FFFFFF` | Cards, chips, buttons on a coloured field |
+| Secondary | Midnight | `#052870` | Text or illustration, always with a primary |
+| Secondary | Pine | `#76990A` | Text or illustration, always with a primary |
+| Secondary | Plum | `#513787` | Text or illustration, always with a primary |
+| Secondary | Charcoal | `#3B4144` | Secondary text |
+| Secondary | Ash | `#191D1F` | Headings, body on light surfaces, scroll cues |
+| Secondary | Clay | `#EFEFEF` | Soft illustration fields |
+| Spot | Solar | `#FFD942` | Small doses only. Not a large field |
+| Spot | Ice | `#B2F5F5` | Small doses only. Not a large field |
+| Surface | Paper | `#FAF8F5` | Page background on the homepage and `/life/` |
 
-### Spacing / gutter
-- `--bct-gutter` `6vw` — the one horizontal margin every mobile section uses. A case-study page that
-  inherited its hand-tuned desktop padding (usually `80px`) and never got it swapped to `6vw` is the
-  single most common mobile bug in this codebase. Check this first on any new mobile pass.
-- Section rhythm is generous, not tight. Leave real air between a heading/paragraph and the next
-  visual block (24–36px minimum). When unsure, add space rather than remove it — several real fixes
-  in this codebase existed purely to put spacing *back* (a paragraph butting straight against the
-  next section's tinted background, result cards sitting too close together).
+Approved gradients only: `#0042B7` to `#052870`, `#0042B7` to `#0092D7`, `#0092D7` to `#C2F1FF`.
+Tints of the palette are allowed. Pink, peach, and red are not brand colours.
 
-### Radius / surface
-- Cards and photo frames are consistently rounded (16–20px) to match the soft, tactile "clay"
-  aesthetic. The one deliberate exception: UI glyphs like the `+` cursor are squared off to match
-  the site's other flat design elements — rounding is for surfaces, not for iconography.
-- Full-bleed art breaks out of the gutter on purpose (`width:100vw; margin-left:calc(50% - 50vw)`)
-  for hero photography and section-opening images. This is a named, repeatable pattern — reach for
-  it any time a photo should feel immersive, not a one-off hack for a single page.
+### How to apply colour
 
-## 4. Typography (scale + when to use + what it can't be)
+- Page background is Paper `#FAF8F5`, not pure white and not the old `#F7F4EF`.
+- Cards, chips, and buttons stay white. Do not flood them with Paper.
+- A blue label uses BCT Blue `#0092D7`. Deepsea is for large fields and gradients, not for swapping a small label that should read as the brand blue. The After pill on Middle Platform is BCT Blue.
+- Scroll cues such as "Keep scrolling" use Ash `#191D1F`, not Deepsea and not BCT Blue.
+- The Contact button stays BCT Blue with white type. Leave it.
+- On a dark page, small labels stay BCT Blue. Deepsea on a dark ground is worse.
+- Header background matches the surface it sits on. Middle Platform header is the hero canvas `#F3F4F6`. It is not a contrasting bar, and content must not show through it.
+- Service-card clay colours (`#E8996B`, `#E3C065`, `#9B8ECF`, `#7FB4D9`, `#E493A4`, `#93C07F`) belong to those photographs only.
 
-Font: **General Sans** everywhere, with PingFang TC / Noto Sans TC fallback for Chinese —
-enforced site-wide (`body *{font-family:...!important}` in `bct-system.css`). No exceptions,
-including on a page that arrives with its own webfont already linked.
+Homepage and `/life/` tokens:
 
-Scale (`body.bct-scale`, the shared case-study scale — enforced in `bct-system.css`, not a
-convention pages are trusted to follow on their own):
-- `h1` 40px/1.15 — page hero title only. One per page.
-- `h2` 30px/1.2 — section titles.
-- `h3` 22px/1.3, **weight 600** — card and subsection titles. Not 700: a bolder h3 reads
-  inconsistent next to every other h3 on the page. This was a real shipped bug — several pages
-  independently ended up at 700 (their own local rule, never actually overridden by the shared
-  scale, because `body.bct-scale h3` originally set size/line-height only) — so `font-weight:600` was
-  added to that shared rule directly. Don't re-locally-set an h3's weight on a page; if a card genuinely
-  needs a heavier title, that's a sign it isn't card-title content and shouldn't be an `<h3>`.
-- `h4`–`h6` 18px/1.35 — rare, minor headings.
-- body / `li` 16px/1.6, weight 400 — default copy. Case-study body text is never bold or
-  near-black by default; a heavier paragraph reads as a different, denser product than the rest of
-  the page.
-- Eyebrow label — 12px/600 weight/2px letter-spacing/uppercase/`#aaa` — the small kicker above a
-  section title ("Design & UX", "Our Mission"). One shared style, everywhere. A page that hand-rolls
-  its own eyebrow treatment is a bug, not a valid variant — this exact drift was caught between
-  FLIR and fitting, and again later in custombike (a local `.eyebrow` class at 20px/700/blue,
-  nothing like the shared kicker) — check new pages for this specifically, it recurs.
-  Colour is the one property a page may override, to its own accent (FLIR's amber, custombike's
-  blue). **The override must live in a stylesheet that loads AFTER `bct-system.css`** — in practice
-  the page's `#bctpage-css` block, not its main `<head>` styles. The shared rule carries
-  `!important` at equal specificity, so against a head-styles override it wins purely on source
-  order and the accent silently renders `#aaa`. This shipped as a real bug on custombike:
-  "Project Goal" was declared blue from the head styles and rendered grey for several rounds
-  before anyone noticed.
+```css
+--blue: #0092D7;
+--blue-deep: #0042B7;
+--ink: #191D1F;
+--paper: #FAF8F5;
+```
 
-Exception: **fitting** doesn't carry `body.bct-scale` at all — it shipped with its own hand-tuned
-sizes before the shared scale existed, and by the time the scale was written those sizes were
-already deliberate (e.g. a 36px/700 slide heading that isn't a "card title" in the sense above).
-Leave it opted out; don't "fix" it into the shared scale without a reason beyond consistency.
+Shared case-study tokens in `bct-system.css` use the same blue, Deepsea, and Paper. `--bct-ink` is still `#1A1A1A` and should move to Ash when that shell is next touched.
 
-Rule: build hierarchy with weight and position on the scale above, not by inventing a new size.
+## 2. Type
 
-### Running body copy — one size per page, from the token
+English is Poppins. Chinese stays PingFang TC, then Noto Sans TC. Do not set General Sans on a page in this system.
 
-Body text size comes from `--bct-body-size` / `--bct-body-lh` (`bct-system.css`, currently
-16px / 1.6 — the same value the homepage leads use). It is a token so it can be changed in one place;
-it is never restated as a literal in a page stylesheet.
+```css
+font-family: "Poppins", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, "PingFang TC", "Noto Sans TC", sans-serif;
+```
 
-- Pages on `body.bct-scale` get it automatically (`p`, `li`).
-- Opted-out pages (fitting-template pages, the illustrated case pages) must put `.bct-body` on
-  **every running paragraph**: section ledes, the paragraph under a section title, bullet-point
-  descriptions, principle copy, impact copy. "Running paragraph" = any sentence-length text that is
-  not a heading, eyebrow, pill or UI-card caption.
-- What is **not** body and may differ: the hero lede directly under the `h1` (one step up, 20px, once
-  per page), eyebrows (12px rule above), pill/chip labels, and captions inside UI-style cards
-  (13.5px — component text, not prose).
-- Checkable: on any page, `getComputedStyle` of every running paragraph returns the same
-  `font-size`. If two paragraphs differ, one of them is a bug.
+Heading weight on the homepage stays 700. Story titles keep `letter-spacing: -0.015em`. Do not restyle those.
+`SCROLL` and `Coming soon` stay uppercase. Story kickers are sentence case, not all caps.
+Nav reads "Case studies". The button reads "Contact us".
 
-Why this exists: an illustrated case page was first built with five different running
-sizes — 16, 16, 17, 17 and 20px — because each section was built from a different template block
-(fitting's `sec2 p` is 17, `sec3-body` 16, `sec4-body` 20). It read as five products. Don't
-reproduce template sizes; apply the token.
+### Desktop
 
-## 5. Component decision logic (when to use which)
+Homepage, from 761px up:
 
-- **Header** — fixed, live-samples the background colour under it and swaps between light-on-dark
-  and dark-on-light automatically (`bct-system.js`). Never hand-set to one fixed theme on a page
-  that has more than one background tone.
-- **Footer** — `--paper` light by default; flips to `#1a1a1a` dark automatically via
-  `body.bct-dark`. Header and footer theme are a pair — never light footer under a dark page, or
-  the reverse.
-- **Step-by-step / process walkthroughs** (e.g. eShipping's 5-step flow) — one active step shown at
-  a time, animated stage on top, caption below it, never overlapping. A dark-scrim caption laid
-  over the graphic was tried and explicitly reverted: "text on a card" means beside or below the
-  art, not a mask over it.
-- **Data tables / dense grids at mobile width** — give columns real gaps and truncate long values
-  with an ellipsis. Never let a cell's content overflow past the edge of its card.
-- **Hero art** — fills the room it's given. On mobile the graphic scales to use the space above the
-  title, not a small fixed-size mockup floating in whitespace; on desktop it sits in its designed
-  frame. Full-bleed break-out (§3) is the default for hero photography, not the exception.
-- **Case-study body copy** — cut to what's necessary before it ships. If a paragraph reads as
-  marketing filler instead of stating what was built, shorten it. This is a standing editorial
-  rule, not a one-time edit (DataLake's intro was cut roughly in half).
+| Role | Size | Weight | Line height | Colour |
+| --- | --- | --- | --- | --- |
+| Hero title | clamp(40px, 5.8vw, 72px) | 700 | 1.08 | Ash |
+| Story / section title | clamp(30px, 4.2vw, 52px) | 700 | 1.1 | Ash |
+| Story body | clamp(14.5px, 1.4vw, 17px) | 400 | 1.75 | `#454A4D` |
+| Section lead | 16px | 400 | 1.7 | `#454A4D` |
+| Nav link | 14px | 600 | 1 | `#4F5457` |
+| Contact | 12.5px | 700 | 1 | White on BCT Blue |
+| Keep scrolling | 14px | 700 | 1 | Ash |
 
-## 6. Don'ts (explicit)
+Case studies that use `body.bct-scale`:
 
-- No em dashes anywhere in copy, on any page.
-- NOVA (`BCT Taipei Dark.html`) does not use this system — no `bct-system.css`/`.js`, no shared
-  header/footer, no shared type scale. This is a deliberate, permanent exception, not a page
-  someone forgot to migrate.
-- Never hard-code a fixed pixel value (an inset, a font-size, a column width) that was only checked
-  on desktop. Nearly every real bug this system has shipped is exactly this pattern breaking at
-  375px.
-- Never let a decorative layer — scrim, mask, gradient overlay — sit on top of content the visitor
-  needs to read, or a graphic they need to see clearly.
-- Never leave real text under `pointer-events:none`. If it looks like text, it must be selectable
-  and copyable.
-- Don't invent a new eyebrow-label, footer, or header treatment per page. One shared style,
-  enforced with `!important` in `bct-system.css` specifically so a page's own CSS can't quietly
-  re-skin it.
-- Don't let case-study copy run long. Shorten before you ship it, not after someone flags it.
-- Don't ship a mobile layout without checking it at the smallest supported width — gutter, type
-  scale, and every full-bleed image get verified there, not assumed from the desktop pass.
+| Role | Size | Weight | Line height |
+| --- | --- | --- | --- |
+| h1, one per page | 40px | 700 | 1.15 |
+| h2 | 30px | 700 | 1.2 |
+| h3 | 22px | 600 | 1.3 |
+| h4 to h6 | 18px | 600 | 1.35 |
+| Body, list | 16px (`--bct-body-size`) | 400 | 1.6 |
+| Eyebrow | 12px, uppercase, 2px tracking | 600 | 1 |
 
-<!--
-  First draft, scoped to what's been explicitly established in review so far. Known-incomplete:
-  the don'ts list above is what's been confirmed; more are expected to be added as they come up.
-  Next step per the design-partner diagnostic loop: generate the next new case-study page (or the
-  next non-trivial mobile pass) against this file and see where it drifts from what's written here
-  — that drift is the sentence this file is still missing.
--->
+Running paragraphs on one page share one size. A hero lede may step up to 20px, once. Eyebrows, pills, and card captions are not body copy.
+
+Fitting stays off `body.bct-scale`. Do not fold it into the shared scale without a reason.
+
+### Mobile
+
+Breakpoint for the hamburger shell is 760px. Story layout tightens again at 640px.
+
+| Role | Size | Weight | Notes |
+| --- | --- | --- | --- |
+| Menu item | clamp(32px, 7.5vw, 48px) | 700 | Homepage and `/life/`. One line per item |
+| Menu sub item | clamp(16px, 4.4vw, 21px) | 500 | |
+| Menu language | 20px | 700 | |
+| Hero title | clamp(42px, 11.5vw, 66px) | 700 | At 640px and under |
+
+Case-study body type does not get a second scale on the phone. The same desktop sizes apply. What changes is the menu, the gutter, and stacking.
+
+The shared case-study menu is still `clamp(32px, 9vw, 56px)`. The target is the homepage menu size above.
+
+## 3. Padding and alignment
+
+- Mobile horizontal inset is `6vw`. A section that keeps a desktop `80px` padding on a phone is a bug.
+- Where the header uses `max(32px, 6vw)`, the content beside it uses the same inset. Homepage story cards do this.
+- Desktop case-study sections use 80px horizontal padding. Do not mix 80px and 6vw on the same breakpoint.
+- Logo clear space on the desktop homepage is one logo height. The mark is 32px tall and has 32px before the nav.
+- On a phone, the logo sits beside the hamburger, in document order, with the bar gap of 18px. It is not centred. Contact stays at the far end (`margin-left: auto`).
+- Header background is the page surface, opaque. Middle Platform uses `#F3F4F6` because that is the hero canvas.
+- Homepage story on a phone: the gap under the header equals the gap between the copy and the dot indicator. `fitStory()` sets this. Do not hard-code a smaller bottom gap.
+- A label must not leave one word alone on a line. Widen the text block. The Channels line is one line from 581px up, and "Dealer portal · Stores ·" / "Online · App" below that.
+- Middle Platform challenge cards are horizontal. Image on the left (168px), full sentence on the right. No line clamp.
+- Do not put a caption on top of the picture it describes. Image and text sit side by side, or the text sits below.
+
+## 4. Check, 17 Dec 2026
+
+Checked against the local preview. Not pushed.
+
+| Page | Result |
+| --- | --- |
+| Homepage `index.html` | Poppins, Paper, Ash, BCT Blue, menu size, and scroll cue match. Header is Paper. Mobile vertical padding is 16px. |
+| `/life/` | Same tokens and menu size as the homepage. Header is still `#FFFFFF` on Paper. |
+| Middle Platform | Header matches the hero `#F3F4F6`. Logo sits beside the hamburger. Challenge cards are horizontal and show the full sentence. After is BCT Blue. Channels no longer leaves "App" on its own line. |
+| Other case studies on `bct-system.css` | Blue, Paper, and Poppins match the shell. Mobile menu is still the larger clamp. Header is still transparent, so content can pass under the logo. Logo position now matches Middle Platform. |
+| Drug Review, DCF, FLIR | Own palettes. Leave them. |
+| Design Team | Still General Sans, `#0A7BC4`, `#F7F4EF`. Out of scope until 23 Dec. |
+| NOVA | Still General Sans, `#0A7BC4`, `#F7F4EF`, and the old 72px menu. Stays out. |
+| `clay-world-b.html` | Old prototype. Not part of the live shell. |
+
+Open mismatches, in the order to fix them:
+
+1. `/life/` header is still white on a Paper page. Homepage header now matches Paper.
+2. Case-study headers other than Middle Platform are transparent.
+3. Case-study mobile menu is `clamp(32px, 9vw, 56px)` instead of `clamp(32px, 7.5vw, 48px)`.
+4. `--bct-ink` is `#1A1A1A`. Homepage ink is Ash `#191D1F`.
