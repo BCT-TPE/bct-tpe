@@ -49,4 +49,19 @@
   addEventListener('resize',kick);
   addEventListener('load',update);
   update();
+
+  /* Mark the open page in the menu, and underline its parent tab in BCT Blue. */
+  var here=location.pathname.replace(/\/index\.html$/,'/');
+  nav.querySelectorAll('.dropmenu a, .nm-sub a').forEach(function(a){
+    var href=a.getAttribute('href');
+    if(!href || /^(https?:|mailto:|tel:)/.test(href)) return;
+    var url=new URL(href, location.href);
+    if(url.pathname.replace(/\/index\.html$/,'/')!==here || url.hash) return;
+    a.classList.add('current');
+    a.setAttribute('aria-current','page');
+    var drop=a.closest('.navdrop');
+    if(drop){ var trig=drop.querySelector('.droptrig'); if(trig) trig.classList.add('active'); }
+    var work=a.closest('.nm-work');
+    if(work) work.classList.add('open');
+  });
 })();

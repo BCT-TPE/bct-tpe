@@ -94,7 +94,7 @@
     .nav-dropdown a {
       display: block; text-align: center;
       padding: 13px 20px;
-      font-family: 'Space Grotesk', sans-serif;
+      font-family:'Poppins', 'PingFang TC', 'Noto Sans TC', sans-serif;
       font-size: 14px; font-weight: 500;
       color: rgba(255,255,255,0.45);
       text-decoration: none; white-space: nowrap;
@@ -107,7 +107,7 @@
       display: inline-flex; align-items: center;
       padding: 10px 24px; border-radius: 50px; border: none;
       background: linear-gradient(135deg, #2563eb, #7c3aed);
-      color: #fff; font-family: 'Space Grotesk', sans-serif;
+      color: #fff; font-family:'Poppins', 'PingFang TC', 'Noto Sans TC', sans-serif;
       font-size: 14px; font-weight: 700;
       text-decoration: none; cursor: pointer;
       box-shadow: 0 0 24px rgba(37,99,235,0.35);
@@ -185,8 +185,8 @@
       transform: translateY(-36px);
     }
     .feature-num {
-      font-size: 11px; font-weight: 600; letter-spacing: 2.5px;
-      text-transform: uppercase; color: #aaa;
+      font-size: 11px; font-weight: 600; letter-spacing:0;
+      text-transform:none; color: #aaa;
       margin-bottom: 18px;
     }
     .sec2-slide h3 {
@@ -286,7 +286,7 @@
     .sec3-text { grid-area: text; }
     .sec3-eyebrow {
       font-size: 12px; font-weight: 600;
-      letter-spacing: 2px; text-transform: uppercase;
+      letter-spacing:0; text-transform:none;
       color: #aaa; margin-bottom: 20px;
     }
     .sec3-title {
@@ -334,7 +334,7 @@
     }
     .sec4-feature-label {
       font-size: 12px; font-weight: 600;
-      letter-spacing: 2px; text-transform: uppercase;
+      letter-spacing:0; text-transform:none;
       color: var(--accent); margin-bottom: 20px;
     }
     .sec4-title {
@@ -506,7 +506,7 @@
     }
     .case-tag {
       font-size: 10px; font-weight: 700;
-      letter-spacing: 2px; text-transform: uppercase;
+      letter-spacing:0; text-transform:none;
       color: var(--accent);
     }
     .case-name { font-size: 17px; font-weight: 700; color: #fff; }
@@ -535,7 +535,7 @@
     .f-desc { font-size: 13px; color: rgba(255,255,255,0.32); line-height: 20px; }
     .f-col h4 {
       font-size: 11px; font-weight: 600;
-      text-transform: uppercase; letter-spacing: 1px;
+      text-transform:none; letter-spacing:0;
       color: rgba(255,255,255,0.35); margin-bottom: 16px;
     }
     .f-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
@@ -584,8 +584,8 @@
     }
     .reveal.visible { opacity: 1; transform: none; }
   </style>
-<link rel="stylesheet" href="../../bct-system.css">
-<script src="../../bct-system.js" defer></script>
+<link rel="stylesheet" href="../../bct-system.css?v=pad">
+<script src="../../bct-system.js?v=blue" defer></script>
 <style id="bctpage-css">
 /* SEC2 iPad: fill the frame interior with near-black so letterboxing/sub-pixel
    gaps between the frame PNG and the video read as bezel, not white page. */
@@ -1107,6 +1107,6 @@
   reveals.forEach(el => io.observe(el));
 </script>
 <footer id="bctftr">© 2026 BCT Taipei. All rights reserved. · Bahwan CyberTek Group</footer>
-<script src="../../i18n.js?v=20261217a"></script>
+<script src="../../i18n.js?v=20261217b"></script>
 </body>
 </html>

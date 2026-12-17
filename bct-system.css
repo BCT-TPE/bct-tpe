@@ -61,8 +61,19 @@
   display:flex;flex-direction:column;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .26s var(--bct-ease),transform .32s var(--bct-ease),visibility .26s}
 #bctnav .dropmenu::before{content:"";position:absolute;top:-16px;left:0;right:0;height:16px}
 #bctnav .navdrop:hover .dropmenu,#bctnav .navdrop:focus-within .dropmenu{opacity:1;visibility:visible;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+#bctnav .navdrop.shut .dropmenu,
+#bctnav .navdrop.shut:hover .dropmenu,
+#bctnav .navdrop.shut:focus-within .dropmenu{opacity:0;visibility:hidden;pointer-events:none;transform:translateX(-50%) translateY(-8px)}
+#bctnav .navdrop.shut .caret,
+#bctnav .navdrop.shut:hover .caret,
+#bctnav .navdrop.shut:focus-within .caret{transform:none}
 #bctnav .dropmenu a{color:#3b4552;font-size:13px;font-weight:500;text-align:left;padding:10px 18px;border-radius:12px;white-space:nowrap;text-decoration:none;transition:color .18s var(--bct-ease),background .18s var(--bct-ease)}
-#bctnav .dropmenu a:hover{color:var(--bct-blue-deep);background:rgba(20,40,60,.06)}
+#bctnav .menu>a,#bctnav .droptrig{position:relative}
+#bctnav .menu>a::after,#bctnav .droptrig::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:2px;background:var(--bct-blue);border-radius:2px;transform:scaleX(0);transform-origin:center;transition:transform .3s var(--bct-ease)}
+#bctnav .menu>a.active::after,#bctnav .droptrig.active::after{transform:scaleX(1)}
+#bctnav .menu>a.active,#bctnav .droptrig.active,#bctnav.on-dark .droptrig.active,#bctnav.on-dark .menu>a.active{color:var(--bct-blue)}
+#bctnav .dropmenu a:hover,#bctnav .dropmenu a.current{color:var(--bct-blue);background:rgba(0,146,215,.08)}
+#bctnav .nm-sub a.current{color:var(--bct-blue);font-weight:600}
 #bctnav .cta{font-size:12.5px;font-weight:700;color:#fff;background:var(--bct-blue);text-decoration:none;padding:7px 15px;border-radius:999px;white-space:nowrap;transition:transform .18s var(--bct-ease),box-shadow .18s var(--bct-ease)}
 #bctnav .cta:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(0,146,215,.35)}
 #bctnav .navmenu{display:none}
@@ -78,14 +89,14 @@
   #bctnav .cta{margin-left:auto}
   #bctnav .navmenu{display:flex;position:fixed;inset:0;z-index:1;background:var(--bct-paper);flex-direction:column;justify-content:flex-start;gap:10px;padding:15vh 10vw 0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .35s var(--bct-ease),transform .4s var(--bct-ease),visibility .35s}
   #bctnav.open .navmenu{opacity:1;visibility:visible;transform:none}
-  #bctnav .navmenu>a,#bctnav .nm-worktrig{font-size:clamp(32px,9vw,56px);font-weight:700;color:var(--bct-ink);text-decoration:none;letter-spacing:-.02em;line-height:1.28;width:max-content;background:none;border:none;cursor:pointer;padding:6px 0;display:inline-flex;align-items:center;gap:14px}
+  #bctnav .navmenu>a,#bctnav .nm-worktrig{font-size:24px;font-weight:700;color:var(--bct-ink);text-decoration:none;letter-spacing:-.02em;line-height:1.28;width:max-content;background:none;border:none;cursor:pointer;padding:12px 0;display:inline-flex;align-items:center;gap:14px}
   #bctnav .navmenu>a:hover,#bctnav .nm-worktrig:hover{color:var(--bct-blue)}
   #bctnav .nm-work{display:flex;flex-direction:column}
   #bctnav .nm-caret{transition:transform .3s var(--bct-ease)}
   #bctnav .nm-work.open .nm-caret{transform:rotate(180deg)}
   #bctnav .nm-sub{display:flex;flex-direction:column;max-height:0;overflow:hidden;padding-left:2px;transition:max-height .45s var(--bct-ease)}
-  #bctnav .nm-work.open .nm-sub{max-height:70vh}
-  #bctnav .nm-sub a{font-size:clamp(16px,4.4vw,21px);font-weight:500;color:#5a6470;text-decoration:none;padding:18px 0;line-height:1.2}
+  #bctnav .nm-work.open .nm-sub{max-height:70vh;padding-top:16px}
+  #bctnav .nm-sub a{font-size:16px;font-weight:500;color:#5a6470;text-decoration:none;padding:18px 0;line-height:1.2}
   #bctnav .nm-sub a:hover{color:var(--bct-blue)}
   /* dark-page theme: dark full-screen overlay + white items, same blue
      hover/tap accent as the light menu (var(--bct-blue) reads fine against
@@ -95,7 +106,7 @@
   #bctnav.on-dark .navmenu>a,#bctnav.on-dark .nm-worktrig{color:#fff}
   #bctnav.on-dark .navmenu>a:hover,#bctnav.on-dark .nm-worktrig:hover{color:var(--bct-blue)}
   #bctnav.on-dark .nm-sub a{color:rgba(255,255,255,.62)}
-  #bctnav.on-dark .nm-sub a:hover{color:var(--bct-blue)}
+  #bctnav.on-dark .nm-sub a:hover,#bctnav.on-dark .nm-sub a.current{color:var(--bct-blue)}
 }
 
 /* ---- header hides on scroll down, returns on scroll up ----
@@ -160,8 +171,8 @@ body.bct-scale p,body.bct-scale li{font-size:var(--bct-body-size)!important;line
 
 /* ---- 5b. Eyebrow labels (source of truth: fitting "Design & UX") ---- */
 body .sec3-eyebrow,body .sec4-feature-label,body .sec-label,body p.sec-label,body .features .sec-h2{
-  font-size:12px!important;font-weight:600!important;letter-spacing:2px!important;
-  text-transform:uppercase!important;color:#aaa!important}
+  font-size:12px!important;font-weight:600!important;letter-spacing:0!important;
+  text-transform:none!important;color:#aaa!important}
 
 /* ---- 6. Mobile safety ---- */
 @media(max-width:768px){
@@ -174,7 +185,7 @@ body .sec3-eyebrow,body .sec4-feature-label,body .sec-label,body p.sec-label,bod
 #bctnav .dropmenu .soon,#bctnav .nm-sub .soon{display:flex;align-items:center;justify-content:space-between;gap:8px;
   cursor:default;pointer-events:none;opacity:.5}
 #bctnav .nm-sub .soon{justify-content:flex-start}
-#bctnav .soon-tag{font-style:normal;font-size:9px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;
+#bctnav .soon-tag{font-style:normal;font-size:9px;font-weight:700;letter-spacing:0;text-transform:none;
   padding:2px 7px;border-radius:99px;background:rgba(0,0,0,.08);color:#8a929c;white-space:nowrap}
 #bctnav.on-dark .soon-tag{background:rgba(255,255,255,.12);color:rgba(255,255,255,.6)}
 

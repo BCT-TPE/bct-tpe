@@ -5,9 +5,9 @@ Tokens live in the homepage `:root` and in `bct-system.css`.
 
 Out of this check:
 
-- NOVA (`work/Claude/BCT Taipei Dark.html`) keeps its own shell.
-- Design Team (`design/index.html`) stays as it is until 23 Dec 2026.
-- Drug Review AI, Dynamic Cycling Fit, and FLIR keep their own palettes.
+- NOVA (`work/Claude/BCT Taipei Dark.html`) keeps its own type. Its nav blue is BCT Blue.
+- Design Team (`design/index.html`) uses Poppins and the shared blue. Its page art keeps its own colours.
+- Drug Review AI, Dynamic Cycling Fit, and FLIR keep their own palettes. Drug Review's content blue stays `#0A7BC4`.
 - Clay service-card photographs stay the original clay images. Their field colours are part of the photo, not UI colour.
 
 ## 1. Colour
@@ -38,6 +38,7 @@ Tints of the palette are allowed. Pink, peach, and red are not brand colours.
 - Page background is Paper `#FAF8F5`, not pure white and not the old `#F7F4EF`.
 - Cards, chips, and buttons stay white. Do not flood them with Paper.
 - A blue label uses BCT Blue `#0092D7`. Deepsea is for large fields and gradients, not for swapping a small label that should read as the brand blue. The After pill on Middle Platform is BCT Blue.
+- The active nav tab, its underline, and the open dropdown item are BCT Blue. Not Deepsea, and not the old `#0A7BC4`.
 - Scroll cues such as "Keep scrolling" use Ash `#191D1F`, not Deepsea and not BCT Blue.
 - The Contact button stays BCT Blue with white type. Leave it.
 - On a dark page, small labels stay BCT Blue. Deepsea on a dark ground is worse.
@@ -57,14 +58,18 @@ Shared case-study tokens in `bct-system.css` use the same blue, Deepsea, and Pap
 
 ## 2. Type
 
-English is Poppins. Chinese stays PingFang TC, then Noto Sans TC. Do not set General Sans on a page in this system.
+English is Poppins. Chinese stays PingFang TC, then Noto Sans TC. No other family: not General Sans, not Space Grotesk, not a serif. NOVA is the only page that keeps its own fonts.
+
+Tags are sentence case. Do not set `text-transform: uppercase` on an eyebrow, a pill, a case tag, or a section label. Wide tracking that only existed to space out capitals comes off with the capitals.
+
+Body, headings, and tags on mobile stay at 12px or larger. Anything smaller is listed, not shipped as a size.
 
 ```css
 font-family: "Poppins", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, "PingFang TC", "Noto Sans TC", sans-serif;
 ```
 
 Heading weight on the homepage stays 700. Story titles keep `letter-spacing: -0.015em`. Do not restyle those.
-`SCROLL` and `Coming soon` stay uppercase. Story kickers are sentence case, not all caps.
+The homepage `SCROLL` hint and its Coming soon tag stay uppercase. Case-study tags do not.
 Nav reads "Case studies". The button reads "Contact us".
 
 ### Desktop
@@ -102,14 +107,14 @@ Breakpoint for the hamburger shell is 760px. Story layout tightens again at 640p
 
 | Role | Size | Weight | Notes |
 | --- | --- | --- | --- |
-| Menu item | clamp(32px, 7.5vw, 48px) | 700 | Homepage and `/life/`. One line per item |
-| Menu sub item | clamp(16px, 4.4vw, 21px) | 500 | |
+| Menu item | 24px | 700 | Homepage, `/life/`, and case studies |
+| Menu sub item | 16px | 500 | |
 | Menu language | 20px | 700 | |
 | Hero title | clamp(42px, 11.5vw, 66px) | 700 | At 640px and under |
 
 Case-study body type does not get a second scale on the phone. The same desktop sizes apply. What changes is the menu, the gutter, and stacking.
 
-The shared case-study menu is still `clamp(32px, 9vw, 56px)`. The target is the homepage menu size above.
+Case-study menus use the same 24px titles and 16px items.
 
 ## 3. Padding and alignment
 
@@ -135,13 +140,13 @@ Checked against the local preview. Not pushed.
 | Middle Platform | Header matches the hero `#F3F4F6`. Logo sits beside the hamburger. Challenge cards are horizontal and show the full sentence. After is BCT Blue. Channels no longer leaves "App" on its own line. |
 | Other case studies on `bct-system.css` | Blue, Paper, and Poppins match the shell. Mobile menu is still the larger clamp. Header is still transparent, so content can pass under the logo. Logo position now matches Middle Platform. |
 | Drug Review, DCF, FLIR | Own palettes. Leave them. |
-| Design Team | Still General Sans, `#0A7BC4`, `#F7F4EF`. Out of scope until 23 Dec. |
-| NOVA | Still General Sans, `#0A7BC4`, `#F7F4EF`, and the old 72px menu. Stays out. |
+| Design Team | Poppins, Paper `#FAF8F5`, BCT Blue. Tags are sentence case. Mobile menu is 24px. Page art colours are unchanged. |
+| NOVA | Own type stays. Nav blue, dropdown, and Contact button are BCT Blue. |
 | `clay-world-b.html` | Old prototype. Not part of the live shell. |
 
 Open mismatches, in the order to fix them:
 
 1. `/life/` header is still white on a Paper page. Homepage header now matches Paper.
 2. Case-study headers other than Middle Platform are transparent.
-3. Case-study mobile menu is `clamp(32px, 9vw, 56px)` instead of `clamp(32px, 7.5vw, 48px)`.
+3. Case-study mobile menu now matches the homepage: 24px titles, 16px items.
 4. `--bct-ink` is `#1A1A1A`. Homepage ink is Ash `#191D1F`.

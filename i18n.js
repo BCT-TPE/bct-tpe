@@ -292,6 +292,7 @@
     "Project Goal": "專案目標",
     "Craft Your Dream Bike": "打造你的夢想單車",
     "with Seamless Global Support": "全球支援無縫接軌",
+    "Craft Your Dream Bike, with Seamless Global Support": "打造你的夢想單車，全球支援無縫接軌",
     "Innovation": "創新",
     "Create Excellence UX Flow": "卓越的購物流程",
     "Make Shopping Enjoyable & Efficient": "讓選購愉快又有效率",
@@ -689,4 +690,28 @@
   if (document.readyState === "loading")
     document.addEventListener("DOMContentLoaded", start);
   else start();
+
+  /* Clicking a header item that jumps to a section leaves :focus-within set,
+     and the fixed bar stays under the pointer, so :hover keeps the dropdown
+     open. Shut it until the pointer actually leaves. */
+  document.addEventListener("click", (e) => {
+    const hit = e.target.closest(".droptrig, .dropmenu a");
+    if (!hit) return;
+    const drop = hit.closest(".navdrop");
+    if (!drop) return;
+    drop.classList.add("shut");
+    if (drop.contains(document.activeElement)) document.activeElement.blur();
+    if (drop.dataset.shutArmed) return;
+    drop.dataset.shutArmed = "1";
+    const release = (ev) => {
+      if (ev.type === "pointermove" && drop.contains(ev.target)) return;
+      if (ev.type === "focusin" && drop.matches(":hover")) return;
+      drop.classList.remove("shut");
+      drop.dataset.shutArmed = "";
+      document.removeEventListener("pointermove", release);
+      drop.removeEventListener("focusin", release);
+    };
+    document.addEventListener("pointermove", release);
+    drop.addEventListener("focusin", release);
+  });
 })();

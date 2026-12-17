@@ -70,7 +70,7 @@
 /* ── copy, fade, card ── */
 .hero-fade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(243,244,246,.9) 0%,rgba(243,244,246,.5) 10%,rgba(243,244,246,0) 20%)}
 .hero-copy{position:absolute;left:80px;top:50%;transform:translateY(-62%);z-index:2;max-width:560px}
-.hero-eyebrow{font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#0042B7;margin-bottom:22px}
+.hero-eyebrow{font-size:12px;font-weight:600;letter-spacing:0;text-transform:none;color:#0042B7;margin-bottom:22px}
 .hero-title{font-size:40px;font-weight:700;line-height:1.15;letter-spacing:-.02em;color:#121212;margin-bottom:24px;text-shadow:none}
 .hero-title span{display:block;color:#0092D7;background:linear-gradient(135deg,#7DDBF5 0%,#0092D7 45%,#052870 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-right:.08em}
 .hero-sub{font-size:16px;line-height:1.6;color:#6d777f;max-width:34ch}
@@ -84,6 +84,7 @@
 .hero-card > div:nth-child(3) .hero-ic img,.hero-card > div:nth-child(4) .hero-ic img{width:46px;height:46px}
 .hero-card b{display:block;font-size:16px;font-weight:600;color:#121212;margin:4px 0 6px}
 .hero-card p{font-size:13.5px;line-height:1.5;color:#666}
+.hero-card p.rows span{display:block}
 
 /* ══════════ MOTION (only when .anim is set by JS and motion is allowed) ══════════
    entrance: ground → the whole set at once → channels draw → dots flow; ~1.8s, then loops */
@@ -130,7 +131,7 @@
       .scene { height: 140%; top: -16%; left: 50%; right: auto; translate: -64% 0; }
       .hero-chip { display: none; }
       .hero-cardwrap { padding: 0 16px 48px; }
-      .hero-card { margin: -40px auto 0; padding: 22px 20px 24px; grid-template-columns: 1fr 1fr; gap: 20px 10px; border-radius: 16px; }
+      .hero-card { margin: -40px auto 0; padding: 22px 20px 24px; grid-template-columns: 1fr; gap: 22px; border-radius: 16px; }
       .hero-card > div { border: 0; padding: 0; gap: 12px; }
       .hero-ic, .hero-ic img { width: 40px; height: 40px; }
       .hero-card b { font-size: 15px; }
@@ -141,7 +142,7 @@
     .sec2 { background: #fff; padding: 100px 40px 120px; text-align: center; }
     .sec2-inner { max-width: 1100px; margin: 0 auto; }
     .feature-num {
-      font-size: 11px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase;
+      font-size: 11px; font-weight: 600; letter-spacing:0; text-transform:none;
       color: #aaa; margin-bottom: 18px;
     }
     .sec2 h2 {
@@ -174,25 +175,25 @@
     .why-knob { position: absolute; top: 50%; left: var(--x); width: 44px; height: 44px; translate: -50% -50%; border-radius: 50%; background: #fff; box-shadow: 0 6px 20px rgba(20,40,60,.18); display: grid; place-items: center; outline: none; }
     .why-knob:focus-visible { box-shadow: 0 0 0 3px rgba(0,146,215,.35), 0 6px 20px rgba(20,40,60,.18); }
     .why-knob svg { width: 20px; height: 20px; stroke: #1b2430; stroke-width: 1.6; fill: none; }
-    .why-side { position: absolute; top: 2.5%; z-index: 1; padding: 6px 12px; border-radius: 999px; background: #fff; border: 1px solid #eef1f5; box-shadow: 0 4px 14px rgba(20,40,60,.08); font-size: 11px; font-weight: 600; line-height: 1; letter-spacing: .8px; text-transform: uppercase; transition: opacity .3s; }
+    .why-side { position: absolute; top: 2.5%; z-index: 1; padding: 6px 12px; border-radius: 999px; background: #fff; border: 1px solid #eef1f5; box-shadow: 0 4px 14px rgba(20,40,60,.08); font-size: 11px; font-weight: 600; line-height: 1; letter-spacing:0; text-transform:none; transition: opacity .3s; }
     .why-side.b { left: 0; color: #8a96a3; } .why-side.a { right: 0; color: #0092D7; }
     /* what each column is: channels, the middle (changes with the slider), regional ERP */
     .why-labs { position: relative; max-width: 760px; height: 40px; margin: 6px auto 0; }
     .why-lab { position: absolute; top: 0; translate: -50% 0; text-align: center; pointer-events: none; white-space: nowrap; transition: opacity .35s; }
     .why-lab.l { left: 18%; } .why-lab.m { left: 50%; } .why-lab.r { left: 82%; }
-    .why-lab b { display: block; font-size: 11px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; color: #1b2430; }
+    .why-lab b { display: block; font-size: 11px; font-weight: 600; letter-spacing:0; text-transform:none; color: #1b2430; }
     .why-lab small { display: block; margin-top: 4px; font-size: 12px; color: #6d777f; }
-    .why-lab.mp b { color: #0042B7; }
+    .why-lab.mp b { color: #0092D7; }
     .why-labs .why-lab.m { transition: opacity .2s; } .why-labs .why-lab.p2p { transition-delay: .2s; }   /* one fades out before the other fades in */
     .why-labs .why-lab.mp { opacity: 0; } .why-labs.show-after .why-lab.mp { opacity: 1; transition-delay: .2s; } .why-labs.show-after .why-lab.p2p { opacity: 0; transition-delay: 0s; }
     .why-cmp.glide .before, .why-cmp.glide .why-rule, .why-cmp.glide .why-knob { transition: clip-path 2.6s cubic-bezier(.45,0,.25,1), left 2.6s cubic-bezier(.45,0,.25,1); }
     /* the two lists follow the slider: the side shown more reads brighter */
     .why-lists { display: flex; justify-content: space-between; gap: 48px; max-width: 760px; margin: 16px auto 0; padding-top: 20px; border-top: 1px solid #f0f3f6; }   /* Before starts at the picture's left edge, After ends at its right edge */
     .why-lists > div { transition: opacity .3s; }
-    .why-lists h3 { display: flex; align-items: baseline; gap: 10px; font-size: 12px; font-weight: 600; letter-spacing: .8px; text-transform: uppercase; color: #8a96a3; margin-bottom: 12px; }
+    .why-lists h3 { display: flex; align-items: baseline; gap: 10px; font-size: 12px; font-weight: 600; letter-spacing:0; text-transform:none; color: #8a96a3; margin-bottom: 12px; }
     .why-lists h3 b { font-size: 22px; letter-spacing: -.3px; color: #9aa8b6; }
     .why-lists h3 small { font-size: 12.5px; letter-spacing: 0; text-transform: none; font-weight: 500; color: #6b7684; }
-    .why-lists .a h3 { color: #0042B7; } .why-lists .a h3 b { color: #0092D7; }
+    .why-lists .a h3 { color: #0092D7; } .why-lists .a h3 b { color: #0092D7; }
     .why-lists ul { list-style: none; display: grid; gap: 8px; }
     .why-lists li { font-size: 14px; line-height: 1.5; color: #555; display: flex; gap: 10px; }
     .why-lists li::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; margin-top: 7px; background: #b7c2cd; } .why-lists .a li::before { background: #0092D7; }
@@ -232,8 +233,8 @@
     /* tiers: three dotted boundaries, each tier named at its top-left */
     .s1-tiers { position: absolute; left: 60px; top: 0; bottom: 0; pointer-events: none; }
     .s1-tiers i { position: absolute; left: 0; border-top: 1px dotted #b9c3ce; }   /* each runs in until it meets the figure */
-    .s1-tier { position: absolute; left: 60px; font-size: 11px; font-weight: 600; line-height: 1; letter-spacing: .6px; text-transform: uppercase; color: #1b2430; }
-    .s1-tier.mid { color: #0042B7; }
+    .s1-tier { position: absolute; left: 60px; font-size: 11px; font-weight: 600; line-height: 1; letter-spacing:0; text-transform:none; color: #1b2430; }
+    .s1-tier.mid { color: #0092D7; }
     .s1-tier small.erp + small.erp { margin-top: 10px; }
     .s1-tier small.erp b { display: block; font-weight: 500; color: #4b5560; }   /* quieter than the ERP heading */
     .s1-tier small { display: block; margin-top: 8px; font-size: 12.5px; line-height: 1.5; font-weight: 400; letter-spacing: 0; text-transform: none; color: #6d777f; }
@@ -305,7 +306,7 @@
     .d1-fig img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
     .d1-live { position: absolute; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 7px; background: #fff; border: 1px solid #eef1f5; border-radius: 999px; padding: 6px 12px 6px 10px; font-size: 12px; font-weight: 600; color: #1b2430; box-shadow: 0 8px 20px rgba(20,40,60,.1); white-space: nowrap; }
     .d1-live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #2cc08b; box-shadow: 0 0 0 3px rgba(44,192,139,.18); }
-    .d1-erp { position: absolute; z-index: 2; transform: translate(-50%, -50%); font-size: 10.5px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; white-space: nowrap; text-shadow: 0 0 6px rgba(255,255,255,.9), 0 0 2px rgba(255,255,255,.9); }
+    .d1-erp { position: absolute; z-index: 2; transform: translate(-50%, -50%); font-size: 10.5px; font-weight: 600; letter-spacing:0; text-transform:none; white-space: nowrap; text-shadow: 0 0 6px rgba(255,255,255,.9), 0 0 2px rgba(255,255,255,.9); }
     .d1-erp.old { color: #5c6672; } .d1-erp.new { color: #0042B7; }
     /* the world arc: a half globe over the row; its left foot is legacy ERP, its right foot SAP, and each region sits where its move stands */
     .d1-world { position: relative; margin-top: 120px; }
@@ -329,7 +330,7 @@
     .d1-pin.sap b small { color: #0042B7; } .d1-pin.mid b small { color: #7DDBF5; }
     @keyframes d1ping { 0% { box-shadow: 0 0 0 0 rgba(125,219,245,.55); } 100% { box-shadow: 0 0 0 14px rgba(125,219,245,0); } }
     .d1-world .d1-fig { margin-top: 0; }
-    .d1-sub { font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: #aaa; margin: 64px 0 20px; }
+    .d1-sub { font-size: 12px; font-weight: 600; letter-spacing:0; text-transform:none; color: #aaa; margin: 64px 0 20px; }
     .d1-say { font-size: 24px; font-weight: 600; line-height: 1.35; letter-spacing: -.2px; color: #0a0a12; max-width: 760px; margin: -6px 0 28px; }
     .d1 .impact-points { max-width: none; margin: 0; }
     @media (max-width: 900px) {
@@ -346,7 +347,7 @@
       max-width: 1280px; margin: 0 auto;
       display: grid; grid-template-columns: 1fr 2fr; column-gap: 80px; row-gap: 72px; align-items: center;
     }
-    .sec3-eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: #aaa; margin-bottom: 20px; }
+    .sec3-eyebrow { font-size: 12px; font-weight: 600; letter-spacing:0; text-transform:none; color: #aaa; margin-bottom: 20px; }
     .sec3-title { font-size: 36px; font-weight: 700; color: #0a0a12; line-height: 1.2; margin-bottom: 20px; }
     .sec3-body { font-size: 16px; color: #555; line-height: 1.75; letter-spacing: -0.1px; }
     .sec3-img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
@@ -361,7 +362,7 @@
     .sec4-img { position: relative; overflow: hidden; }
     .sec4-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .sec4-right-col { padding: 100px 80px 80px 60px; display: flex; flex-direction: column; justify-content: center; }
-    .sec4-feature-label { font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 20px; }
+    .sec4-feature-label { font-size: 12px; font-weight: 600; letter-spacing:0; text-transform:none; color: var(--accent); margin-bottom: 20px; }
     .sec4-title { font-size: 28px; font-weight: 500; color: var(--accent); line-height: 44px; letter-spacing: 0.28px; margin-bottom: 24px; }
     .sec4-body { font-size: var(--bct-body-size, 16px); font-weight: 400; color: #fff; line-height: var(--bct-body-lh, 1.6); letter-spacing: 0; }
     .sec4-body + .sec4-body { margin-top: 24px; color: rgba(255,255,255,.72); }
@@ -412,12 +413,12 @@
       .deliver-close { font-size: 16px; line-height: 1.7; margin-top: 36px; }
     }
   </style>
-<link rel="stylesheet" href="../../bct-system.css?v=header">
+<link rel="stylesheet" href="../../bct-system.css?v=pad">
 <style>
   /* header sits on the hero; keep the same canvas colour, including while scrolling */
   #bctnav{background:#f3f4f6!important}
 </style>
-<script src="../../bct-system.js" defer></script>
+<script src="../../bct-system.js?v=blue" defer></script>
 </head>
 <body class="bct-dark">
 
@@ -535,7 +536,7 @@
 </section>
 <div class="hero-cardwrap">
   <div class="hero-card">
-  <div><span class="hero-ic"><img src="img/icons/master.webp" alt=""></span><div><b data-tc="主資料">Master data</b><p data-tc="產品、經銷商、價格、庫存、序號、折讓與 BOM，全部來自同一個來源。">Products, dealers, prices, stock, serial numbers, allowances and BOMs, all from one source.</p></div></div>
+  <div><span class="hero-ic"><img src="img/icons/master.webp" alt=""></span><div><b data-tc="主資料">Master data</b><p class="rows"><span data-tc="產品">Products</span><span data-tc="經銷商">Dealers</span><span data-tc="價格">Prices</span><span data-tc="庫存">Stock</span><span data-tc="序號">Serial numbers</span><span data-tc="折讓與 BOM">Allowances and BOMs</span><span data-tc="全部來自同一個來源。">All from one source.</span></p></div></div>
   <div><span class="hero-ic"><img src="img/icons/b2b.webp" alt=""></span><div><b data-tc="B2B 下單">B2B ordering</b><p data-tc="經銷商訂單含配貨與交期，即時與夜間批次。">Dealer orders with allocation and promise dates, real time and overnight.</p></div></div>
   <div><span class="hero-ic"><img src="img/icons/b2c.webp" alt=""></span><div><b data-tc="B2C 下單">B2C ordering</b><p data-tc="門市 POS 與電商訂單，一路處理到出貨。">Point-of-sale and e-commerce purchases through to fulfilment.</p></div></div>
   <div><span class="hero-ic"><img src="img/icons/access.webp" alt=""></span><div><b data-tc="權限與金流">Access &amp; payments</b><p data-tc="金流、帳號與角色權限，讓各市場資料彼此隔離。">Payment, account and role services that keep each market apart.</p></div></div>
@@ -729,7 +730,7 @@
   reveals.forEach(el => io.observe(el));
 </script>
 <footer id="bctftr">© 2026 BCT Taipei. All rights reserved. · Bahwan CyberTek Group</footer>
-<script src="../../i18n.js?v=20261217a"></script>
+<script src="../../i18n.js?v=20261217b"></script>
 <script>
 (function(){
   const hero=document.getElementById('hero');

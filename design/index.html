@@ -5,32 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Design Studio · BCT Taipei</title>
 <meta name="description" content="The design team at BCT Taipei: research, UX, UI, motion and design systems for products that ship.">
-<link rel="preconnect" href="https://api.fontshare.com">
-<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
-<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --font-sans:"General Sans",-apple-system,system-ui,"Segoe UI",Roboto,"PingFang TC","Noto Sans TC",sans-serif;
+  --font-sans:"Poppins",-apple-system,system-ui,"Segoe UI",Roboto,"PingFang TC","Noto Sans TC",sans-serif;
   --text-display:clamp(36px,5vw,64px);
   --text-heading:clamp(30px,3.5vw,44px);
   --text-subheading:clamp(22px,2vw,26px);
   --text-body:16px;
   --text-small:14px;
   --text-label:12px;
-  --text-menu:clamp(40px,10vw,64px);
+  --text-menu:24px;
   --leading-body:1.6;
   --leading-heading:1.15;
-  --bg:#F7F4EF;
+  --bg:#FAF8F5;
   --paper:#FFFDF9;
   --sand:#E6E1D8;
   --sand-2:#EFEAE3;
   --stone:#B8B0A2;
-  --ink:#1A1A1A;
+  --ink:#191D1F;
   --ink-2:#414B59;
   --ink-3:#5D6673;
-  --blue:#0A7BC4;
-  --blue-deep:#0B5A91;
-  --blue-soft:#BFE0F5;
+  --blue:#0092D7;
+  --blue-deep:#0042B7;
+  --blue-soft:#C2F1FF;
   --peach:#E8996B;
   --mustard:#E3C065;
   --shadow-lg:0 24px 60px rgba(20,40,60,.16);
@@ -75,16 +75,16 @@ a{color:inherit;text-decoration:none}
 #nav.menuopen .navburger span:nth-child(2){opacity:0}
 #nav.menuopen .navburger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 #navmenu{display:none;position:fixed;inset:0;z-index:1;background:var(--bg);
-  flex-direction:column;justify-content:flex-start;gap:2px;padding:15vh 10vw 0;
+  flex-direction:column;justify-content:flex-start;gap:16px;padding:15vh 10vw 0;
   overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
   opacity:0;visibility:hidden;transform:translateY(-10px);
   transition:opacity .35s var(--ease),transform .4s var(--ease),visibility .35s}
 #nav.menuopen #navmenu{opacity:1;visibility:visible;transform:none}
 #navmenu>a,#navmenu .nm-worktrig{font-family:var(--font-sans);
   font-size:var(--text-menu);font-weight:700;color:var(--ink);text-decoration:none;
-  letter-spacing:-.02em;line-height:1.28;width:max-content;
+  letter-spacing:-.02em;line-height:1.28;width:max-content;padding:12px 0;
   opacity:0;transform:translateY(18px);transition:color .2s var(--ease)}
-#navmenu .nm-worktrig{display:inline-flex;align-items:center;gap:14px;background:none;border:none;cursor:pointer;padding:0}
+#navmenu .nm-worktrig{display:inline-flex;align-items:center;gap:14px;background:none;border:none;cursor:pointer;padding:12px 0}
 #navmenu>a:hover,#navmenu .nm-worktrig:hover{color:var(--blue)}
 #nav.menuopen #navmenu>a,#nav.menuopen #navmenu .nm-worktrig{opacity:1;transform:none;
   transition:opacity .45s var(--ease),transform .55s var(--ease),color .2s var(--ease)}
@@ -97,11 +97,11 @@ a{color:inherit;text-decoration:none}
 #navmenu .nm-work.open .nm-caret{transform:rotate(180deg)}
 #navmenu .nm-sub{display:flex;flex-direction:column;max-height:0;overflow:hidden;padding-left:2px;
   transition:max-height .45s var(--ease)}
-#navmenu .nm-work.open .nm-sub{max-height:70vh}
+#navmenu .nm-work.open .nm-sub{max-height:70vh;padding-top:16px}
 #navmenu .nm-sub a{font-size:var(--text-body);font-weight:500;color:#5a6470;text-decoration:none;
   padding:18px 0;line-height:1.2}
 #navmenu .nm-sub a:hover{color:var(--blue)}
-#navmenu .nm-sub a.current{color:var(--blue-deep);font-weight:600}
+#navmenu .nm-sub a.current{color:var(--blue);font-weight:600}
 #nav .menu{display:flex;gap:36px;margin:0 auto}
 #nav .menu a{font-size:var(--text-small);font-weight:600;color:#4a5462;text-decoration:none;
   transition:color .2s var(--ease)}
@@ -111,7 +111,7 @@ a{color:inherit;text-decoration:none}
   height:2px;background:var(--blue);border-radius:2px;transform:scaleX(0);transform-origin:center;
   transition:transform .3s var(--ease)}
 #nav .menu>a.active::after,#nav .navdrop .droptrig.active::after{transform:scaleX(1)}
-#nav .menu>a.active,#nav .navdrop .droptrig.active{color:var(--blue-deep)}
+#nav .menu>a.active,#nav .navdrop .droptrig.active{color:var(--blue)}
 #nav .navdrop{position:relative;display:flex;align-items:center}
 #nav .navdrop .droptrig{display:inline-flex;align-items:center;gap:5px}
 #nav .navdrop .caret{display:block;transition:transform .28s var(--ease)}
@@ -126,13 +126,20 @@ a{color:inherit;text-decoration:none}
 #nav .dropmenu::before{content:"";position:absolute;top:-16px;left:0;right:0;height:16px}
 #nav .navdrop:hover .dropmenu,#nav .navdrop:focus-within .dropmenu{
   opacity:1;visibility:visible;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+#nav .navdrop.shut .dropmenu,
+#nav .navdrop.shut:hover .dropmenu,
+#nav .navdrop.shut:focus-within .dropmenu{
+  opacity:0;visibility:hidden;pointer-events:none;transform:translateX(-50%) translateY(-8px)}
+#nav .navdrop.shut .caret,
+#nav .navdrop.shut:hover .caret,
+#nav .navdrop.shut:focus-within .caret{transform:none}
 #nav .dropmenu a{color:#3b4552;font-size:var(--text-small);font-weight:500;text-align:left;margin:0;
   padding:10px 18px;border-radius:12px;white-space:nowrap;
   transition:color .18s var(--ease),background .18s var(--ease),opacity .3s var(--ease),transform .3s var(--ease);
   opacity:0;transform:translateY(-7px)}
 #nav .navdrop:hover .dropmenu a,#nav .navdrop:focus-within .dropmenu a{opacity:1;transform:none}
-#nav .dropmenu a:hover{color:var(--blue-deep);background:rgba(20,40,60,.06)}
-#nav .dropmenu a.current{color:var(--blue-deep);background:rgba(10,123,196,.08);font-weight:600}
+#nav .dropmenu a:hover,#nav .dropmenu a.current{color:var(--blue);background:rgba(0,146,215,.08)}
+#nav .dropmenu a.current{font-weight:600}
 #nav .dropmenu a:nth-child(1){transition-delay:0s,0s,.04s,.04s}
 #nav .dropmenu a:nth-child(2){transition-delay:0s,0s,.08s,.08s}
 #nav .dropmenu a:nth-child(3){transition-delay:0s,0s,.12s,.12s}
@@ -142,7 +149,7 @@ a{color:inherit;text-decoration:none}
 #nav .cta{font-size:var(--text-small);font-weight:700;color:#fff;background:var(--blue);
   text-decoration:none;padding:7px 15px;border-radius:999px;white-space:nowrap;
   transition:transform .18s var(--ease),box-shadow .18s var(--ease)}
-#nav .cta:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(10,123,196,.35)}
+#nav .cta:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(0,146,215,.35)}
 .langsw{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 12px}
 .langsw-nav{margin:0 18px 0 0}
 .langsw button{font-family:var(--font-sans);font-size:var(--text-small);font-weight:600;line-height:1;color:#5d6673;background:none;border:0;
@@ -177,12 +184,12 @@ a{color:inherit;text-decoration:none}
 /* ---------- Common ---------- */
 .tag{
   display:inline-block;background:var(--blue);color:#fff;
-  font-size:var(--text-label);font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  font-size:var(--text-label);font-weight:700;letter-spacing:0;text-transform:none;
   padding:5px 12px;border-radius:999px;transform:rotate(-3deg);
 }
 .tag.ink{background:var(--ink)}
 .tag.sand{background:var(--sand);color:var(--ink)}
-.eyebrow{font-size:var(--text-label);font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.eyebrow{font-size:var(--text-label);font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink-3)}
 h1,h2,h3{font-weight:600;letter-spacing:-.02em;line-height:var(--leading-heading)}
 h1{font-size:var(--text-display)}
 h2{font-size:var(--text-heading)}
@@ -817,7 +824,7 @@ html[lang="zh-Hant"] #navmenu{gap:26px}
   .cv-dots button{position:relative;z-index:1;width:11px;height:11px;padding:0;border-radius:50%;border:none;cursor:pointer;
     background:#b8b0a2;transition:background .25s cubic-bezier(.22,.61,.36,1),box-shadow .25s cubic-bezier(.22,.61,.36,1)}
   .cv-dots button.on{background:var(--blue);
-    box-shadow:0 0 0 3px var(--paper),0 0 0 6px rgba(10,123,196,.35),0 0 0 9px rgba(10,123,196,.12)}
+    box-shadow:0 0 0 3px var(--paper),0 0 0 6px rgba(0,146,215,.35),0 0 0 9px rgba(0,146,215,.12)}
 }
 @media(prefers-reduced-motion:reduce){.canvas-object{transition:none}}
 
@@ -826,7 +833,7 @@ html[lang="zh-Hant"] #navmenu{gap:26px}
   background:rgba(255,253,249,.82);box-shadow:0 6px 16px rgba(26,26,26,.05);
   opacity:0;translate:0 8px;transition:opacity .5s cubic-bezier(.22,.61,.36,1) .62s,translate .55s cubic-bezier(.22,.61,.36,1) .62s}
 .studio-canvas.cv-on .st-ai{opacity:1;translate:0 0}
-.st-ai-k{display:block;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:6px}
+.st-ai-k{display:block;font-size:12px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--blue);margin-bottom:6px}
 .st-ai code{display:inline-block;font:600 11.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);background:#E9E6E0;
   padding:5px 8px;border-radius:6px;letter-spacing:0}
 .st-ai p{margin:6px 0 0;font-size:12.5px;line-height:1.45;color:var(--ink-2)}
@@ -834,17 +841,17 @@ html[lang="zh-Hant"] #navmenu{gap:26px}
 .st-ai-i.is-wip .st-kind{color:#B3ADA2;border-color:#DDD8CF}
 .st-ai-i + .st-ai-i{margin-top:8px;padding-top:8px;border-top:1px dashed var(--sand)}
 .st-ai-h{display:flex;align-items:center;gap:4px 5px;flex-wrap:wrap;white-space:nowrap}
-.st-kind{font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);
-  border:1px solid rgba(10,123,196,.35);border-radius:999px;padding:2px 7px;line-height:1.2}
-html[lang="zh-Hant"] .st-ai-k{letter-spacing:.14em}
+.st-kind{font-size:12px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--blue);
+  border:1px solid rgba(0,146,215,.35);border-radius:999px;padding:2px 7px;line-height:1.2}
+html[lang="zh-Hant"] .st-ai-k{letter-spacing:0}
 @media(max-width:700px){.st-ai{opacity:1;translate:none;margin-top:12px}}
 @media(prefers-reduced-motion:reduce){.st-ai{opacity:1;translate:none}}
 /* END merged How we work */
 
 /* Section tags: the homepage speech-bubble "kick" design and pop behavior */
 .kick{display:inline-block;position:relative;background:var(--blue);color:#fff;
-  font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;
-  padding:5px 11px;border-radius:999px;margin-bottom:14px;box-shadow:0 6px 16px rgba(10,123,196,.26);
+  font-size:12px;letter-spacing:0;text-transform:none;font-weight:700;
+  padding:5px 11px;border-radius:999px;margin-bottom:14px;box-shadow:0 6px 16px rgba(0,146,215,.26);
   opacity:0;transform:translateY(14px) scale(.5);transform-origin:left center}
 .kick::after{content:"";position:absolute;left:13px;bottom:-4px;width:8px;height:8px;
   background:inherit;border-radius:50% 50% 50% 0;transform:rotate(-45deg)}
@@ -852,9 +859,9 @@ html[lang="zh-Hant"] .st-ai-k{letter-spacing:.14em}
 @keyframes kickpop{0%{opacity:0;transform:translateY(14px) scale(.5) rotate(-3.5deg)}
   55%{opacity:1;transform:translateY(-4px) scale(1.1) rotate(-3.5deg)}78%{transform:translateY(1px) scale(.97) rotate(-3.5deg)}
   100%{opacity:1;transform:rotate(-3.5deg)}}
-html[lang="zh-Hant"] .kick{font-size:11px;letter-spacing:.14em}
-.process-heading.kick{margin-bottom:28px;font-size:10px;letter-spacing:.1em}
-html[lang="zh-Hant"] .process-heading.kick{font-size:11px}
+html[lang="zh-Hant"] .kick{font-size:12px;letter-spacing:0}
+.process-heading.kick{margin-bottom:28px;font-size:12px;letter-spacing:0}
+html[lang="zh-Hant"] .process-heading.kick{font-size:12px}
 @media (prefers-reduced-motion:reduce){.kick{opacity:1;transform:rotate(-3.5deg)}.kick.in{animation:none}}
 </style>
 </head>
@@ -875,7 +882,7 @@ html[lang="zh-Hant"] .process-heading.kick{font-size:11px}
         </div>
       </div>
       <div class="navdrop">
-        <a class="droptrig" href="../index.html#cases2">Case Studies <svg class="caret" width="11" height="7" viewBox="0 0 11 7" fill="none" aria-hidden="true"><path d="M1 1.3 5.5 5.7 10 1.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="droptrig" href="../index.html#cases2">Case studies <svg class="caret" width="11" height="7" viewBox="0 0 11 7" fill="none" aria-hidden="true"><path d="M1 1.3 5.5 5.7 10 1.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <div class="dropmenu">
           <a href="../work/middle-platform/" data-tc="商務中台">Middle Platform</a>
           <a href="../work/drug-review/" data-tc="新藥審查 AI">Drug Review AI</a>
@@ -896,7 +903,7 @@ html[lang="zh-Hant"] .process-heading.kick{font-size:11px}
       </div>
     </div>
     <p class="langsw langsw-nav" data-noi18n aria-label="Language"></p>
-    <a class="cta" href="mailto:taipei-bct@bahwancybertek.com">Contact Us</a>
+    <a class="cta" href="mailto:taipei-bct@bahwancybertek.com">Contact us</a>
   </div>
   <div id="navmenu" aria-hidden="true">
     <a href="../index.html#svc">Services</a>
@@ -908,7 +915,7 @@ html[lang="zh-Hant"] .process-heading.kick{font-size:11px}
       </div>
     </div>
     <div class="nm-work">
-      <button class="nm-worktrig" aria-expanded="false">Case Studies <svg class="nm-caret" width="16" height="10" viewBox="0 0 11 7" fill="none" aria-hidden="true"><path d="M1 1.3 5.5 5.7 10 1.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="nm-worktrig" aria-expanded="false">Case studies <svg class="nm-caret" width="16" height="10" viewBox="0 0 11 7" fill="none" aria-hidden="true"><path d="M1 1.3 5.5 5.7 10 1.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="nm-sub">
         <a href="../work/middle-platform/" data-tc="商務中台">Middle Platform</a>
         <a href="../work/drug-review/" data-tc="新藥審查 AI">Drug Review AI</a>
@@ -1472,6 +1479,6 @@ html[lang="zh-Hant"] .process-heading.kick{font-size:11px}
 })();
 /* END merged How we work */
 </script>
-<script src="../i18n.js?v=20261217a"></script>
+<script src="../i18n.js?v=20261217b"></script>
 </body>
 </html>

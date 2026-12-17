@@ -10,7 +10,7 @@
 <link href="https://api.fontshare.com/v2/css?f[]=general-sans@300,400,500,600,700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --blue:#0a7bc4; --blue-deep:#0b5a91; --ink:#1a1a1a; --paper:#f7f4ef;
+    --blue:#0092d7; --blue-deep:#0042b7; --ink:#191d1f; --paper:#faf8f5;
     --shadow:0 10px 40px rgba(20,40,60,.18);
     --ease:cubic-bezier(.22,.61,.36,1);
   }
@@ -66,7 +66,7 @@
   .caption .num{font-size:12.5px;letter-spacing:.3em;color:#8a93a0;font-weight:600;margin-bottom:10px}
   .caption .kick,#finale .kick{display:inline-block;position:relative;background:var(--blue);color:#fff;
     font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;
-    padding:5px 11px;border-radius:999px;margin-bottom:14px;box-shadow:0 6px 16px rgba(10,123,196,.26);
+    padding:5px 11px;border-radius:999px;margin-bottom:14px;box-shadow:0 6px 16px rgba(0,146,215,.26);
     opacity:0;transform:translateY(14px) scale(.5);transform-origin:left center}
   .caption .kick::after,#finale .kick::after{content:"";position:absolute;left:13px;bottom:-4px;width:8px;height:8px;
     background:inherit;border-radius:50% 50% 50% 0;transform:rotate(-45deg)}
@@ -97,7 +97,7 @@
   .btn{display:inline-block;padding:12px 26px;border-radius:999px;font-weight:700;font-size:15px;
     text-decoration:none;transition:transform .18s var(--ease)}
   .btn:hover{transform:translateY(-2px)}
-  .btn-primary{background:var(--blue);color:#fff;box-shadow:0 6px 22px rgba(10,123,196,.38)}
+  .btn-primary{background:var(--blue);color:#fff;box-shadow:0 6px 22px rgba(0,146,215,.38)}
   .btn-ghost{border:2px solid var(--blue);color:var(--blue-deep);background:#fff}
 
   /* ---------- hero (z6) ---------- */
@@ -160,7 +160,7 @@
     font-size:clamp(44px,11vw,72px);font-weight:700;color:var(--ink);text-decoration:none;
     letter-spacing:-.02em;line-height:1.28;width:max-content;
     opacity:0;transform:translateY(18px);transition:color .2s var(--ease)}
-  #navmenu .nm-worktrig{display:inline-flex;align-items:center;gap:14px;background:none;border:none;cursor:pointer;padding:0}
+  #navmenu .nm-worktrig{display:inline-flex;align-items:center;gap:14px;background:none;border:none;cursor:pointer;padding:12px 0}
   #navmenu>a:hover,#navmenu .nm-worktrig:hover{color:var(--blue)}
   #nav.menuopen #navmenu>a,#nav.menuopen #navmenu .nm-worktrig{opacity:1;transform:none;
     transition:opacity .45s var(--ease),transform .55s var(--ease),color .2s var(--ease)}
@@ -173,7 +173,7 @@
   #navmenu .nm-work.open .nm-caret{transform:rotate(180deg)}
   #navmenu .nm-sub{display:flex;flex-direction:column;max-height:0;overflow:hidden;padding-left:2px;
     transition:max-height .45s var(--ease)}
-  #navmenu .nm-work.open .nm-sub{max-height:70vh}
+  #navmenu .nm-work.open .nm-sub{max-height:70vh;padding-top:16px}
   #navmenu .nm-sub a{font-size:clamp(16px,4.4vw,21px);font-weight:500;color:#5a6470;text-decoration:none;
     padding:8px 0;line-height:1.2}
   #navmenu .nm-sub a:hover{color:var(--blue)}
@@ -187,7 +187,7 @@
     height:2px;background:var(--blue);border-radius:2px;transform:scaleX(0);transform-origin:center;
     transition:transform .3s var(--ease)}
   #nav .menu>a.active::after,#nav .navdrop .droptrig.active::after{transform:scaleX(1)}
-  #nav .menu>a.active,#nav .navdrop .droptrig.active{color:var(--blue-deep)}
+  #nav .menu>a.active,#nav .navdrop .droptrig.active{color:var(--blue)}
   /* Work dropdown */
   #nav .navdrop{position:relative;display:flex;align-items:center}
   #nav .navdrop .droptrig{display:inline-flex;align-items:center;gap:5px}
@@ -203,12 +203,19 @@
   #nav .dropmenu::before{content:"";position:absolute;top:-16px;left:0;right:0;height:16px}
   #nav .navdrop:hover .dropmenu,#nav .navdrop:focus-within .dropmenu{
     opacity:1;visibility:visible;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+  #nav .navdrop.shut .dropmenu,
+  #nav .navdrop.shut:hover .dropmenu,
+  #nav .navdrop.shut:focus-within .dropmenu{
+    opacity:0;visibility:hidden;pointer-events:none;transform:translateX(-50%) translateY(-8px)}
+  #nav .navdrop.shut .caret,
+  #nav .navdrop.shut:hover .caret,
+  #nav .navdrop.shut:focus-within .caret{transform:none}
   #nav .dropmenu a{color:#3b4552;font-size:13px;font-weight:500;text-align:center;margin:0;
     padding:10px 18px;border-radius:12px;white-space:nowrap;
     transition:color .18s var(--ease),background .18s var(--ease),opacity .3s var(--ease),transform .3s var(--ease);
     opacity:0;transform:translateY(-7px)}
   #nav .navdrop:hover .dropmenu a,#nav .navdrop:focus-within .dropmenu a{opacity:1;transform:none}
-  #nav .dropmenu a:hover{color:var(--blue-deep);background:rgba(20,40,60,.06)}
+  #nav .dropmenu a:hover,#nav .dropmenu a.current{color:var(--blue);background:rgba(0,146,215,.08)}
   #nav .dropmenu a:nth-child(1){transition-delay:0s,0s,.04s,.04s}
   #nav .dropmenu a:nth-child(2){transition-delay:0s,0s,.08s,.08s}
   #nav .dropmenu a:nth-child(3){transition-delay:0s,0s,.12s,.12s}
@@ -219,7 +226,7 @@
   #nav .cta{font-size:12.5px;font-weight:700;color:#fff;background:var(--blue);
     text-decoration:none;padding:7px 15px;border-radius:999px;white-space:nowrap;
     transition:transform .18s var(--ease),box-shadow .18s var(--ease)}
-  #nav .cta:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(10,123,196,.35)}
+  #nav .cta:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(0,146,215,.35)}
   @media(max-width:760px){
     #nav .menu{display:none}                       /* desktop inline nav hidden */
     #nav .navburger{display:flex}                  /* hamburger shown */
@@ -237,7 +244,7 @@
   #dots button{position:relative;z-index:1;width:11px;height:11px;border-radius:50%;border:none;cursor:pointer;
     background:#b8b0a2;transition:background .25s var(--ease),box-shadow .25s var(--ease)}
   #dots button.on{background:var(--blue);
-    box-shadow:0 0 0 3px var(--paper),0 0 0 6px rgba(10,123,196,.35),0 0 0 9px rgba(10,123,196,.12)}
+    box-shadow:0 0 0 3px var(--paper),0 0 0 6px rgba(0,146,215,.35),0 0 0 9px rgba(0,146,215,.12)}
   #dots button::before{content:attr(data-label);position:absolute;bottom:22px;left:50%;
     transform:translateX(-50%) translateY(6px);background:#fff;color:var(--ink);
     font-weight:700;font-size:12.5px;padding:6px 14px;border-radius:999px;white-space:nowrap;
@@ -247,7 +254,7 @@
   @media(max-width:760px){#dots button::before{display:none}}   /* mobile: no white scene-label tooltip */
   #skip{display:none !important}  /* hidden for now (per request) — JS hooks stay intact */
   #skip{position:fixed;right:22px;bottom:22px;z-index:10;font-size:13px;font-weight:700;
-    color:var(--blue-deep);background:rgba(255,255,255,.85);border:1.5px solid rgba(11,90,145,.3);
+    color:var(--blue-deep);background:rgba(255,255,255,.85);border:1.5px solid rgba(0,66,183,.3);
     padding:9px 18px;border-radius:999px;cursor:pointer;backdrop-filter:blur(8px)}
   #hint{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:9;
     color:#fff;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;
@@ -626,7 +633,7 @@
   #cult h2 .w{display:inline-block;opacity:0;transform:translateY(24px);
     transition:opacity .7s var(--ease),transform .75s var(--ease)}
   #cult.in h2 .w{opacity:1;transform:none}
-  #cult h2 .si{color:#0C7BC5}
+  #cult h2 .si{color:#0092D7}
   #cult .cfade{opacity:0;transform:translateY(26px);
     transition:opacity .6s var(--ease),transform .7s var(--ease) var(--d,0s)}
   #cult.in .cfade{opacity:1;transform:none}
@@ -666,7 +673,7 @@
     .case,.case img,#cult img,.svc .go{transition:none}
   }
   #backstory{position:fixed;left:22px;bottom:22px;z-index:10;display:none;font-size:13px;font-weight:700;
-    color:var(--blue-deep);background:rgba(255,255,255,.85);border:1.5px solid rgba(11,90,145,.3);
+    color:var(--blue-deep);background:rgba(255,255,255,.85);border:1.5px solid rgba(0,66,183,.3);
     padding:9px 18px;border-radius:999px;cursor:pointer}
   #backstory{display:none!important}   /* removed per request */
   .scrollmore,#finale p.scrollmore{margin-top:18px;font-size:14px;font-weight:700;color:var(--blue)}
@@ -1911,6 +1918,28 @@ setInterval(()=>{
   if(state===-1 && heroFront.paused) heroFront.play().catch(()=>{});
   if(!busy){ primeConn(); primeConnR(); }
 },700);
+</script>
+<script>
+document.addEventListener("click", (e) => {
+  const hit = e.target.closest(".droptrig, .dropmenu a");
+  if (!hit) return;
+  const drop = hit.closest(".navdrop");
+  if (!drop) return;
+  drop.classList.add("shut");
+  if (drop.contains(document.activeElement)) document.activeElement.blur();
+  if (drop.dataset.shutArmed) return;
+  drop.dataset.shutArmed = "1";
+  const release = (ev) => {
+    if (ev.type === "pointermove" && drop.contains(ev.target)) return;
+    if (ev.type === "focusin" && drop.matches(":hover")) return;
+    drop.classList.remove("shut");
+    drop.dataset.shutArmed = "";
+    document.removeEventListener("pointermove", release);
+    drop.removeEventListener("focusin", release);
+  };
+  document.addEventListener("pointermove", release);
+  drop.addEventListener("focusin", release);
+});
 </script>
 </body>
 </html>
