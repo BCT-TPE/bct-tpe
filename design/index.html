@@ -29,7 +29,7 @@
   --ink-2:#414B59;
   --ink-3:#5D6673;
   --blue:#0092D7;
-  --blue-deep:#0042B7;
+  --blue-deep:#0092D7;
   --blue-soft:#C2F1FF;
   --peach:#E8996B;
   --mustard:#E3C065;
@@ -61,8 +61,7 @@ a{color:inherit;text-decoration:none}
    full-screen mobile menu inside the header box. At the very top it stays clear, so its
    hard bottom edge never slices the hero objects in half; it fades in once the page scrolls. */
 #nav::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
-  background:rgba(250,250,250,.72);
-  -webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);
+  background:#FAF8F5;
   opacity:0;transition:opacity .3s}
 #nav.navsolid::before{opacity:1}
 #nav.menuopen::before{opacity:0}
@@ -157,12 +156,14 @@ a{color:inherit;text-decoration:none}
 .langsw button:hover{color:var(--blue-deep)}
 .langsw button[aria-current="true"]{color:var(--ink)}
 .langsw span{color:#c9c3ba;font-size:var(--text-label)}
-@media(max-width:760px){
+@media(max-width:900px){
   #nav .menu{display:none}
   #nav .navburger{display:flex}
   #navmenu{display:flex}
-  #nav .bar{justify-content:space-between}
-  #nav .logo{position:absolute;left:50%;transform:translateX(-50%)}
+  #nav .bar{justify-content:flex-start;gap:12px}
+  #nav .logo{position:static;transform:none;margin:0;min-width:0;flex:0 1 auto}
+  #nav .logo img{height:26px;width:auto;max-width:100%}
+  #nav .cta{margin-left:auto;flex-shrink:0}
 }
 @media (max-width:640px){
   #nav .logo img{height:26px}
@@ -252,7 +253,7 @@ section{padding:clamp(72px,10vw,140px) 0;scroll-margin-top:72px}
 .hero-promise{font-size:var(--text-body);font-weight:400;line-height:var(--leading-body);color:var(--ink-3)}
 #nav .logo .logo-dark{display:none}
 
-@media(max-width:760px){
+@media(max-width:768px){
  .hero{padding-top:88px;padding-bottom:12px}
  .hero-top{gap:16px}
  .hero-intro{max-width:360px;margin-top:0;padding:0}
@@ -321,7 +322,7 @@ section{padding:clamp(72px,10vw,140px) 0;scroll-margin-top:72px}
 .hero.motion-paused .clay-fl{animation-play-state:paused}
 .clay-ground{position:absolute;inset:0}
 .hero-intro span{display:block;text-wrap:balance}
-@media(max-width:760px){
+@media(max-width:768px){
   .office-hero{height:100vh;height:100svh;min-height:0;padding-top:calc(var(--header-height,72px) + 18px);padding-bottom:0}
   .clay-frame{inset:0;left:0;width:auto;transform:none;aspect-ratio:auto}
   .clay-frame::before{display:none}
@@ -345,8 +346,9 @@ section{padding:clamp(72px,10vw,140px) 0;scroll-margin-top:72px}
 .office-hero h1{font-size:var(--text-display);max-width:960px}
 .office-hero .hero-intro{max-width:580px;color:#333B46;font-weight:500}
 .office-hero .hero-outcome{color:#2A323D}
-@media(max-width:760px){
+@media(max-width:768px){
  .office-hero .hero-top{gap:20px}
+ .office-hero .hero-intro{font-size:var(--text-small)}
  .office-hero .office-backdrop{object-position:50% bottom}
  .office-hero::before{background:linear-gradient(180deg,#fffdf9d9 0%,#fffdf9b3 36%,#fffdf92b 58%,transparent 75%)}
 }
@@ -367,6 +369,8 @@ section{padding:clamp(72px,10vw,140px) 0;scroll-margin-top:72px}
 .wwd-visual .graphic img{object-fit:contain}
 .wwd-visual .graphic.flir-g{background:linear-gradient(180deg,#12121C 0%,#0B0B13 60%,#08080F 100%)}
 .svc-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.svc-tabbar{display:none}
+.svc-panel-title{display:none}
 .svc{flex:0 0 auto;scroll-margin-top:110px;border-bottom:1px solid var(--sand);padding:22px 0}
 .svc.active{flex-grow:1}
 .svc:first-child{border-top:1px solid var(--sand)}
@@ -382,10 +386,10 @@ section{padding:clamp(72px,10vw,140px) 0;scroll-margin-top:72px}
 .svc-detail{padding-top:20px;animation:svc-reveal .4s ease both}
 .svc-detail[hidden]{display:none}
 .svc-detail p{font-size:var(--text-body);line-height:var(--leading-body);color:var(--ink-3)}
-.svc-offerings{display:flex;flex-direction:column;gap:8px;list-style:none;padding:0;margin:20px 0 0;font-size:var(--text-small);font-weight:600;color:var(--blue)}
+.svc-offerings{display:flex;flex-direction:column;gap:8px;list-style:none;padding:0;margin:20px 0 0;font-size:var(--text-small);font-weight:600;color:var(--blue-deep)}
 @keyframes svc-reveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(max-width:1080px){.wwd-showcase{grid-template-columns:minmax(270px,1fr) minmax(0,1.2fr);gap:28px}}
-@media(max-width:760px){.wwd-visual{grid-column:1;grid-row:1}.wwd-showcase>.svc-list{grid-column:1;grid-row:2}.wwd-head{margin-bottom:32px}.wwd-showcase{grid-template-columns:1fr;gap:24px;min-height:0}.wwd-visual .svc-image{height:360px}.svc{padding:18px 0}}
+@media(max-width:768px){.wwd-visual{grid-column:1;grid-row:1}.wwd-showcase>.svc-list{grid-column:1;grid-row:2}.wwd-head{margin-bottom:32px}.wwd-showcase{grid-template-columns:1fr;gap:24px;min-height:0}.wwd-visual .svc-image{height:360px}.svc{padding:18px 0}}
 /* ---------- Team ---------- */
 .team-wrap{text-align:center}
 .team-wrap .lead{margin:18px auto 0}
@@ -444,7 +448,7 @@ section{padding:clamp(72px,10vw,140px) 0;scroll-margin-top:72px}
 .rs-jump:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:2px}
 /* title: inset from the visible stage's top-left corner by the same amount on both sides (5.9% of the stage width), wherever the square artwork ends up */
 .rs-t{position:absolute;left:calc((100cqi - var(--rs-w))/2 + var(--rs-w)*.059);top:calc((100cqi - var(--rs-h))/2 + var(--rs-w)*.059);margin:0;color:#fff;font-weight:600;
-  font-size:max(13px,4.4cqi);line-height:1.12;letter-spacing:-.01em;text-wrap:balance}
+  font-size:max(10pt,4.4cqi);line-height:1.12;letter-spacing:-.01em;text-wrap:balance}
 .rs-t span{display:block;color:#3FC6F2}
 .rs-t.rs-white span{color:#fff}
 .rs-t.rs-violet span{color:#9C95F7}
@@ -457,35 +461,35 @@ section{padding:clamp(72px,10vw,140px) 0;scroll-margin-top:72px}
 .rs-sky .rs-t span{color:#1592E6}
 .rs-kpis{position:absolute;left:5.9%;top:21%;display:flex;gap:7.5cqi;color:#1B2748}
 .rs-kpis b{display:block;font-size:max(18px,6.6cqi);font-weight:600;line-height:1;letter-spacing:-.01em;white-space:nowrap}
-.rs-kpis small{margin-left:.25em;font-size:max(9px,2.3cqi);font-weight:600}
-.rs-kpis span{display:block;margin-top:.55em;font-size:max(9px,2.3cqi);font-weight:500;color:#6B7590;white-space:nowrap}
-html[lang="zh-Hant"] .rs-kpis span{font-size:max(9px,2.9cqi)}
+.rs-kpis small{margin-left:.25em;font-size:max(10pt,2.3cqi);font-weight:600}
+.rs-kpis span{display:block;margin-top:.55em;font-size:max(10pt,2.3cqi);font-weight:500;color:#6B7590;white-space:nowrap}
+html[lang="zh-Hant"] .rs-kpis span{font-size:max(10pt,2.9cqi)}
 /* Office Power slide 1: the chat bubble, request card and step labels are live text */
 .op-say{position:absolute;left:15.25%;top:26.56%;width:47.7%;height:9.88%;margin:0;padding:0 3.2cqi;box-sizing:border-box;
-  display:flex;align-items:center;font-size:max(8px,2.55cqi);font-weight:500;line-height:1.12;color:#2B3245}
+  display:flex;align-items:center;font-size:2.55cqi;font-weight:500;line-height:1.12;color:#2B3245}
 .op-rows{position:absolute;left:18.4%;width:41.2%;top:38.38%;height:20.8%;margin:0;display:grid;grid-template-rows:repeat(3,1fr)}
-.op-rows div{display:flex;align-items:center;justify-content:space-between;font-size:max(8px,2.5cqi);white-space:nowrap}
+.op-rows div{display:flex;align-items:center;justify-content:space-between;font-size:2.5cqi;white-space:nowrap}
 .op-rows dt{color:#8C93A3}
 .op-rows dd{margin:0;color:#2B3245;font-weight:500}
 .op-steps{list-style:none;margin:0;padding:0}
 .op-steps li{position:absolute;top:73.9%;translate:-50% 0;width:min-content;text-align:center;
-  font-size:max(7px,2.05cqi);font-weight:500;line-height:1.1;color:#2B3245}
+  font-size:2.05cqi;font-weight:500;line-height:1.1;color:#2B3245}
 html[lang="zh-Hant"] .op-steps li{width:auto;white-space:nowrap}
 /* RideLife food-map slide: UI copy laid onto the blank notification, tooltip and start button */
 .rl-notif{position:absolute;left:55%;top:22.2%;width:26.5%;rotate:-1.8deg;transform-origin:0 0;color:#1d2433;line-height:1.3}
-.rl-notif b{display:block;width:76%;font-size:max(7px,1.4cqi);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rl-notif span{display:block;margin-top:.3em;font-size:max(7px,1.3cqi);font-weight:500;color:#3a4256}
+.rl-notif b{display:block;width:76%;font-size:1.4cqi;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rl-notif span{display:block;margin-top:.3em;font-size:1.3cqi;font-weight:500;color:#3a4256}
 .rl-tip,.rl-start{position:absolute;translate:-50% -50%;white-space:nowrap;color:#fff}
-.rl-tip{left:50.05%;top:78.75%;font-size:max(7px,1.3cqi);font-weight:500;color:#e6e8f0}
-.rl-start{left:50.06%;top:86.2%;font-size:max(9px,2.2cqi);font-weight:700}
+.rl-tip{left:50.05%;top:78.75%;font-size:1.3cqi;font-weight:500;color:#e6e8f0}
+.rl-start{left:50.06%;top:86.2%;font-size:2.2cqi;font-weight:700}
 .rs-pains{list-style:none;margin:0;padding:0}
 .rs-pains li{position:absolute;width:42.7%;height:7.7%;display:grid;place-items:center;text-align:center;
-  color:#fff;font-weight:600;font-size:max(9px,2.3cqi);line-height:1.1}
+  color:#fff;font-weight:600;font-size:2.3cqi;line-height:1.1;white-space:nowrap}
 .rs-steps{list-style:none;margin:0;padding:0}
-.rs-steps li{position:absolute;top:86%;translate:-50% 0;white-space:nowrap;color:#fff;font-weight:600;font-size:max(9px,2.4cqi)}
+.rs-steps li{position:absolute;top:86%;translate:-50% 0;white-space:nowrap;color:#fff;font-weight:600;font-size:max(10pt,2.4cqi)}
 .rs-stats div{position:absolute;top:77%;translate:-50% 0;text-align:center;color:#fff;white-space:nowrap}
 .rs-stats b{display:block;font-size:max(18px,6.6cqi);font-weight:600;line-height:1;letter-spacing:-.01em}
-.rs-stats span{display:block;margin-top:.5em;font-size:max(9px,2.3cqi);font-weight:500;color:#dbe7ef}
+.rs-stats span{display:block;margin-top:.5em;font-size:max(10pt,2.3cqi);font-weight:500;color:#dbe7ef}
 .rs-nav{position:absolute;left:50%;bottom:9px;translate:-50% 0;z-index:2;display:flex;align-items:center;gap:10px}
 .rs-nav button{width:30px;height:30px;padding:0;display:grid;place-items:center;border-radius:50%;cursor:pointer;
   border:1px solid rgba(255,255,255,.28);background:rgba(10,14,24,.42);color:#fff;
@@ -494,10 +498,10 @@ html[lang="zh-Hant"] .op-steps li{width:auto;white-space:nowrap}
 .rs-nav button:active{transform:scale(.94)}
 .rs-nav button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .rs-nav svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.rs-count{min-width:38px;text-align:center;font-size:12px;font-weight:600;letter-spacing:.04em;color:rgba(255,255,255,.85)}
+.rs-count{min-width:38px;text-align:center;font-size:10pt;font-weight:600;letter-spacing:.04em;color:rgba(255,255,255,.85)}
 /* phones: arrows and counter sit centred at the bottom like desktop, but just under the artwork instead of on it —
    on a ~340px stage the overlay chips/labels come within 25px of the bottom edge, so there is no room for them inside */
-@media(max-width:760px){
+@media(max-width:768px){
   .wwd-visual .svc-image.rs{overflow:visible}
   #capabilities .wwd-visual{margin-bottom:52px}   /* room for the arrows under the artwork (figures are absolutely filled, so the space goes on the column) */
   .rs-nav{bottom:auto;top:calc(100% + 12px);gap:10px}
@@ -506,9 +510,10 @@ html[lang="zh-Hant"] .op-steps li{width:auto;white-space:nowrap}
   .rs-nav button:focus-visible{outline-color:#1B2748}
   .rs-count,.rs-light .rs-count{color:#1B2748}
 }
-html[lang="zh-Hant"] .rs-t{letter-spacing:.01em;font-size:max(13px,5.6cqi)}
-html[lang="zh-Hant"] .rs-pains li,html[lang="zh-Hant"] .rs-stats span{font-size:max(9px,2.9cqi)}
-html[lang="zh-Hant"] .rs-steps li{font-size:max(9px,3cqi)}
+html[lang="zh-Hant"] .rs-t{letter-spacing:.01em;font-size:max(10pt,5.6cqi)}
+html[lang="zh-Hant"] .rs-pains li{font-size:2.9cqi}
+html[lang="zh-Hant"] .rs-stats span{font-size:max(10pt,2.9cqi)}
+html[lang="zh-Hant"] .rs-steps li{font-size:max(10pt,3cqi)}
 @media(prefers-reduced-motion:reduce){.rs-slide{transition:none}}
 
 /* ---------- Team: bouncy entrance + living portraits ---------- */
@@ -532,7 +537,7 @@ html[lang="zh-Hant"] .rs-steps li{font-size:max(9px,3cqi)}
 
 /* ---------- Footer: same as the homepage ---------- */
 footer{border-top:1px solid #e6e1d8;padding:13px 6vw;font-size:14px;color:#4a5462;margin-top:clamp(72px,9vw,120px)}
-footer .fine{max-width:1080px;margin:0 auto;font-size:12.5px;color:#5d6673}
+footer .fine{max-width:1080px;margin:0 auto;font-size:10pt;color:#5d6673}
 
 /* ---------- Responsive ---------- */
 @media (max-width:860px){
@@ -548,22 +553,30 @@ footer .fine{max-width:1080px;margin:0 auto;font-size:12.5px;color:#5d6673}
 #capabilities .wwd-head{grid-column:1;grid-row:1}
 #capabilities .svc-list{grid-column:1;grid-row:2}
 #capabilities .wwd-visual{grid-column:2;grid-row:1 / 3}
-#capabilities .wwd-visual{height:100%;min-height:0;position:relative}
+#capabilities .wwd-visual{height:auto;aspect-ratio:1;align-self:start;min-height:0;position:relative}
 #capabilities .wwd-visual figure{position:absolute;inset:0}
 #capabilities .wwd-visual figure{min-height:0}
 #capabilities .wwd-visual .svc-image{height:100%;min-height:0}
 
-@media(max-width:760px){
-  #capabilities{--section-pad:28px}
+@media(max-width:768px){
+  #capabilities{--section-pad:28px;min-height:0;display:block}
   #capabilities .wwd-head h2{font-size:var(--text-subheading);margin-top:8px}
-  #capabilities .wwd-showcase{grid-template-columns:1fr;grid-template-rows:auto auto auto;gap:16px;min-height:0}
-  #capabilities .wwd-head{grid-column:1;grid-row:1;margin-bottom:12px}
+  #capabilities .wwd-showcase{grid-template-columns:1fr;grid-template-rows:auto auto auto auto;gap:16px;min-height:0}
+  #capabilities .wwd-head{grid-column:1;grid-row:1;margin-bottom:4px}
+  #capabilities .svc-tabbar{grid-column:1;grid-row:2;display:flex;gap:0;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0;padding:0;border-bottom:1px solid var(--sand)}
+  #capabilities .svc-tabbar::-webkit-scrollbar{display:none}
+  #capabilities .svc-tabbar h3{margin:0;flex:1 0 auto;scroll-snap-align:start}
+  #capabilities .svc-tabbar .svc-toggle{width:100%;justify-content:center;min-height:44px;padding:14px 8px 16px;border:0;border-radius:0;background:none;color:var(--ink-3);font-size:16px;font-weight:600;white-space:nowrap;box-shadow:inset 0 -2px 0 transparent;margin-bottom:-1px}
+  #capabilities .svc-tabbar .svc-toggle::after{content:none}
+  #capabilities .svc-tabbar .svc-number{display:none}
+  #capabilities .svc-tabbar .svc-title{gap:0}
+  #capabilities .svc-tabbar .svc-toggle[aria-expanded="true"]{background:none;color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
   #capabilities .svc-list{grid-column:1;grid-row:3}
-  #capabilities .wwd-visual{grid-column:1;grid-row:2}
-  #capabilities .wwd-visual{height:88vw}
-  #capabilities .wwd-visual .svc-image{height:100%;min-height:0;padding:12px}
-  #capabilities .svc{padding:12px 0}
-  #capabilities .svc-detail{padding-top:12px}
+  #capabilities .svc{border:0;padding:0}
+  #capabilities .svc:first-child{border-top:0}
+  #capabilities .svc-detail{padding-top:16px}
+  #capabilities .wwd-visual{grid-column:1;grid-row:4;height:auto;aspect-ratio:1;margin-top:8px}
+  #capabilities .wwd-visual .svc-image{height:100%;min-height:0;padding:0}
   #capabilities .svc-offerings{margin-top:14px;gap:6px}
   #capabilities .svc-offerings .rs-jump{display:inline-block;padding:7px 0}
 }
@@ -585,27 +598,27 @@ html[lang="zh-Hant"] #navmenu{gap:26px}
 .process-intro::before{content:"";position:absolute;inset:0;background-image:linear-gradient(to right,rgba(184,176,162,.09) 1px,transparent 1px),linear-gradient(to bottom,rgba(184,176,162,.09) 1px,transparent 1px);background-size:40px 40px;pointer-events:none}
 .process-intro-copy{position:relative;z-index:2;text-align:center;width:76%;max-width:920px;isolation:isolate}
 .process-intro-copy::before{content:"";position:absolute;z-index:-1;inset:-110px -100px;background:radial-gradient(ellipse at center,var(--paper) 0%,var(--paper) 35%,rgba(255,253,249,.94) 48%,rgba(255,253,249,0) 73%);pointer-events:none}
-.process-heading{display:inline-block;padding:9px 16px;border-radius:7px;background:var(--ink);color:var(--paper);font-size:13px;font-weight:500;letter-spacing:.02em;margin:0 0 28px}
+.process-heading{display:inline-block;padding:9px 16px;border-radius:7px;background:var(--ink);color:var(--paper);font-size:10pt;font-weight:500;letter-spacing:.02em;margin:0 0 28px}
 .process-intro h3{font-size:clamp(30px,4.2vw,52px);font-weight:700;letter-spacing:-.015em;line-height:1.28;margin:0}
 .process-intro h3 span{display:block;color:var(--blue);text-wrap:balance}
 .process-topics{position:absolute;inset:0;pointer-events:none}
-.process-topic{position:absolute;left:50%;top:50%;padding:7px 12px;border-radius:6px;white-space:nowrap;font-size:clamp(10px,.95vw,13px);font-weight:500;background:var(--sand-2);color:var(--ink);transform:translate(-50%,-50%) translate(var(--tx),var(--ty)) rotate(var(--tilt));will-change:transform,opacity}
+.process-topic{position:absolute;left:50%;top:50%;padding:7px 12px;border-radius:6px;white-space:nowrap;font-size:10pt;font-weight:500;background:var(--sand-2);color:var(--ink);transform:translate(-50%,-50%) translate(var(--tx),var(--ty)) rotate(var(--tilt));will-change:transform,opacity}
 .process-topic:nth-child(5n+1){background:var(--blue);color:var(--paper)}
 .process-topic:nth-child(5n+2){background:var(--mustard)}
 .process-topic:nth-child(5n+3){background:var(--peach)}
 .process-topic:nth-child(5n+4){background:var(--blue-soft)}
 .stage-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:24px;padding:0 20px}
-.stage-tags span{font-size:12px;font-weight:500;padding:8px 13px;border-radius:6px;background:var(--blue-soft);color:var(--ink)}
+.stage-tags span{font-size:10pt;font-weight:500;padding:8px 13px;border-radius:6px;background:var(--blue-soft);color:var(--ink)}
 .stage-tags span:nth-child(2){background:var(--sand-2)}
 .stage-tags span:nth-child(3){background:var(--mustard)}
-@media(max-width:700px){
+@media(max-width:768px){
  .stage-tags{gap:6px;margin-top:18px}
- .stage-tags span{font-size:10px;padding:7px 9px}
+ .stage-tags span{font-size:10pt;padding:7px 9px}
  .process-intro-copy{width:91%}
  .process-intro-copy::before{inset:-90px -45px}
- .process-heading{margin-bottom:22px;font-size:12px}
+ .process-heading{margin-bottom:22px;font-size:10pt}
 
- .process-topic{font-size:10px;padding:6px 8px}
+ .process-topic{font-size:10pt;padding:6px 8px}
  .process-topic:nth-child(n+13){display:none}
 }
 @media(prefers-reduced-motion:reduce){
@@ -619,7 +632,7 @@ html[lang="zh-Hant"] #navmenu{gap:26px}
 .canvas-title{position:relative;z-index:1;text-align:center;padding:62px 20px 0;pointer-events:none}
 .canvas-title h2{font-size:clamp(34px,4.6vw,66px);line-height:1.08;letter-spacing:-.055em;margin:0 auto;max-width:840px}
 .canvas-title h2 span{display:block;color:var(--blue);text-wrap:balance}
-.canvas-title p{font-size:13px;color:var(--ink-3);margin:20px 0 0}
+.canvas-title p{font-size:10pt;color:var(--ink-3);margin:20px 0 0}
 .canvas-object{position:absolute;width:29%;max-width:350px;z-index:2;transform:rotate(var(--angle));transition:transform .35s var(--ease)}
 .canvas-object:nth-of-type(1){left:10%;top:310px;--angle:-9deg}
 .canvas-object:nth-of-type(2){right:8%;top:290px;--angle:8deg}
@@ -633,7 +646,7 @@ html[lang="zh-Hant"] #navmenu{gap:26px}
 .canvas-object button:hover img{transform:scale(1.04)}
 .object-label{display:inline-flex;gap:20px;align-items:center;padding:9px 16px;border:1px solid var(--sand);border-radius:7px;background:var(--paper);font-size:15px;font-weight:500;box-shadow:0 5px 10px rgba(26,26,26,.04)}
 .object-label b{font-size:18px;color:var(--blue);font-weight:400}
-.canvas-sticker{position:absolute;padding:9px 15px;border-radius:4px;font-size:12px;background:var(--blue-soft);color:var(--ink);transform:rotate(-7deg);pointer-events:none}
+.canvas-sticker{position:absolute;padding:9px 15px;border-radius:4px;font-size:10pt;background:var(--blue-soft);color:var(--ink);transform:rotate(-7deg);pointer-events:none}
 .canvas-sticker.one{left:5%;top:720px;background:var(--mustard)}
 .canvas-sticker.two{left:44%;top:430px;transform:rotate(8deg)}
 .canvas-sticker.three{right:8%;top:890px;background:var(--sand-2);transform:rotate(-4deg)}
@@ -642,27 +655,27 @@ html[lang="zh-Hant"] #navmenu{gap:26px}
 .canvas-card{position:absolute;z-index:1;top:12px;left:50%;width:290px;padding:28px;border:1px solid var(--sand);border-radius:16px;background:var(--paper);box-shadow:0 14px 40px rgba(26,26,26,.12);opacity:0;visibility:hidden;transform:translateX(-50%) scale(.88);transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .3s,visibility .55s;pointer-events:none;text-align:left}
 .canvas-object.is-open .canvas-card{opacity:1;visibility:visible;transform:translateX(calc(-50% + var(--card-shift))) scale(1);pointer-events:auto}
 .canvas-card h3{font-size:25px;letter-spacing:-.04em;margin:8px 0 12px}
-.canvas-card p{font-size:13px;line-height:1.65;color:var(--ink-2)}
+.canvas-card p{font-size:10pt;line-height:1.65;color:var(--ink-2)}
 .canvas-card .stage-tags{justify-content:flex-start;padding:0;gap:5px;margin-top:18px}
-.canvas-card .stage-tags span{font-size:10px;padding:6px 8px}
+.canvas-card .stage-tags span{font-size:10pt;padding:6px 8px}
 .canvas-card .detail-close{position:absolute;right:8px;top:8px;width:28px;height:28px;display:grid;place-items:center;border:1px solid var(--sand);border-radius:50%;background:var(--paper);font-size:18px;cursor:pointer;z-index:3}
-@media(max-width:700px){
+@media(max-width:768px){
  .canvas-card{top:170px;width:250px;padding:22px;z-index:3}
  .canvas-object.is-open .object-label{opacity:0;pointer-events:none}
  .canvas-object.is-open{z-index:10}
 }
-@media(max-width:700px){
+@media(max-width:768px){
  .studio-canvas{min-height:1000px;border-radius:26px}
  .canvas-title{padding:40px 16px 0}
  .canvas-title h2{font-size:34px}
- .canvas-title p{font-size:12px}
+ .canvas-title p{font-size:10pt}
  .canvas-object{width:46%;max-width:none}
  .canvas-object:nth-of-type(1){left:3%;top:340px}
  .canvas-object:nth-of-type(2){right:3%;top:430px}
  .canvas-object:nth-of-type(3){left:3%;top:670px}
  .canvas-object:nth-of-type(4){right:3%;top:740px;width:43%}
  .canvas-object img,.canvas-object:nth-of-type(3) img{height:160px}
- .object-label{font-size:13px;padding:8px 11px;gap:12px}
+ .object-label{font-size:10pt;padding:8px 11px;gap:12px}
  .canvas-sticker.one{top:590px;left:8%}
  .canvas-sticker.two{top:300px;left:58%}
  .canvas-sticker.three{top:960px}
@@ -685,7 +698,7 @@ html[lang="zh-Hant"] #navmenu{gap:26px}
 .canvas-sticker.one{top:520px}
 .canvas-sticker.two{top:230px}
 .canvas-sticker.three{top:750px}
-@media(max-width:700px){
+@media(max-width:768px){
  .studio-canvas{min-height:850px}
  .canvas-object:nth-of-type(1){top:140px}
  .canvas-object:nth-of-type(2){top:230px}
@@ -714,14 +727,14 @@ html[lang="zh-Hant"] #navmenu{gap:26px}
 .canvas-sticker.two{top:20%;left:34%}
 .canvas-sticker.three{top:89%;right:5%}
 .canvas-card{width:260px;padding:24px}
-@media(max-width:700px){
+@media(max-width:768px){
  .canvas-object{width:27%}
  .canvas-object:nth-of-type(1){left:0%;top:20%}
  .canvas-object:nth-of-type(2){left:24%;top:50%}
  .canvas-object:nth-of-type(3){left:48%;top:20%}
  .canvas-object:nth-of-type(4){left:73%;top:50%;width:27%}
  .canvas-object img,.canvas-object:nth-of-type(3) img{height:120px}
- .object-label{font-size:11px;padding:7px;gap:4px}
+ .object-label{font-size:10pt;padding:7px;gap:4px}
  .canvas-card{top:90px;width:250px;max-height:38svh;overflow:auto}
  .canvas-sticker.one{top:82%;left:4%}
  .canvas-sticker.two{top:9%;left:35%}
@@ -731,12 +744,12 @@ html[lang="zh-Hant"] #navmenu{gap:26px}
 /* Clay tool marks emerge beside their corresponding canvas objects. */
 .canvas-object .tool-pop{position:absolute;right:-22px;top:-34px;z-index:4;display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none;opacity:0;visibility:hidden;transform:translate(-18px,24px) scale(.55) rotate(-12deg);transition:transform .4s cubic-bezier(.22,1,.36,1),opacity .22s,visibility .4s}
 .canvas-object .tool-pop img{width:52px;height:52px;object-fit:contain;filter:drop-shadow(0 4px 4px rgba(26,26,26,.1))}
-.tool-pop > span{font-size:11px;font-weight:500;background:var(--paper);padding:4px 8px;border:1px solid var(--sand);border-radius:5px;white-space:nowrap}
+.tool-pop > span{font-size:10pt;font-weight:500;background:var(--paper);padding:4px 8px;border:1px solid var(--sand);border-radius:5px;white-space:nowrap}
 .canvas-object:hover .tool-pop,.canvas-object:focus-within .tool-pop{opacity:1;visibility:visible;transform:translate(0,0) scale(1) rotate(6deg)}
-@media(max-width:700px){
+@media(max-width:768px){
  .canvas-object .tool-pop{right:-8px;top:-46px}
  .canvas-object .tool-pop img{width:62px;height:62px}
- .tool-pop > span{font-size:9px}
+ .tool-pop > span{font-size:10pt}
 }
 @media(prefers-reduced-motion:reduce){.canvas-object .tool-pop{transition:none}}
 
@@ -751,9 +764,9 @@ html[lang="zh-Hant"] #navmenu{gap:26px}
 .card-points li::marker{color:var(--blue)}
 .card-points strong{font-weight:600;color:var(--ink)}
 .canvas-card .stage-tags{margin-top:23px;gap:6px}
-.canvas-card .stage-tags span{font-size:11px;padding:7px 9px;background:rgba(255,253,249,.72);border:1px solid rgba(255,253,249,.9);border-radius:8px}
+.canvas-card .stage-tags span{font-size:10pt;padding:7px 9px;background:rgba(255,253,249,.72);border:1px solid rgba(255,253,249,.9);border-radius:8px}
 .canvas-card .detail-close{width:32px;height:32px;right:11px;top:11px;box-shadow:inset 1px 2px 2px white,0 3px 0 var(--sand);background:var(--paper)}
-@media(max-width:700px){
+@media(max-width:768px){
  .canvas-card{width:min(310px,calc(100vw - 48px));padding:26px 22px;max-height:38svh;scrollbar-width:thin;overscroll-behavior:contain;border-radius:25px}
  .canvas-card h3{font-size:26px;margin-bottom:16px}
  .card-points{font-size:16px}
@@ -766,7 +779,7 @@ html[lang="zh-Hant"] #navmenu{gap:26px}
 .canvas-card .card-points{font-size:16px;line-height:1.5;padding-left:18px}
 .canvas-card .card-points li{padding-left:0;margin-bottom:8px}
 .canvas-card .card-points li:last-child{margin-bottom:0}
-@media(max-width:700px){.canvas-card{width:min(340px,calc(100vw - 40px));padding:24px 18px}}
+@media(max-width:768px){.canvas-card{width:min(340px,calc(100vw - 40px));padding:24px 18px}}
 
 
 /* Static stations: upright labels, always-visible bullet lists, no hover */
@@ -774,7 +787,7 @@ html[lang="zh-Hant"] #navmenu{gap:26px}
 .canvas-object:hover,.canvas-object:focus-within{rotate:none;z-index:2}
 .canvas-object .st{display:flex;flex-direction:column;align-items:center}
 .object-label{border:0;background:none;box-shadow:none;padding:4px 0 0;font-size:17px;font-weight:700;letter-spacing:-.01em}
-@media(max-width:700px){.object-label{font-size:13px;padding-top:2px}}
+@media(max-width:768px){.object-label{font-size:10pt;padding-top:2px}}
 .canvas-object .st img{rotate:var(--angle)}
 .station-points{list-style:disc;margin:12px 0 0;padding-left:20px;text-align:left;width:max-content;max-width:min(240px,100%);box-sizing:border-box;
   font-size:14px;line-height:1.55;color:var(--ink-2)}
@@ -783,9 +796,9 @@ html[lang="zh-Hant"] #navmenu{gap:26px}
 .station-points li::marker{color:var(--blue)}
 .canvas-object .tool-pop{opacity:1;visibility:visible;transform:rotate(6deg);transition:none}
 @media(max-width:1080px){.canvas-object .tool-pop{display:none}
- .station-points{font-size:12px;max-width:150px}
+ .station-points{font-size:10pt;max-width:150px}
 }
-@media(max-width:700px){.station-points{font-size:11px;max-width:150px;margin-top:8px;padding-left:16px}}
+@media(max-width:768px){.station-points{font-size:10pt;max-width:150px;margin-top:8px;padding-left:16px}}
 
 /* Micro-motion: flowing dashes, floating icons, bullets that light up */
 @keyframes dashflow{to{stroke-dashoffset:-13}}
@@ -805,26 +818,18 @@ html[lang="zh-Hant"] #navmenu{gap:26px}
 
 /* Mobile canvas: page scroll steps through the stations vertically; dots ride a dashed rail */
 .cv-dots{display:none}
-@media(max-width:700px){
+@media(max-width:768px){
   .canvas-start{height:460svh}
   .canvas-object{position:absolute!important;left:0!important;right:0;top:13%!important;width:100%!important;max-width:none;
-    display:flex;justify-content:center;padding:0 40px 0 56px;rotate:none;translate:0 0;
-    opacity:0;transform:translateY(46px);pointer-events:none;
-    transition:opacity .45s cubic-bezier(.22,.61,.36,1),transform .6s cubic-bezier(.22,.61,.36,1)}
-  .canvas-object.st-on{opacity:1;transform:none;pointer-events:auto}
-  .canvas-object.st-past{transform:translateY(-46px)}
+    display:flex;justify-content:center;padding:0 32px;rotate:none;translate:0 0;
+    opacity:0;transform:none;pointer-events:none;transition:none;will-change:transform}
+  .canvas-object.st-on{pointer-events:auto}
+  .canvas-flow-base,.canvas-flow-progress{animation-direction:reverse}
   .canvas-object img,.canvas-object:nth-of-type(3) img{height:150px}
   .object-label{font-size:16px}
   .station-points{font-size:14px;max-width:250px;margin-top:10px}
   .canvas-object{padding:0 32px}
   .canvas-object.st-on .station-points li{opacity:1;translate:0 0}
-  .cv-dots{position:absolute;left:50%;bottom:26px;translate:-50% 0;z-index:4;display:flex;align-items:center;gap:22px}
-  .cv-dots::before{content:"";position:absolute;left:8px;right:8px;top:50%;height:2px;margin-top:-1px;
-    background:rgba(26,26,26,.13);border-radius:1px}
-  .cv-dots button{position:relative;z-index:1;width:11px;height:11px;padding:0;border-radius:50%;border:none;cursor:pointer;
-    background:#b8b0a2;transition:background .25s cubic-bezier(.22,.61,.36,1),box-shadow .25s cubic-bezier(.22,.61,.36,1)}
-  .cv-dots button.on{background:var(--blue);
-    box-shadow:0 0 0 3px var(--paper),0 0 0 6px rgba(0,146,215,.35),0 0 0 9px rgba(0,146,215,.12)}
 }
 @media(prefers-reduced-motion:reduce){.canvas-object{transition:none}}
 
@@ -833,24 +838,24 @@ html[lang="zh-Hant"] #navmenu{gap:26px}
   background:rgba(255,253,249,.82);box-shadow:0 6px 16px rgba(26,26,26,.05);
   opacity:0;translate:0 8px;transition:opacity .5s cubic-bezier(.22,.61,.36,1) .62s,translate .55s cubic-bezier(.22,.61,.36,1) .62s}
 .studio-canvas.cv-on .st-ai{opacity:1;translate:0 0}
-.st-ai-k{display:block;font-size:12px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--blue);margin-bottom:6px}
+.st-ai-k{display:block;font-size:10pt;font-weight:700;letter-spacing:0;text-transform:none;color:var(--blue);margin-bottom:6px}
 .st-ai code{display:inline-block;font:600 11.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);background:#E9E6E0;
   padding:5px 8px;border-radius:6px;letter-spacing:0}
-.st-ai p{margin:6px 0 0;font-size:12.5px;line-height:1.45;color:var(--ink-2)}
+.st-ai p{margin:6px 0 0;font-size:10pt;line-height:1.45;color:var(--ink-2)}
 .st-ai-i.is-wip code{color:#A9A399;background:#F1EFEB}
 .st-ai-i.is-wip .st-kind{color:#B3ADA2;border-color:#DDD8CF}
 .st-ai-i + .st-ai-i{margin-top:8px;padding-top:8px;border-top:1px dashed var(--sand)}
 .st-ai-h{display:flex;align-items:center;gap:4px 5px;flex-wrap:wrap;white-space:nowrap}
-.st-kind{font-size:12px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--blue);
+.st-kind{font-size:10pt;font-weight:700;letter-spacing:0;text-transform:none;color:var(--blue);
   border:1px solid rgba(0,146,215,.35);border-radius:999px;padding:2px 7px;line-height:1.2}
 html[lang="zh-Hant"] .st-ai-k{letter-spacing:0}
-@media(max-width:700px){.st-ai{opacity:1;translate:none;margin-top:12px}}
+@media(max-width:768px){.st-ai{opacity:1;translate:none;margin-top:12px}}
 @media(prefers-reduced-motion:reduce){.st-ai{opacity:1;translate:none}}
 /* END merged How we work */
 
 /* Section tags: the homepage speech-bubble "kick" design and pop behavior */
 .kick{display:inline-block;position:relative;background:var(--blue);color:#fff;
-  font-size:12px;letter-spacing:0;text-transform:none;font-weight:700;
+  font-size:10pt;letter-spacing:0;text-transform:none;font-weight:700;
   padding:5px 11px;border-radius:999px;margin-bottom:14px;box-shadow:0 6px 16px rgba(0,146,215,.26);
   opacity:0;transform:translateY(14px) scale(.5);transform-origin:left center}
 .kick::after{content:"";position:absolute;left:13px;bottom:-4px;width:8px;height:8px;
@@ -859,9 +864,9 @@ html[lang="zh-Hant"] .st-ai-k{letter-spacing:0}
 @keyframes kickpop{0%{opacity:0;transform:translateY(14px) scale(.5) rotate(-3.5deg)}
   55%{opacity:1;transform:translateY(-4px) scale(1.1) rotate(-3.5deg)}78%{transform:translateY(1px) scale(.97) rotate(-3.5deg)}
   100%{opacity:1;transform:rotate(-3.5deg)}}
-html[lang="zh-Hant"] .kick{font-size:12px;letter-spacing:0}
-.process-heading.kick{margin-bottom:28px;font-size:12px;letter-spacing:0}
-html[lang="zh-Hant"] .process-heading.kick{font-size:12px}
+html[lang="zh-Hant"] .kick{font-size:10pt;letter-spacing:0}
+.process-heading.kick{margin-bottom:28px;font-size:10pt;letter-spacing:0}
+html[lang="zh-Hant"] .process-heading.kick{font-size:10pt}
 @media (prefers-reduced-motion:reduce){.kick{opacity:1;transform:rotate(-3.5deg)}.kick.in{animation:none}}
 </style>
 </head>
@@ -1001,12 +1006,6 @@ html[lang="zh-Hant"] .process-heading.kick{font-size:12px}
   <article class="canvas-object"><div class="st"><img src="assets/process-canvas/prototype.webp" alt="" loading="lazy"><span class="object-label">Prototype</span><ul class="station-points"><li>Build faster with AI.</li><li>Test ideas in the browser.</li><li>Hand off ready-to-use assets.</li></ul><div class="st-ai"><div class="st-ai-i"><div class="st-ai-h"><code data-noi18n>/export-assets</code><span class="st-kind" data-noi18n>Skill</span></div><p>Names every icon in Figma and sets export formats, ready for handoff.</p></div><div class="st-ai-i is-wip"><div class="st-ai-h"><code data-noi18n>/prototype-starter</code><span class="st-kind" data-noi18n>Skill</span></div><p>Starts every prototype on the same single-file base and our own components.</p></div></div></div></article>
   <article class="canvas-object"><div class="st"><img src="assets/process-canvas/verify.webp" alt="" loading="lazy"><span class="object-label">Verify</span><ul class="station-points"><li>Test with real users.</li><li>Audit every screen.</li><li>Fix what matters before launch.</li></ul><div class="st-ai"><div class="st-ai-i is-wip"><div class="st-ai-h"><code data-noi18n>/ui-critique</code><span class="st-kind" data-noi18n>Skill</span></div><p>Two blind AI reviewers: one judges, one measures. Only issues both confirm make the report.</p></div><div class="st-ai-i is-wip"><div class="st-ai-h"><code data-noi18n>prototype-qa</code><span class="st-kind" data-noi18n>Agent</span></div><p>Checks every prototype change on its own: screenshots, contrast and layout.</p></div></div></div></article>
  </div>
-  <div class="cv-dots" aria-label="Steps">
-    <button type="button" aria-label="Insight" class="on"></button>
-    <button type="button" aria-label="Figure out"></button>
-    <button type="button" aria-label="Prototype"></button>
-    <button type="button" aria-label="Verify"></button>
-  </div>
  </div></div>
 </section>
 
@@ -1020,30 +1019,31 @@ html[lang="zh-Hant"] .process-heading.kick{font-size:12px}
 
     </div>
       <div class="wwd-visual"><figure class="svc-media active" id="svc-visual-0" aria-hidden="false"><div class="svc-image graphic rs" data-rs="research" aria-roledescription="carousel" aria-label="Genome Cache research story"><div class="rs-stage">
-<div class="rs-slide on" aria-hidden="false" style="background:linear-gradient(#012036,#001c2f)"><img class="rs-fill" src="assets/research-1.webp" srcset="assets/research-1.webp 1080w, assets/research-1-1600.webp 1600w" sizes="(max-width:760px) 100vw, 52vw" alt="" aria-hidden="true" decoding="async" loading="lazy"><div class="rs-art"><img src="assets/research-1.webp" srcset="assets/research-1.webp 1080w, assets/research-1-1600.webp 1600w" sizes="(max-width:760px) 100vw, 52vw" alt="Genome Cache v1.0 quiz screens" width="1080" height="1080" decoding="async"><p class="rs-t">A learning adventure.<span>A challenge to engage.</span></p><ul class="rs-pains"><li style="left:5.7%;top:74.3%">Hard-to-read text</li><li style="left:51.6%;top:74.3%">Inconsistent UI</li><li style="left:5.7%;top:85.1%">Rigid screen layouts</li><li style="left:51.6%;top:85.1%">Low motivation to explore</li></ul></div></div>
-<div class="rs-slide" aria-hidden="true" style="background:linear-gradient(#012e47,#01253b)"><img class="rs-fill" src="assets/research-2.webp" srcset="assets/research-2.webp 1080w, assets/research-2-1600.webp 1600w" sizes="(max-width:760px) 100vw, 52vw" alt="" aria-hidden="true" decoding="async" loading="lazy"><div class="rs-art"><img src="assets/research-2.webp" srcset="assets/research-2.webp 1080w, assets/research-2-1600.webp 1600w" sizes="(max-width:760px) 100vw, 52vw" alt="From the old app through user flows to the redesigned Genome Cache" width="1080" height="1080" decoding="async" loading="lazy"><p class="rs-t">Turn friction<span>into discovery.</span></p><ol class="rs-steps"><li style="left:19.7%">UX Research</li><li style="left:50%">Deep Focus</li><li style="left:80.2%">UI Design System</li></ol></div></div>
-<div class="rs-slide" aria-hidden="true" style="background:linear-gradient(#01263c,#002235)"><img class="rs-fill" src="assets/research-3.webp" srcset="assets/research-3.webp 1080w, assets/research-3-1600.webp 1600w" sizes="(max-width:760px) 100vw, 52vw" alt="" aria-hidden="true" decoding="async" loading="lazy"><div class="rs-art"><img src="assets/research-3.webp" srcset="assets/research-3.webp 1080w, assets/research-3-1600.webp 1600w" sizes="(max-width:760px) 100vw, 52vw" alt="The redesigned Genome Cache: quiz, scientist cards and rewards" width="1080" height="1080" decoding="async" loading="lazy"><p class="rs-t">Designed for<span>continued discovery.</span></p><div class="rs-stats"><div style="left:28.5%"><b>+40%</b><span>Time spent in app</span></div><div style="left:71.7%"><b>4.8</b><span>User CSAT score</span></div></div></div></div>
+<div class="rs-slide on" aria-hidden="false" style="background:linear-gradient(#012036,#001c2f)"><img class="rs-fill" src="assets/research-1.webp" srcset="assets/research-1.webp 1080w, assets/research-1-1600.webp 1600w" sizes="(max-width:768px) 100vw, 52vw" alt="" aria-hidden="true" decoding="async" loading="lazy"><div class="rs-art"><img src="assets/research-1.webp" srcset="assets/research-1.webp 1080w, assets/research-1-1600.webp 1600w" sizes="(max-width:768px) 100vw, 52vw" alt="Genome Cache v1.0 quiz screens" width="1080" height="1080" decoding="async"><p class="rs-t">A learning adventure.<span>A challenge to engage.</span></p><ul class="rs-pains"><li style="left:5.7%;top:74.3%">Hard-to-read text</li><li style="left:51.6%;top:74.3%">Inconsistent UI</li><li style="left:5.7%;top:85.1%">Rigid screen layouts</li><li style="left:51.6%;top:85.1%">Low motivation to explore</li></ul></div></div>
+<div class="rs-slide" aria-hidden="true" style="background:linear-gradient(#012e47,#01253b)"><img class="rs-fill" src="assets/research-2.webp" srcset="assets/research-2.webp 1080w, assets/research-2-1600.webp 1600w" sizes="(max-width:768px) 100vw, 52vw" alt="" aria-hidden="true" decoding="async" loading="lazy"><div class="rs-art"><img src="assets/research-2.webp" srcset="assets/research-2.webp 1080w, assets/research-2-1600.webp 1600w" sizes="(max-width:768px) 100vw, 52vw" alt="From the old app through user flows to the redesigned Genome Cache" width="1080" height="1080" decoding="async" loading="lazy"><p class="rs-t">Turn friction<span>into discovery.</span></p><ol class="rs-steps"><li style="left:19.7%">UX Research</li><li style="left:50%">Deep Focus</li><li style="left:80.2%">UI Design System</li></ol></div></div>
+<div class="rs-slide" aria-hidden="true" style="background:linear-gradient(#01263c,#002235)"><img class="rs-fill" src="assets/research-3.webp" srcset="assets/research-3.webp 1080w, assets/research-3-1600.webp 1600w" sizes="(max-width:768px) 100vw, 52vw" alt="" aria-hidden="true" decoding="async" loading="lazy"><div class="rs-art"><img src="assets/research-3.webp" srcset="assets/research-3.webp 1080w, assets/research-3-1600.webp 1600w" sizes="(max-width:768px) 100vw, 52vw" alt="The redesigned Genome Cache: quiz, scientist cards and rewards" width="1080" height="1080" decoding="async" loading="lazy"><p class="rs-t">Designed for<span>continued discovery.</span></p><div class="rs-stats"><div style="left:28.5%"><b>+40%</b><span>Time spent in app</span></div><div style="left:71.7%"><b>4.8</b><span>User CSAT score</span></div></div></div></div>
 </div><div class="rs-nav"><button type="button" class="rs-prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><span class="rs-count" data-noi18n aria-live="polite">1 / 3</span><button type="button" class="rs-next" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div><div class="svc-image graphic rs" data-rs="usability" hidden aria-roledescription="carousel" aria-label="RideLife usability testing story"><div class="rs-stage">
-<div class="rs-slide on" aria-hidden="false" style="background:linear-gradient(#0d1427,#172034)"><div class="rs-art rs-bleed"><img src="assets/usability-1.webp" srcset="assets/usability-1.webp 1080w, assets/usability-1-1600.webp 1600w" sizes="(max-width:760px) 100vw, 52vw" alt="A rider glancing at the RideLife app mounted on the handlebar" width="1080" height="1080" decoding="async" loading="lazy"><p class="rs-t rs-violet">Real riders.<span>Real roads.</span></p></div></div>
-<div class="rs-slide" aria-hidden="true" style="background:linear-gradient(#1d1f31,#11141c)"><img class="rs-fill" src="assets/usability-2.webp" srcset="assets/usability-2.webp 1080w, assets/usability-2-1600.webp 1600w" sizes="(max-width:760px) 100vw, 52vw" alt="" aria-hidden="true" decoding="async" loading="lazy"><div class="rs-art"><img src="assets/usability-2.webp" srcset="assets/usability-2.webp 1080w, assets/usability-2-1600.webp 1600w" sizes="(max-width:760px) 100vw, 52vw" alt="Five versions of the RideLife ride screen, from v1 to v5" width="1080" height="1080" decoding="async" loading="lazy"><p class="rs-t rs-violet">We test, learn<span>and ride again.</span></p><ol class="rs-steps"><li style="left:19.6%;top:81.8%">Test</li><li style="left:50%;top:81.8%">Learn</li><li style="left:80.2%;top:81.8%">Iterate</li></ol></div></div>
-<div class="rs-slide" aria-hidden="true" style="background:linear-gradient(#1d1f31,#0f131b)"><img class="rs-fill" src="assets/usability-3.webp" srcset="assets/usability-3.webp 1080w, assets/usability-3-1600.webp 1600w" sizes="(max-width:760px) 100vw, 52vw" alt="" aria-hidden="true" decoding="async" loading="lazy"><div class="rs-art"><img src="assets/usability-3.webp" srcset="assets/usability-3.webp 1080w, assets/usability-3-1600.webp 1600w" sizes="(max-width:760px) 100vw, 52vw" alt="RideLife food map: a nearby restaurant pops up as a notification while riding" width="1080" height="1080" decoding="async" loading="lazy"><p class="rs-t rs-violet">Riders asked, we built it.<span>A food map for every ride.</span></p><div class="rl-notif"><b>Food pick · BCT Roast Duck</b><span>Popular roast duck, 5 min away. It opens as you arrive, so grab a bite!</span></div><span class="rl-tip">1 h 30 min | 3 km</span><span class="rl-start">Start</span></div></div>
+<div class="rs-slide on" aria-hidden="false" style="background:linear-gradient(#0d1427,#172034)"><div class="rs-art rs-bleed"><img src="assets/usability-1.webp" srcset="assets/usability-1.webp 1080w, assets/usability-1-1600.webp 1600w" sizes="(max-width:768px) 100vw, 52vw" alt="A rider glancing at the RideLife app mounted on the handlebar" width="1080" height="1080" decoding="async" loading="lazy"><p class="rs-t rs-violet">Real riders.<span>Real roads.</span></p></div></div>
+<div class="rs-slide" aria-hidden="true" style="background:linear-gradient(#1d1f31,#11141c)"><img class="rs-fill" src="assets/usability-2.webp" srcset="assets/usability-2.webp 1080w, assets/usability-2-1600.webp 1600w" sizes="(max-width:768px) 100vw, 52vw" alt="" aria-hidden="true" decoding="async" loading="lazy"><div class="rs-art"><img src="assets/usability-2.webp" srcset="assets/usability-2.webp 1080w, assets/usability-2-1600.webp 1600w" sizes="(max-width:768px) 100vw, 52vw" alt="Five versions of the RideLife ride screen, from v1 to v5" width="1080" height="1080" decoding="async" loading="lazy"><p class="rs-t rs-violet">We test, learn<span>and ride again.</span></p><ol class="rs-steps"><li style="left:19.6%;top:81.8%">Test</li><li style="left:50%;top:81.8%">Learn</li><li style="left:80.2%;top:81.8%">Iterate</li></ol></div></div>
+<div class="rs-slide" aria-hidden="true" style="background:linear-gradient(#1d1f31,#0f131b)"><img class="rs-fill" src="assets/usability-3.webp" srcset="assets/usability-3.webp 1080w, assets/usability-3-1600.webp 1600w" sizes="(max-width:768px) 100vw, 52vw" alt="" aria-hidden="true" decoding="async" loading="lazy"><div class="rs-art"><img src="assets/usability-3.webp" srcset="assets/usability-3.webp 1080w, assets/usability-3-1600.webp 1600w" sizes="(max-width:768px) 100vw, 52vw" alt="RideLife food map: a nearby restaurant pops up as a notification while riding" width="1080" height="1080" decoding="async" loading="lazy"><p class="rs-t rs-violet">Riders asked, we built it.<span>A food map for every ride.</span></p><div class="rl-notif"><b>Food pick · BCT Roast Duck</b><span>Popular roast duck, 5 min away. It opens as you arrive, so grab a bite!</span></div><span class="rl-tip">1 h 30 min | 3 km</span><span class="rl-start">Start</span></div></div>
 </div><div class="rs-nav"><button type="button" class="rs-prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><span class="rs-count" data-noi18n aria-live="polite">1 / 3</span><button type="button" class="rs-next" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div></figure><figure class="svc-media" id="svc-visual-1" aria-hidden="true"><div class="svc-image graphic rs" data-rs="mockups" aria-roledescription="carousel" aria-label="FLIR METERLiNK design story"><div class="rs-stage">
-<div class="rs-slide on" aria-hidden="false" style="background:linear-gradient(#0f0f0f,#1f2f48)"><div class="rs-art rs-bleed"><img src="assets/design-1.webp" srcset="assets/design-1.webp 1080w, assets/design-1-1600.webp 1600w" sizes="(max-width:760px) 100vw, 52vw" alt="FLIR METERLiNK app held in hand, with a measurement card and the file transfer flow" width="1080" height="1080" decoding="async"><p class="rs-t rs-white">Complex data.<span>Clear interfaces.</span></p></div></div>
-<div class="rs-slide" aria-hidden="true" style="background:linear-gradient(#101010,#123161)"><div class="rs-art rs-bleed"><img src="assets/design-2.webp" srcset="assets/design-2.webp 1080w, assets/design-2-1600.webp 1600w" sizes="(max-width:760px) 100vw, 52vw" alt="METERLiNK UI components laid out as a kit" width="1080" height="1080" decoding="async" loading="lazy"><p class="rs-t rs-white">Many components.<span>One shared language.</span></p></div></div>
-<div class="rs-slide" aria-hidden="true" style="background:linear-gradient(#0d0d0d,#16427f)"><div class="rs-art rs-bleed"><img src="assets/design-3.webp" srcset="assets/design-3.webp 1080w, assets/design-3-1600.webp 1600w" sizes="(max-width:760px) 100vw, 52vw" alt="METERLiNK on phone and tablet with the same cards and charts" width="1080" height="1080" decoding="async" loading="lazy"><p class="rs-t rs-white">Different screens.<span>One coherent experience.</span></p></div></div>
+<div class="rs-slide on" aria-hidden="false" style="background:linear-gradient(#0f0f0f,#1f2f48)"><div class="rs-art rs-bleed"><img src="assets/design-1.webp" srcset="assets/design-1.webp 1080w, assets/design-1-1600.webp 1600w" sizes="(max-width:768px) 100vw, 52vw" alt="FLIR METERLiNK app held in hand, with a measurement card and the file transfer flow" width="1080" height="1080" decoding="async"><p class="rs-t rs-white">Complex data.<span>Clear interfaces.</span></p></div></div>
+<div class="rs-slide" aria-hidden="true" style="background:linear-gradient(#101010,#123161)"><div class="rs-art rs-bleed"><img src="assets/design-2.webp" srcset="assets/design-2.webp 1080w, assets/design-2-1600.webp 1600w" sizes="(max-width:768px) 100vw, 52vw" alt="METERLiNK UI components laid out as a kit" width="1080" height="1080" decoding="async" loading="lazy"><p class="rs-t rs-white">Many components.<span>One shared language.</span></p></div></div>
+<div class="rs-slide" aria-hidden="true" style="background:linear-gradient(#0d0d0d,#16427f)"><div class="rs-art rs-bleed"><img src="assets/design-3.webp" srcset="assets/design-3.webp 1080w, assets/design-3-1600.webp 1600w" sizes="(max-width:768px) 100vw, 52vw" alt="METERLiNK on phone and tablet with the same cards and charts" width="1080" height="1080" decoding="async" loading="lazy"><p class="rs-t rs-white">Different screens.<span>One coherent experience.</span></p></div></div>
 </div><div class="rs-nav"><button type="button" class="rs-prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><span class="rs-count" data-noi18n aria-live="polite">1 / 3</span><button type="button" class="rs-next" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div><div class="svc-image graphic rs rs-light rs-sky" data-rs="prototype" hidden aria-roledescription="carousel" aria-label="DM266 meter prototype story"><div class="rs-stage">
-<div class="rs-slide on" aria-hidden="false" style="background:linear-gradient(#ededed,#eaeaea)"><div class="rs-art rs-bleed"><img src="assets/prototype-2.webp" srcset="assets/prototype-2.webp 1080w, assets/prototype-2-1600.webp 1600w" sizes="(max-width:760px) 100vw, 52vw" alt="Turning the DM266 dial steps through measurement modes on the screen" width="1080" height="1080" decoding="async" loading="lazy"><p class="rs-t">From screens to<span>real interactions.</span></p></div></div>
+<div class="rs-slide on" aria-hidden="false" style="background:linear-gradient(#ededed,#eaeaea)"><div class="rs-art rs-bleed"><img src="assets/prototype-2.webp" srcset="assets/prototype-2.webp 1080w, assets/prototype-2-1600.webp 1600w" sizes="(max-width:768px) 100vw, 52vw" alt="Turning the DM266 dial steps through measurement modes on the screen" width="1080" height="1080" decoding="async" loading="lazy"><p class="rs-t">From screens to<span>real interactions.</span></p></div></div>
 <div class="rs-slide" aria-hidden="true" style="background:#e6e8e9"><div class="rs-art rs-bleed"><video class="rs-vid" src="assets/prototype-3.mp4" muted playsinline preload="none" aria-label="Animated DM266 prototype: the screen follows the dial and rotates with the device"></video><p class="rs-t">Motion that<span>explains everything.</span></p></div></div>
 </div><div class="rs-nav"><button type="button" class="rs-prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><span class="rs-count" data-noi18n aria-live="polite">1 / 2</span><button type="button" class="rs-next" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div></figure><figure class="svc-media" id="svc-visual-2" aria-hidden="true"><div class="svc-image graphic rs" data-rs="weekday" aria-roledescription="carousel" aria-label="Weekday app story"><div class="rs-stage">
-<div class="rs-slide on" aria-hidden="false" style="background:linear-gradient(#1f183d,#130f24)"><div class="rs-art rs-bleed"><img src="assets/weekday-1.webp" srcset="assets/weekday-1.webp 1080w, assets/weekday-1-1600.webp 1600w" sizes="(max-width:760px) 100vw, 52vw" alt="Office floor map with desk conflicts" width="1080" height="1080" decoding="async"><p class="rs-t rs-violet">Hybrid team.<span>Not enough desks.</span></p></div></div>
-<div class="rs-slide" aria-hidden="true" style="background:linear-gradient(#1f183d,#151028)"><div class="rs-art rs-bleed"><img src="assets/weekday-2.webp" srcset="assets/weekday-2.webp 1080w, assets/weekday-2-1600.webp 1600w" sizes="(max-width:760px) 100vw, 52vw" alt="Booking a desk in the Weekday app" width="1080" height="1080" decoding="async" loading="lazy"><p class="rs-t rs-violet">Book a desk<span>before you arrive.</span></p></div></div>
-<div class="rs-slide" aria-hidden="true" style="background:linear-gradient(#251a44,#1c1332)"><div class="rs-art rs-bleed"><img src="assets/weekday-3.webp" srcset="assets/weekday-3.webp 1080w, assets/weekday-3-1600.webp 1600w" sizes="(max-width:760px) 100vw, 52vw" alt="Colleagues working at their booked desks, with a Booked successfully confirmation" width="1080" height="1080" decoding="async" loading="lazy"><p class="rs-t rs-violet">Everyone<span>has a seat.</span></p></div></div>
+<div class="rs-slide on" aria-hidden="false" style="background:linear-gradient(#1f183d,#130f24)"><div class="rs-art rs-bleed"><img src="assets/weekday-1.webp" srcset="assets/weekday-1.webp 1080w, assets/weekday-1-1600.webp 1600w" sizes="(max-width:768px) 100vw, 52vw" alt="Office floor map with desk conflicts" width="1080" height="1080" decoding="async"><p class="rs-t rs-violet">Hybrid team.<span>Not enough desks.</span></p></div></div>
+<div class="rs-slide" aria-hidden="true" style="background:linear-gradient(#1f183d,#151028)"><div class="rs-art rs-bleed"><img src="assets/weekday-2.webp" srcset="assets/weekday-2.webp 1080w, assets/weekday-2-1600.webp 1600w" sizes="(max-width:768px) 100vw, 52vw" alt="Booking a desk in the Weekday app" width="1080" height="1080" decoding="async" loading="lazy"><p class="rs-t rs-violet">Book a desk<span>before you arrive.</span></p></div></div>
+<div class="rs-slide" aria-hidden="true" style="background:linear-gradient(#251a44,#1c1332)"><div class="rs-art rs-bleed"><img src="assets/weekday-3.webp" srcset="assets/weekday-3.webp 1080w, assets/weekday-3-1600.webp 1600w" sizes="(max-width:768px) 100vw, 52vw" alt="Colleagues working at their booked desks, with a Booked successfully confirmation" width="1080" height="1080" decoding="async" loading="lazy"><p class="rs-t rs-violet">Everyone<span>has a seat.</span></p></div></div>
 </div><div class="rs-nav"><button type="button" class="rs-prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><span class="rs-count" data-noi18n aria-live="polite">1 / 3</span><button type="button" class="rs-next" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div><div class="svc-image graphic rs rs-light" data-rs="office" hidden aria-roledescription="carousel" aria-label="Office Power AI product story"><div class="rs-stage">
-<div class="rs-slide on" aria-hidden="false" style="background:linear-gradient(#e5ecf5,#e5edf5)"><img class="rs-fill" src="assets/officepower-1.webp" srcset="assets/officepower-1.webp 1080w, assets/officepower-1-1600.webp 1600w" sizes="(max-width:760px) 100vw, 52vw" alt="" aria-hidden="true" decoding="async" loading="lazy"><div class="rs-art"><img src="assets/officepower-1.webp" srcset="assets/officepower-1.webp 1080w, assets/officepower-1-1600.webp 1600w" sizes="(max-width:760px) 100vw, 52vw" alt="An AI employee drafts a PTO request and walks it through four steps" width="1080" height="1080" decoding="async" loading="lazy"><p class="rs-t">One message.<span>Four steps done.</span></p><p class="op-say">Your request is ready, confirm and I’ll send it on.</p><dl class="op-rows"><div><dt>Type</dt><dd>PTO</dd></div><div><dt>Dates</dt><dd data-noi18n>2026/10/20-2026/10/31</dd></div><div><dt>Covering</dt><dd data-noi18n>Stella</dd></div></dl><ul class="op-steps"><li style="left:19.5%">Send Request</li><li style="left:32.6%">HR Group</li><li style="left:45.6%">Set Calendar</li><li style="left:58.7%">Confirm PTO</li></ul></div></div>
-<div class="rs-slide" aria-hidden="true" style="background:linear-gradient(#e2e8f4,#d6dadf)"><div class="rs-art rs-bleed"><img src="assets/officepower-2.webp" srcset="assets/officepower-2.webp 1080w, assets/officepower-2-1600.webp 1600w" sizes="(max-width:760px) 100vw, 52vw" alt="The Office Power leave request app built on top of the AI office" width="1080" height="1080" decoding="async" loading="lazy"><p class="rs-t">Idea to live.<span>In 15 minutes.</span></p></div></div>
-<div class="rs-slide" aria-hidden="true" style="background:linear-gradient(#d5d9e1,#d0d4da)"><img class="rs-fill" src="assets/officepower-3.webp" srcset="assets/officepower-3.webp 1080w, assets/officepower-3-1600.webp 1600w" sizes="(max-width:760px) 100vw, 52vw" alt="" aria-hidden="true" decoding="async" loading="lazy"><div class="rs-art"><img src="assets/officepower-3.webp" srcset="assets/officepower-3.webp 1080w, assets/officepower-3-1600.webp 1600w" sizes="(max-width:760px) 100vw, 52vw" alt="A network of AI employees at their desks, linked to one server" width="1080" height="1080" decoding="async" loading="lazy"><p class="rs-t">Not a chatbot.<span>An AI workforce.</span></p><div class="rs-kpis"><div><b>15<small>min</small></b><span>to launch</span></div><div><b>24/7</b><span>always on</span></div><div><b>100<small>%</small></b><span>budget control</span></div></div></div></div>
+<div class="rs-slide on" aria-hidden="false" style="background:linear-gradient(#e5ecf5,#e5edf5)"><img class="rs-fill" src="assets/officepower-1.webp" srcset="assets/officepower-1.webp 1080w, assets/officepower-1-1600.webp 1600w" sizes="(max-width:768px) 100vw, 52vw" alt="" aria-hidden="true" decoding="async" loading="lazy"><div class="rs-art"><img src="assets/officepower-1.webp" srcset="assets/officepower-1.webp 1080w, assets/officepower-1-1600.webp 1600w" sizes="(max-width:768px) 100vw, 52vw" alt="An AI employee drafts a PTO request and walks it through four steps" width="1080" height="1080" decoding="async" loading="lazy"><p class="rs-t">One message.<span>Four steps done.</span></p><p class="op-say">Your request is ready, confirm and I’ll send it on.</p><dl class="op-rows"><div><dt>Type</dt><dd>PTO</dd></div><div><dt>Dates</dt><dd data-noi18n>2026/10/20-2026/10/31</dd></div><div><dt>Covering</dt><dd data-noi18n>Stella</dd></div></dl><ul class="op-steps"><li style="left:19.5%">Send Request</li><li style="left:32.6%">HR Group</li><li style="left:45.6%">Set Calendar</li><li style="left:58.7%">Confirm PTO</li></ul></div></div>
+<div class="rs-slide" aria-hidden="true" style="background:linear-gradient(#e2e8f4,#d6dadf)"><div class="rs-art rs-bleed"><img src="assets/officepower-2.webp" srcset="assets/officepower-2.webp 1080w, assets/officepower-2-1600.webp 1600w" sizes="(max-width:768px) 100vw, 52vw" alt="The Office Power leave request app built on top of the AI office" width="1080" height="1080" decoding="async" loading="lazy"><p class="rs-t">Idea to live.<span>In 15 minutes.</span></p></div></div>
+<div class="rs-slide" aria-hidden="true" style="background:linear-gradient(#d5d9e1,#d0d4da)"><img class="rs-fill" src="assets/officepower-3.webp" srcset="assets/officepower-3.webp 1080w, assets/officepower-3-1600.webp 1600w" sizes="(max-width:768px) 100vw, 52vw" alt="" aria-hidden="true" decoding="async" loading="lazy"><div class="rs-art"><img src="assets/officepower-3.webp" srcset="assets/officepower-3.webp 1080w, assets/officepower-3-1600.webp 1600w" sizes="(max-width:768px) 100vw, 52vw" alt="A network of AI employees at their desks, linked to one server" width="1080" height="1080" decoding="async" loading="lazy"><p class="rs-t">Not a chatbot.<span>An AI workforce.</span></p><div class="rs-kpis"><div><b>15<small>min</small></b><span>to launch</span></div><div><b>24/7</b><span>always on</span></div><div><b>100<small>%</small></b><span>budget control</span></div></div></div></div>
 </div><div class="rs-nav"><button type="button" class="rs-prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><span class="rs-count" data-noi18n aria-live="polite">1 / 3</span><button type="button" class="rs-next" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div></figure></div>
-      <ol class="svc-list"><li class="svc active" id="service-research"><h3><button class="svc-toggle" id="svc-toggle-0" aria-expanded="true" aria-controls="svc-detail-0"><span class="svc-title"><span class="svc-number" aria-hidden="true">01</span><span>Research</span></span></button></h3><div class="svc-detail" id="svc-detail-0" role="region" aria-labelledby="svc-toggle-0"><p>Find the right problem to solve. We explore user needs, review existing experiences and test assumptions to help teams decide what matters most—and where to go next.</p><ul class="svc-offerings" aria-label="Research services"><li><button type="button" class="rs-jump" data-slide="0" data-rs="research">UX Research</button></li><li><button type="button" class="rs-jump" data-slide="0" data-rs="usability">Usability Testing</button></li></ul></div></li><li class="svc" id="service-ui"><h3><button class="svc-toggle" id="svc-toggle-1" aria-expanded="false" aria-controls="svc-detail-1"><span class="svc-title"><span class="svc-number" aria-hidden="true">02</span><span>Design</span></span></button></h3><div class="svc-detail" id="svc-detail-1" role="region" aria-labelledby="svc-toggle-1" hidden><p>Make complex products feel simple. We turn insights into clear interfaces, reusable design systems and interactive prototypes, helping teams align on the experience before development begins.</p><ul class="svc-offerings" aria-label="Design services"><li><button type="button" class="rs-jump" data-slide="0" data-rs="mockups">Mockups</button></li><li><button type="button" class="rs-jump" data-slide="0" data-rs="prototype">Prototype</button></li></ul></div></li><li class="svc" id="service-inhouse"><h3><button class="svc-toggle" id="svc-toggle-2" aria-expanded="false" aria-controls="svc-detail-2"><span class="svc-title"><span class="svc-number" aria-hidden="true">03</span><span>In-house</span></span></button></h3><div class="svc-detail" id="svc-detail-2" role="region" aria-labelledby="svc-toggle-2" hidden><p>We design for our own teams, too. From the BCT Website and presentation decks to Weekday, our work spans brand communication and tools for everyday work. We also explore AI products through Office Power, bringing AI agents into the workplace.</p><ul class="svc-offerings" aria-label="In-house services"><li><button type="button" class="rs-jump" data-slide="0" data-rs="weekday">Weekday App</button></li><li><button type="button" class="rs-jump" data-slide="0" data-rs="office">Office Power - AI product</button></li></ul></div></li></ol>
+      <div class="svc-tabbar" role="tablist" aria-label="What we do"></div>
+      <ol class="svc-list"><li class="svc active" id="service-research"><h3><button class="svc-toggle" id="svc-toggle-0" aria-expanded="true" aria-controls="svc-detail-0"><span class="svc-title"><span class="svc-number" aria-hidden="true">01</span><span>Research</span></span></button></h3><div class="svc-detail" id="svc-detail-0" role="region" aria-labelledby="svc-toggle-0"><p class="svc-panel-title">Research</p><p>Find the right problem to solve. We explore user needs, review existing experiences and test assumptions to help teams decide what matters most—and where to go next.</p><ul class="svc-offerings" aria-label="Research services"><li><button type="button" class="rs-jump" data-slide="0" data-rs="research">UX Research</button></li><li><button type="button" class="rs-jump" data-slide="0" data-rs="usability">Usability Testing</button></li></ul></div></li><li class="svc" id="service-ui"><h3><button class="svc-toggle" id="svc-toggle-1" aria-expanded="false" aria-controls="svc-detail-1"><span class="svc-title"><span class="svc-number" aria-hidden="true">02</span><span>Design</span></span></button></h3><div class="svc-detail" id="svc-detail-1" role="region" aria-labelledby="svc-toggle-1" hidden><p class="svc-panel-title">Design</p><p>Make complex products feel simple. We turn insights into clear interfaces, reusable design systems and interactive prototypes, helping teams align on the experience before development begins.</p><ul class="svc-offerings" aria-label="Design services"><li><button type="button" class="rs-jump" data-slide="0" data-rs="mockups">Mockups</button></li><li><button type="button" class="rs-jump" data-slide="0" data-rs="prototype">Prototype</button></li></ul></div></li><li class="svc" id="service-inhouse"><h3><button class="svc-toggle" id="svc-toggle-2" aria-expanded="false" aria-controls="svc-detail-2"><span class="svc-title"><span class="svc-number" aria-hidden="true">03</span><span>In-house</span></span></button></h3><div class="svc-detail" id="svc-detail-2" role="region" aria-labelledby="svc-toggle-2" hidden><p class="svc-panel-title">In-house</p><p>We design for our own teams, too. From the BCT Website and presentation decks to Weekday, our work spans brand communication and tools for everyday work. We also explore AI products through Office Power, bringing AI agents into the workplace.</p><ul class="svc-offerings" aria-label="In-house services"><li><button type="button" class="rs-jump" data-slide="0" data-rs="weekday">Weekday App</button></li><li><button type="button" class="rs-jump" data-slide="0" data-rs="office">Office Power - AI product</button></li></ul></div></li></ol>
     </div>
   </div>
 </section>
@@ -1143,7 +1143,7 @@ html[lang="zh-Hant"] .process-heading.kick{font-size:12px}
   const mobFloats = [...hero.querySelectorAll('.clay-fl')];
   mobFloats.forEach(el => { el.dataset.dx = el.style.getPropertyValue('--x');
     el.dataset.dy = el.style.getPropertyValue('--y'); el.dataset.dw = el.style.getPropertyValue('--w'); });
-  const mobMq = matchMedia('(max-width:760px)');
+  const mobMq = matchMedia('(max-width:768px)');
   const intro = hero.querySelector('.hero-top');
   const mBase = hero.querySelector('.clay-base'), mJanet = hero.querySelector('.tile-janet'), mCand = hero.querySelector('.tile-candace');
   /* cx: centre as share of screen width, cy: centre height above the bottom in units u, w: width in u, r: h/w */
@@ -1302,7 +1302,7 @@ html[lang="zh-Hant"] .process-heading.kick{font-size:12px}
     if (!rs) return;
     all.forEach(r => { r.hidden = r !== rs; if (r !== rs) r.querySelectorAll('video').forEach(v => v.pause()); });
     rsCtl.get(rs)(+b.dataset.slide || 0);
-    if (matchMedia('(max-width:760px)').matches) rs.scrollIntoView({behavior:'smooth', block:'center'});
+    if (matchMedia('(max-width:768px)').matches) rs.scrollIntoView({behavior:'smooth', block:'center'});
   }));
 
   /* hamburger -> full-screen menu overlay (mobile) */
@@ -1322,6 +1322,7 @@ html[lang="zh-Hant"] .process-heading.kick{font-size:12px}
   const svcItems = [...document.querySelectorAll('.svc')];
   const svcVisuals = [...document.querySelectorAll('.wwd-visual figure')];
   const svcMotions = new Map();
+  const buttonFor = item => document.querySelector('[aria-controls="'+item.querySelector('.svc-detail').id+'"]');
   const activateSvc = index => {
     if(svcItems[index].classList.contains('active'))return;
     const before=svcItems.map(item=>item.getBoundingClientRect().height);
@@ -1329,7 +1330,7 @@ html[lang="zh-Hant"] .process-heading.kick{font-size:12px}
     svcMotions.clear();
     svcItems.forEach((item,i) => {
       item.classList.toggle('active',i===index);
-      item.querySelector('button').setAttribute('aria-expanded',String(i===index));
+      buttonFor(item).setAttribute('aria-expanded',String(i===index));
       item.querySelector('.svc-detail').hidden=i!==index;
       svcVisuals[i].classList.toggle('active',i===index);
       svcVisuals[i].setAttribute('aria-hidden',String(i!==index));
@@ -1337,6 +1338,12 @@ html[lang="zh-Hant"] .process-heading.kick{font-size:12px}
     /* reopening a panel always starts its default story from slide 1, auto-advancing again */
     svcVisuals.forEach((f,i)=>{ if(i!==index) f.querySelectorAll('video').forEach(v=>v.pause()); });
     svcVisuals[index].querySelectorAll('.rs').forEach((rs,k)=>{ rs.hidden=k>0; const r=rsReset.get(rs); if(r) r(); });
+    if(matchMedia('(max-width:768px)').matches){
+      const btn=buttonFor(svcItems[index]), bar=btn.closest('.svc-tabbar');
+      if(bar){const b=btn.getBoundingClientRect(), r=bar.getBoundingClientRect();
+        bar.scrollBy({left:b.left-r.left-(r.width-b.width)/2,behavior:'smooth'});}
+      return;
+    }
     if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
       const after=svcItems.map(item=>item.getBoundingClientRect().height);
       svcItems.forEach((item,i)=>{
@@ -1356,9 +1363,20 @@ html[lang="zh-Hant"] .process-heading.kick{font-size:12px}
       if(!['ArrowDown','ArrowUp','Home','End'].includes(e.key))return;
       e.preventDefault();
       const next=e.key==='Home'?0:e.key==='End'?svcItems.length-1:(index+(e.key==='ArrowDown'?1:-1)+svcItems.length)%svcItems.length;
-      activateSvc(next);svcItems[next].querySelector('button').focus();
+      activateSvc(next);buttonFor(svcItems[next]).focus();
     });
   });
+  const svcTabbar=document.querySelector('.svc-tabbar');
+  const placeSvcTabs=()=>{
+    const mobile=matchMedia('(max-width:768px)').matches;
+    svcItems.forEach(item=>{
+      const h3=buttonFor(item).closest('h3');
+      if(mobile)svcTabbar.appendChild(h3);
+      else item.insertBefore(h3,item.querySelector('.svc-detail'));
+    });
+  };
+  placeSvcTabs();
+  matchMedia('(max-width:768px)').addEventListener('change',placeSvcTabs);
   const svcFromHash=()=>{const i=svcItems.findIndex(item=>'#'+item.id===location.hash);if(i>=0)activateSvc(i);};
   addEventListener('hashchange',svcFromHash);svcFromHash();
 
@@ -1412,7 +1430,7 @@ html[lang="zh-Hant"] .process-heading.kick{font-size:12px}
       x:object.offsetLeft + object.offsetWidth / 2,
       y:object.offsetTop + object.querySelector('img').offsetHeight / 2
     }));
-    const small=matchMedia('(max-width:700px)').matches;
+    const small=matchMedia('(max-width:768px)').matches;
     if(small){const o=flowObjects[0],img=o.querySelector('img');
       /* resting layout position (offsets ignore the slide-in transform) */
       const y=o.offsetTop+img.offsetTop+img.offsetHeight*.55,w=canvasSize.width;
@@ -1436,7 +1454,12 @@ html[lang="zh-Hant"] .process-heading.kick{font-size:12px}
     if(Math.abs(target-canvasVisual)<.0002)canvasVisual=target;
     const progress=canvasVisual;
     const gather = reducedMotion.matches ? 0 : smooth(clamp((progress-.08)/.3));
-    const reveal = smooth(clamp((progress-.3)/.45));
+    const smallCanvas=matchMedia('(max-width:768px)').matches;
+    /* On mobile the steps are already centred while the canvas is still fading in.
+       Finish that fade before Insight rests, so the step is fully opaque. */
+    const reveal = smallCanvas
+      ? (reducedMotion.matches||target>=.5 ? 1 : smooth(clamp((target-.28)/.22)))
+      : smooth(clamp((progress-.3)/.45));
     canvasIntro.style.opacity=1-smooth(clamp((progress-.3)/.2));
     canvasIntro.style.visibility=progress>.52?'hidden':'visible';
     canvasIntro.setAttribute('aria-hidden',String(progress>.52));
@@ -1449,11 +1472,33 @@ html[lang="zh-Hant"] .process-heading.kick{font-size:12px}
     canvas.inert=reveal<.92;
     canvas.classList.toggle('cv-on',reveal>=.92);
     const directions=[[-1,-1],[-.4,1],[.4,-1],[1,1]];
-    const smallCanvas=matchMedia('(max-width:700px)').matches;
-    const step=Math.min(flowObjects.length-1,Math.floor(clamp((progress-.5)/.44)*flowObjects.length));
+    const lastStep=flowObjects.length-1;
+    /* Mobile steps stay centred. The card only slides while the scroll crosses
+       the midpoint to the next step, so a stop never leaves a title cut off. */
+    const rawTravel=Math.min(lastStep,clamp(((smallCanvas?target:progress)-.5)/.44)*flowObjects.length);
+    const step=Math.min(lastStep,Math.round(rawTravel));
+    const centerTravel=raw=>{
+      if(raw<=0) return 0;
+      if(raw>=lastStep) return lastStep;
+      const index=Math.floor(raw);
+      const frac=raw-index;
+      const edge=.16;
+      if(frac<=.5-edge) return index;
+      if(frac>=.5+edge) return Math.min(lastStep,index+1);
+      return index+(frac-(.5-edge))/(edge*2);
+    };
+    const travel=smallCanvas?centerTravel(rawTravel):clamp((progress-.5)/.44)*flowObjects.length;
     flowObjects.forEach((object,index)=>{
-      if(smallCanvas){object.style.transform='';object.style.opacity='';
-        object.classList.toggle('st-on',index===step);object.classList.toggle('st-past',index<step);return;}
+      if(smallCanvas){
+        const phase=travel-index;
+        const w=canvasSize.introWidth||canvasStartScreen.clientWidth;
+        object.style.transform=`translate3d(${-phase*w}px,0,0)`;
+        const shown=clamp(1-Math.max(0,Math.abs(phase)-.15)/.85);
+        object.style.opacity=String(shown);
+        object.classList.toggle('st-on',phase>=-.5&&phase<.5);
+        object.classList.toggle('st-past',phase>=.5);
+        object.style.pointerEvents=phase>=-.45&&phase<.45?'auto':'none';
+        return;}
       object.classList.remove('st-on','st-past');
       const amount=reducedMotion.matches?Number(reveal>.5):smooth(clamp((reveal-index*.035)/.88));
       const [x,y]=directions[index];

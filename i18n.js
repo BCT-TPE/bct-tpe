@@ -323,6 +323,7 @@
     "Advanced Features": "進階功能",
     "Advanced Features of Our": "完整帳號系統的",
     "Comprehensive User Account System": "進階功能",
+    "Advanced Features of Our Comprehensive User Account System": "完整帳號系統的進階功能",
     "Multiple Login Methods": "多種登入方式",
     "Supports traditional login and integrates with social login options like Facebook, Google, LINE, and Apple ID to enhance user convenience.":
       "支援傳統帳密登入，並整合 Facebook、Google、LINE、Apple ID 等社群登入，使用更方便。",
@@ -337,7 +338,11 @@
       "管理並安全儲存姓名、電話、身體數據等個資，確保隱私保護，僅在授權情況下分享。",
     "Future-Ready Integration": "面向未來的整合",
     "Future-Ready Integration:": "面向未來的整合：",
+    "Future-Ready": "面向未來的",
+    "Integration:": "整合：",
+    "Centralizing": "集中化的",
     "Centralizing Identity Management": "集中化的身分管理",
+    "Identity Management": "身分管理",
     "Across Services": "，橫跨所有服務",
     "This account system will serve as the core identity management platform for other services, allowing for integration with multiple external systems in the future to provide unified authentication and user data management.":
       "這套帳號系統將成為其他服務的核心身分管理平台，未來可與多個外部系統整合，提供統一的驗證與使用者資料管理。",

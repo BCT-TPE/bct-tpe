@@ -107,7 +107,7 @@ nav#nav.scrolled { border-color: rgba(255,255,255,0.12); }
 .nav-btn {
   display: inline-flex; align-items: center;
   padding: 10px 24px; border-radius: 50px; border: none;
-  background: linear-gradient(135deg, #0042B7, #0092D7);
+  background: #0092D7;
   color: #fff; font-family:'Poppins', 'PingFang TC', 'Noto Sans TC', sans-serif;
   font-size: 14px; font-weight: 700;
   text-decoration: none; cursor: pointer;
@@ -296,6 +296,9 @@ section { width: 100%; }
   font-size: 40px; font-weight: 700; line-height: 1.3;
   color: var(--dark);
 }
+.challenge-content h2 .hb-tab{display:none}
+.hb-phone{display:none}
+.hero-text h1 .hb2{display:none}
 .challenge-content p {
   font-size: 20px; font-weight: 400; line-height: 1.6;
   color: var(--deep-blue);
@@ -360,13 +363,13 @@ section { width: 100%; }
   flex-shrink: 0;
   width: 34px; height: 34px; border-radius: 9px;
   display: flex; align-items: center; justify-content: center;
-  font-size: 13px; font-weight: 700;
+  font-size: 10pt; font-weight: 700;
   background: #E7EDF2; color: var(--mid-gray);
   transition: all .3s;
 }
 .flow-step.active .fs-num { background: var(--gradient); color: #fff; }
 .fs-title { display: block; font-size: 16px; font-weight: 600; color: var(--dark); margin-bottom: 3px; }
-.fs-desc  { display: block; font-size: 13px; line-height: 1.5; color: var(--mid-gray); }
+.fs-desc  { display: block; font-size: 10pt; line-height: 1.5; color: var(--mid-gray); }
 /* Stage area */
 .flow-stage-area {
   position: relative;
@@ -403,8 +406,8 @@ section { width: 100%; }
 }
 .doc-head { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
 .doc-badge { width: 26px; height: 26px; border-radius: 6px; background: var(--gradient); flex-shrink: 0;
-  display: flex; align-items: center; justify-content: center; font-size: 13px; }
-.doc-title { font-size: 11px; font-weight: 700; color: var(--deep-blue); letter-spacing: .3px; }
+  display: flex; align-items: center; justify-content: center; font-size: 10pt; }
+.doc-title { font-size: 10pt; font-weight: 700; color: var(--deep-blue); letter-spacing: .3px; }
 .doc-line { height: 7px; border-radius: 4px; background: #EEF2F5; margin-bottom: 9px; }
 .doc-line.w-90 { width: 90%; } .doc-line.w-70 { width: 70%; } .doc-line.w-80 { width: 80%; }
 .doc-line.w-50 { width: 50%; } .doc-line.w-60 { width: 60%; }
@@ -432,7 +435,7 @@ section { width: 100%; }
   box-shadow: 0 10px 24px rgba(6,174,234,.4);
 }
 .up-text { font-size: 14px; font-weight: 600; color: var(--deep-blue); margin-bottom: 4px; }
-.up-sub  { font-size: 12px; color: var(--mid-gray); margin-bottom: 18px; }
+.up-sub  { font-size: 10pt; color: var(--mid-gray); margin-bottom: 18px; }
 .up-bar { height: 7px; border-radius: 99px; background: #D5E7F2; overflow: hidden; }
 .up-bar > span {
   display: block; height: 100%; border-radius: 99px; background: var(--gradient);
@@ -462,7 +465,7 @@ section { width: 100%; }
   padding: 10px 14px; box-shadow: 0 6px 18px rgba(46,56,65,.06);
   opacity: 0; transform: translateX(14px);
 }
-.scan-chip .k { display: block; font-size: 10px; font-weight: 600; color: var(--mid-gray); text-transform:none; letter-spacing:0; }
+.scan-chip .k { display: block; font-size: 10pt; font-weight: 600; color: var(--mid-gray); text-transform:none; letter-spacing:0; }
 .scan-chip .v { display: block; font-size: 14px; font-weight: 600; color: var(--blue); }
 .flow-stage.active .scan-chip { animation: chipIn 2.6s ease infinite; }
 .flow-stage.active .scan-chip:nth-child(1) { animation-delay: .5s; }
@@ -480,7 +483,7 @@ section { width: 100%; }
 .sync-node {
   flex-shrink: 0; width: 150px; padding: 22px 16px;
   border-radius: 16px; text-align: center;
-  font-size: 13px; font-weight: 600; color: var(--deep-blue);
+  font-size: 10pt; font-weight: 600; color: var(--deep-blue);
 }
 .sync-node .sync-ic {
   width: 54px; height: 54px; margin: 0 auto 12px; border-radius: 14px;
@@ -504,7 +507,7 @@ section { width: 100%; }
 .sync-return {
   position: absolute; bottom: 46px; left: 50%; transform: translateX(-50%);
   display: inline-flex; align-items: center; gap: 8px;
-  background: #E8FDF5; color: #10B981; font-size: 13px; font-weight: 600;
+  background: #E8FDF5; color: #10B981; font-size: 10pt; font-weight: 600;
   padding: 8px 16px; border-radius: 99px;
 }
 
@@ -522,7 +525,7 @@ section { width: 100%; }
 }
 .track-port .lbl {
   position: absolute; left: 0; top: 14px; transform: translateX(-50%);
-  white-space: nowrap; font-size: 12px; font-weight: 600; color: var(--deep-blue);
+  white-space: nowrap; font-size: 10pt; font-weight: 600; color: var(--deep-blue);
 }
 .track-port.origin { left: 15%; top: 68%; }
 .track-port.dest   { left: 85%; top: 32%; }
@@ -549,14 +552,14 @@ section { width: 100%; }
   box-shadow: 0 14px 40px rgba(46,56,65,.10); overflow: hidden;
 }
 .upd-head { display: grid; grid-template-columns: 1.4fr 1fr 1.1fr 1.2fr; background: #F8F9FA; border-bottom: 1px solid #E2EAF0;
-  padding: 12px 18px; font-size: 11px; font-weight: 600; color: var(--mid-gray); text-transform:none; letter-spacing:0; }
+  padding: 12px 18px; font-size: 10pt; font-weight: 600; color: var(--mid-gray); text-transform:none; letter-spacing:0; }
 .upd-row { display: grid; grid-template-columns: 1.4fr 1fr 1.1fr 1.2fr; align-items: center;
-  padding: 16px 18px; font-size: 13px; color: var(--deep-blue); }
+  padding: 16px 18px; font-size: 10pt; color: var(--deep-blue); }
 .upd-row + .upd-row { border-top: 1px solid #F0F3F6; }
 .upd-row .bol { font-weight: 600; color: var(--blue); }
 .upd-badge {
   display: inline-flex; align-items: center; gap: 6px; justify-self: start;
-  font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 99px;
+  font-size: 10pt; font-weight: 600; padding: 4px 12px; border-radius: 99px;
   background: #EAF6FF; color: var(--blue);
 }
 .upd-badge.arrived { background: #E8FDF5; color: #10B981; }
@@ -571,13 +574,13 @@ section { width: 100%; }
   position: absolute; right: 30px; bottom: 30px;
   display: flex; align-items: center; gap: 10px;
   background: var(--deep-blue); color: #fff;
-  font-size: 13px; font-weight: 500;
+  font-size: 10pt; font-weight: 500;
   padding: 12px 18px; border-radius: 12px;
   box-shadow: 0 12px 30px rgba(46,56,65,.3);
   opacity: 0; transform: translateY(12px);
 }
 .upd-toast .tk { width: 22px; height: 22px; border-radius: 50%; background: #10B981; color: #fff;
-  display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; }
+  display: flex; align-items: center; justify-content: center; font-size: 10pt; flex-shrink: 0; }
 .flow-stage.active .upd-toast { animation: toastIn 3.4s ease infinite; }
 @keyframes toastIn {
   0%,40% { opacity: 0; transform: translateY(12px); }
@@ -766,14 +769,14 @@ footer {
   gap: 40px;
 }
 .f-brand { margin-bottom: 16px; }
-.f-desc { font-size: 13px; color: rgba(255,255,255,0.32); line-height: 20px; }
+.f-desc { font-size: 10pt; color: rgba(255,255,255,0.32); line-height: 20px; }
 .f-col h4 {
-  font-size: 11px; font-weight: 600;
+  font-size: 10pt; font-weight: 600;
   text-transform:none; letter-spacing:0;
   color: rgba(255,255,255,0.35); margin-bottom: 16px;
 }
 .f-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-.f-links a { font-size: 13px; color: rgba(255,255,255,0.5); text-decoration: none; transition: color .2s; }
+.f-links a { font-size: 10pt; color: rgba(255,255,255,0.5); text-decoration: none; transition: color .2s; }
 .f-links a:hover { color: #fff; }
 .footer-btm {
   max-width: calc(var(--inner-w) + var(--px)*2);
@@ -781,7 +784,7 @@ footer {
   display: flex; justify-content: space-between; align-items: center;
   border-top: 1px solid rgba(255,255,255,0.07); padding-top: 24px;
 }
-.f-copy, .f-parent { font-size: 12px; color: rgba(255,255,255,0.28); }
+.f-copy, .f-parent { font-size: 10pt; color: rgba(255,255,255,0.28); }
 
 /* ── SCROLL ANIMATIONS ── */
 .fade-up {
@@ -830,16 +833,21 @@ footer {
 .case-img img{width:100%;height:100%;object-fit:cover;opacity:1;display:block;transition:transform .6s,opacity .3s}
 .case-card:hover .case-img img{transform:scale(1.05)}
 .case-info{padding:22px 26px;border-top:1px solid #E6ECF0;display:flex;flex-direction:column;gap:7px;flex-shrink:0}
-.case-tag{font-size:10px;font-weight:700;letter-spacing:0;text-transform:none;color:#0092D7}
+.case-tag{font-size:10pt;font-weight:700;letter-spacing:0;text-transform:none;color:#0092D7}
 .case-name{font-size:17px;font-weight:700;color:#121212}
-.case-go{font-size:13px;font-weight:600;color:#6D777F;display:flex;align-items:center;gap:6px;text-decoration:none;transition:color .2s,gap .2s}
+.case-go{font-size:10pt;font-weight:600;color:#6D777F;display:flex;align-items:center;gap:6px;text-decoration:none;transition:color .2s,gap .2s}
 .case-card:hover .case-go{color:#0092D7;gap:10px}
 .cases-right{display:flex;flex-direction:column;gap:20px}
 .cases-right .case-card{flex:1}
 @media (max-width:900px){.works-inner{padding:0 32px}.cases-grid{grid-template-columns:1fr;min-height:0}.works-title{font-size:34px;line-height:44px}}
 </style>
-<link rel="stylesheet" href="../../bct-system.css?v=pad">
-<script src="../../bct-system.js?v=blue" defer></script>
+<link rel="stylesheet" href="../../bct-system.css?v=eyebrow">
+<script src="../../bct-system.js?v=headerbg" defer></script>
+<style>
+  /* opaque bar so page content cannot show through the logo */
+  #bctnav{background:#fff!important}
+  #bctnav.on-dark{background:#0b1220!important}
+</style>
 <style id="bctpage-css">
 /* eshipping — mobile layout */
 @media(max-width:768px){
@@ -871,8 +879,15 @@ footer {
   /* the <br> between "...System" and "Shipment..." forced a line break even
      when there's room for them to share a line - let it wrap naturally and
      restore the space the markup dropped across the removed <br> */
-  .hero-text h1 br{display:none!important}
-  .hero-text h1 span::before{content:" "}
+  .hero-text h1 br{display:block!important}
+  .hero-text h1 .hb2{display:none!important}
+  .hero-text h1 span{display:block}
+  .hero-text h1 span::before{content:none}
+  body.bct-scale .hero-text h1{font-size:34px!important;line-height:1.2!important}
+  @media(max-width:640px){
+    .hero-text h1 .hb2{display:block!important}
+    body.bct-scale .hero-text h1{font-size:24px!important}
+  }
   /* the status pill's text/icon were sized for the desktop dashboard and
      scale 1:1 with its zoom - shrink the source size so it reads smaller
      relative to the box even after zooming, not just clamped to fit it */
@@ -891,6 +906,14 @@ footer {
      - correct regardless of what the parent's box model is doing. */
   .challenge-photo{width:calc(100% + 12vw)!important;max-width:none!important;height:220px!important;margin-left:-6vw!important;margin-right:-6vw!important}
   .challenge-content{padding:0!important;gap:20px!important}
+  .challenge-content h2 .hb-tab{display:inline}
+  @media(max-width:640px){
+    body.bct-scale .challenge-content h2{font-size:24px!important;line-height:1.25!important}
+    .hb-phone{display:inline}
+    .hb-desk{display:none}
+    body.bct-scale h2.app-showcase-title,
+    body.bct-scale h2.sec-title{font-size:22px!important;line-height:1.25!important}
+  }
   .challenge{padding-bottom:56px!important}
 
   /* 3) Seamless: one card, not two - the illustration on top and the step
@@ -929,10 +952,10 @@ footer {
      and got clipped ("Arri...", "In Progr..."). Give columns breathing room
      and let the long values truncate instead of overflowing. */
   .upd-head,.upd-row{grid-template-columns:1.3fr .8fr 1fr 1.1fr!important;gap:6px!important;padding:10px 12px!important}
-  .upd-head{font-size:9px!important}
-  .upd-row{font-size:11px!important}
+  .upd-head{font-size:10pt!important}
+  .upd-row{font-size:10pt!important}
   .upd-row .bol{overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
-  .upd-badge{font-size:10px!important;padding:3px 8px!important;gap:4px!important;white-space:nowrap!important}
+  .upd-badge{font-size:10pt!important;padding:3px 8px!important;gap:4px!important;white-space:nowrap!important}
 
   /* 4) Leveraging AWS Cloud: the 628px visual was pushed off-screen; stack it under
         the title. .sec-title's 64px margin-bottom (tuned for the desktop layout)
@@ -986,7 +1009,7 @@ footer {
     <a href="BCT Taipei Dark.html#process">Process</a>
     <div class="nav-work-wrap" id="navWorkWrap">
       <button class="nav-work-btn" aria-haspopup="true" aria-expanded="false">
-        Case Studies
+        Case studies
         <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="2,4 6,8 10,4"/>
         </svg>
@@ -1001,7 +1024,7 @@ footer {
       </div>
     </div>
   </div>
-  <a href="BCT Taipei Dark.html#cta" class="nav-btn">Contact Us</a>
+  <a href="BCT Taipei Dark.html#cta" class="nav-btn">Contact us</a>
 </nav>
 <nav id="bctnav">
   <div class="bar">
@@ -1017,7 +1040,7 @@ footer {
         </div>
       </div>
       <div class="navdrop">
-        <a class="droptrig" href="../../index.html">Case Studies <svg class="caret" width="11" height="7" viewBox="0 0 11 7" fill="none" aria-hidden="true"><path d="M1 1.3 5.5 5.7 10 1.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="droptrig" href="../../index.html">Case studies <svg class="caret" width="11" height="7" viewBox="0 0 11 7" fill="none" aria-hidden="true"><path d="M1 1.3 5.5 5.7 10 1.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <div class="dropmenu">
           <a href="../middle-platform/" data-tc="商務中台">Middle Platform</a>
           <a href="../drug-review/" data-tc="新藥審查 AI">Drug Review AI</a>
@@ -1038,7 +1061,7 @@ footer {
       </div>
     </div>
     <p class="langsw langsw-nav" data-noi18n aria-label="Language"></p>
-    <a class="cta" href="mailto:taipei-bct@bahwancybertek.com">Contact Us</a>
+    <a class="cta" href="mailto:taipei-bct@bahwancybertek.com">Contact us</a>
   </div>
   <div class="navmenu" aria-hidden="true">
     <a href="../../index.html">Services</a>
@@ -1050,7 +1073,7 @@ footer {
       </div>
     </div>
     <div class="nm-work">
-      <button class="nm-worktrig" aria-expanded="false">Case Studies <svg class="nm-caret" width="16" height="10" viewBox="0 0 11 7" fill="none" aria-hidden="true"><path d="M1 1.3 5.5 5.7 10 1.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="nm-worktrig" aria-expanded="false">Case studies <svg class="nm-caret" width="16" height="10" viewBox="0 0 11 7" fill="none" aria-hidden="true"><path d="M1 1.3 5.5 5.7 10 1.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="nm-sub">
           <a href="../middle-platform/" data-tc="商務中台">Middle Platform</a>
           <a href="../drug-review/" data-tc="新藥審查 AI">Drug Review AI</a>
@@ -1131,7 +1154,7 @@ footer {
     </div>
   </div>
   <div class="hero-text fade-up delay-1">
-    <h1>eShipping Tracking System<br><span>Shipment Management for Efficiency</span></h1>
+    <h1>eShipping Tracking System<br><span>Shipment Management <br class="hb2">for Efficiency</span></h1>
   </div>
 </section>
 
@@ -1142,7 +1165,7 @@ footer {
       <img src="uploads/eshipping/challenge_photo.webp" alt="Shipping containers">
     </div>
     <div class="challenge-content fade-right">
-      <h2>Inefficiencies Cause by the Labor Intensive Processes</h2>
+      <h2>Inefficiencies Cause by the<br class="hb-tab"> Labor Intensive Processes</h2>
       <p>Clients struggled with manually tracking large volumes of shipping documents, which was time-consuming and inefficient. The growing business made the manual approach unsustainable.</p>
     </div>
   </div>
@@ -1151,7 +1174,7 @@ footer {
 <!-- ══ APP SHOWCASE ══ -->
 <section class="app-showcase">
   <div class="app-showcase-inner">
-    <h2 class="app-showcase-title fade-up">Seamless Shipping Information Integration<br>for <span>Effortless Tracking</span></h2>
+    <h2 class="app-showcase-title fade-up">Seamless Shipping <br class="hb-phone">Information Integration <br class="hb-desk">for <span>Effortless Tracking</span></h2>
     <div class="flow-wrap fade-up delay-1">
       <!-- Step navigation -->
       <div class="flow-nav">
@@ -1302,7 +1325,7 @@ footer {
 <!-- ══ SOLUTION ══ -->
 <section class="solution">
   <div class="sec-inner">
-    <h2 class="sec-title fade-up">Leveraging AWS Cloud Technologies to<br>Automate Shipping Management</h2>
+    <h2 class="sec-title fade-up">Leveraging AWS Cloud <br class="hb-phone">Technologies to <br class="hb-desk">Automate <br class="hb-phone">Shipping Management</h2>
     <div class="solution-body">
       <div class="solution-list">
         <div class="sol-item fade-up">
@@ -1344,7 +1367,7 @@ footer {
 <!-- ══ RESULTS ══ -->
 <section class="results">
   <div class="sec-inner">
-    <h2 class="sec-title fade-up">Streamlined Shipment Management and<br>Real-Time Visibility</h2>
+    <h2 class="sec-title fade-up">Streamlined Shipment <br class="hb-phone">Management and <br class="hb-desk"><br class="hb-phone">Real-Time Visibility</h2>
     <div class="results-grid">
 
       <!-- Time-Saving -->
@@ -1390,7 +1413,7 @@ footer {
 <section class="bctworks" id="works">
   <div class="bw-inner">
     <div class="bw-head reveal in"><h2>More case studies</h2>
-      <p class="bw-sub">We design systems and experiences that elevate how people connect, work, and grow.</p></div>
+      <p class="bw-sub">We design systems and experiences that elevate how people connect, work, and&nbsp;grow.</p></div>
     <div class="bw-grid">
       <a class="bw-card" href="../middle-platform/">
         <img src="uploads/card_platform.webp?v=2" alt="Middle Platform" loading="lazy">
@@ -1455,7 +1478,7 @@ footer {
     <div class="f-col"><h4>Company</h4><ul class="f-links">
       <li><a href="BCT Taipei Dark.html#about">About Us</a></li>
       <li><a href="BCT Taipei Dark.html#process">Our Process</a></li>
-      <li><a href="BCT Taipei Dark.html#cases">Case Studies</a></li>
+      <li><a href="BCT Taipei Dark.html#cases">Case studies</a></li>
       <li style="display:none"><a href="#">Careers</a></li>
     </ul></div>
     <div class="f-col"><h4>Contact</h4><ul class="f-links">
@@ -1491,7 +1514,7 @@ document.addEventListener('click', () => {
   navWorkWrap.querySelector('.nav-work-btn').setAttribute('aria-expanded', false);
 });
 
-// Let's Connect — Contact Us opens email
+// Let's Connect — Contact us opens email
 document.querySelector('.btn-grad')?.addEventListener('click', () => {
   window.location.href = 'mailto:hello@bct.com.tw?subject=Project%20Inquiry';
 });

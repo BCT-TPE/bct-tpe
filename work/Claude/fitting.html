@@ -185,8 +185,8 @@
       transform: translateY(-36px);
     }
     .feature-num {
-      font-size: 11px; font-weight: 600; letter-spacing:0;
-      text-transform:none; color: #aaa;
+      font-size: 10pt; font-weight: 600; letter-spacing:0;
+      text-transform:none; color: #5D6673;
       margin-bottom: 18px;
     }
     .sec2-slide h3 {
@@ -204,6 +204,18 @@
       max-width: 560px;
       margin: 0 auto;
     }
+    .sec2-dots { display: flex; justify-content: center; margin: -28px 0; }
+    .sec2-next {
+      display: flex; align-items: center; gap: 8px;
+      min-height: 44px; padding: 0 12px;
+      border: 0; background: transparent; cursor: pointer;
+    }
+    .sec2-next i {
+      width: 8px; height: 8px; border-radius: 99px;
+      background: #c5ccd3; display: block;
+      transition: width .25s ease, background .25s ease;
+    }
+    .sec2-next i.on { width: 22px; background: #121212; }
 
     /* ── iPad visual ── */
     .sec2-visual {
@@ -285,9 +297,9 @@
     }
     .sec3-text { grid-area: text; }
     .sec3-eyebrow {
-      font-size: 12px; font-weight: 600;
+      font-size: 10pt; font-weight: 600;
       letter-spacing:0; text-transform:none;
-      color: #aaa; margin-bottom: 20px;
+      color: #5D6673; margin-bottom: 20px;
     }
     .sec3-title {
       font-size: 36px; font-weight: 700; color: #0a0a12;
@@ -333,7 +345,7 @@
       display: flex; flex-direction: column; justify-content: flex-start;
     }
     .sec4-feature-label {
-      font-size: 12px; font-weight: 600;
+      font-size: 10pt; font-weight: 600;
       letter-spacing:0; text-transform:none;
       color: var(--accent); margin-bottom: 20px;
     }
@@ -505,13 +517,13 @@
       display: flex; flex-direction: column; gap: 7px; flex-shrink: 0;
     }
     .case-tag {
-      font-size: 10px; font-weight: 700;
+      font-size: 10pt; font-weight: 700;
       letter-spacing:0; text-transform:none;
       color: var(--accent);
     }
     .case-name { font-size: 17px; font-weight: 700; color: #fff; }
     .case-go {
-      font-size: 13px; font-weight: 600; color: var(--dim);
+      font-size: 10pt; font-weight: 600; color: var(--dim);
       display: flex; align-items: center; gap: 6px;
       text-decoration: none; transition: color .2s, gap .2s;
     }
@@ -532,15 +544,15 @@
       margin-bottom: 48px;
     }
     .f-brand { margin-bottom: 16px; }
-    .f-desc { font-size: 13px; color: rgba(255,255,255,0.32); line-height: 20px; }
+    .f-desc { font-size: 10pt; color: rgba(255,255,255,0.32); line-height: 20px; }
     .f-col h4 {
-      font-size: 11px; font-weight: 600;
+      font-size: 10pt; font-weight: 600;
       text-transform:none; letter-spacing:0;
       color: rgba(255,255,255,0.35); margin-bottom: 16px;
     }
     .f-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
     .f-links a {
-      font-size: 13px; color: rgba(255,255,255,0.5);
+      font-size: 10pt; color: rgba(255,255,255,0.5);
       text-decoration: none; transition: color .2s;
     }
     .f-links a:hover { color: #fff; }
@@ -549,7 +561,7 @@
       border-top: 1px solid rgba(255,255,255,0.07);
       padding-top: 24px;
     }
-    .f-copy, .f-parent { font-size: 12px; color: rgba(255,255,255,0.28); }
+    .f-copy, .f-parent { font-size: 10pt; color: rgba(255,255,255,0.28); }
 
     /* ── BACK LINK ── */
     .back-to-cases {
@@ -557,7 +569,7 @@
       position: absolute; top: calc(100vh - 60px); left: 50%;
       transform: translateX(-50%);
       z-index: 10;
-      font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.7);
+      font-size: 10pt; font-weight: 500; color: rgba(255,255,255,0.7);
       text-decoration: none;
       transition: color .2s;
     }
@@ -584,8 +596,13 @@
     }
     .reveal.visible { opacity: 1; transform: none; }
   </style>
-<link rel="stylesheet" href="../../bct-system.css?v=pad">
-<script src="../../bct-system.js?v=blue" defer></script>
+<link rel="stylesheet" href="../../bct-system.css?v=eyebrow">
+<script src="../../bct-system.js?v=headerbg" defer></script>
+<style>
+  /* opaque bar so page content cannot show through the logo */
+  #bctnav{background:#04050d!important}
+  #bctnav:not(.on-dark){background:#fff!important}
+</style>
 <style id="bctpage-css">
 /* SEC2 iPad: fill the frame interior with near-black so letterboxing/sub-pixel
    gaps between the frame PNG and the video read as bezel, not white page. */
@@ -595,6 +612,8 @@
 .sec2-slide h3{font-size:36px!important;font-weight:700!important;line-height:1.2!important}
 /* deliver photos: square corners to match the rest of the design language */
 .deliver-img-main,.deliver-img-small,.deliver-img-main img,.deliver-img-small img{border-radius:0!important}
+/* Technology sits on the dark section; the shared grey rule would hide it */
+body .sec4-feature-label{color:var(--accent)!important}
 /* sec4 mockup: cover the wrap's gradient edge (sub-pixel seam showed as a white line) */
 .sec4-ipad-wrap img.ipad-img{height:calc(100% + 2px)!important;width:calc(100% + 2px)!important;margin:-1px!important}
 
@@ -603,7 +622,7 @@
 /* fitting.html — mobile layout fixes (stack / scale / relocate) */
 @media(max-width:768px){
   /* SEC2 body copy calmer */
-  .sec2-slide h3{font-size:30px!important}
+  .sec2-slide h3{font-size:30px!important;text-wrap:balance}
   .sec2-slide p{font-size:16px!important;line-height:1.6!important}
   /* DELIVER: same 6vw gutter as every other section (was stuck at the desktop 80px) */
   .deliver-inner{padding:0 6vw!important}
@@ -661,7 +680,7 @@
     <a href="BCT Taipei Dark.html#process">Process</a>
     <div class="nav-work-wrap" id="navWorkWrap">
       <button class="nav-work-btn" aria-haspopup="true" aria-expanded="false">
-        Case Studies
+        Case studies
         <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="2,4 6,8 10,4"/>
         </svg>
@@ -676,7 +695,7 @@
       </div>
     </div>
   </div>
-  <a href="BCT Taipei Dark.html#cta" class="nav-btn">Contact Us</a>
+  <a href="BCT Taipei Dark.html#cta" class="nav-btn">Contact us</a>
 </nav>
 <nav id="bctnav" class="on-dark">
   <div class="bar">
@@ -692,7 +711,7 @@
         </div>
       </div>
       <div class="navdrop">
-        <a class="droptrig" href="../../index.html">Case Studies <svg class="caret" width="11" height="7" viewBox="0 0 11 7" fill="none" aria-hidden="true"><path d="M1 1.3 5.5 5.7 10 1.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="droptrig" href="../../index.html">Case studies <svg class="caret" width="11" height="7" viewBox="0 0 11 7" fill="none" aria-hidden="true"><path d="M1 1.3 5.5 5.7 10 1.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <div class="dropmenu">
           <a href="../middle-platform/" data-tc="商務中台">Middle Platform</a>
           <a href="../drug-review/" data-tc="新藥審查 AI">Drug Review AI</a>
@@ -713,7 +732,7 @@
       </div>
     </div>
     <p class="langsw langsw-nav" data-noi18n aria-label="Language"></p>
-    <a class="cta" href="mailto:taipei-bct@bahwancybertek.com">Contact Us</a>
+    <a class="cta" href="mailto:taipei-bct@bahwancybertek.com">Contact us</a>
   </div>
   <div class="navmenu" aria-hidden="true">
     <a href="../../index.html">Services</a>
@@ -725,7 +744,7 @@
       </div>
     </div>
     <div class="nm-work">
-      <button class="nm-worktrig" aria-expanded="false">Case Studies <svg class="nm-caret" width="16" height="10" viewBox="0 0 11 7" fill="none" aria-hidden="true"><path d="M1 1.3 5.5 5.7 10 1.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="nm-worktrig" aria-expanded="false">Case studies <svg class="nm-caret" width="16" height="10" viewBox="0 0 11 7" fill="none" aria-hidden="true"><path d="M1 1.3 5.5 5.7 10 1.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="nm-sub">
           <a href="../middle-platform/" data-tc="商務中台">Middle Platform</a>
           <a href="../drug-review/" data-tc="新藥審查 AI">Drug Review AI</a>
@@ -782,6 +801,12 @@
         <h3>No sweat for getting results</h3>
         <p>By using our technology, user data can be quickly integrated and analysed, producing real-time insights and results for more accurate experience.</p>
       </div>
+    </div>
+
+    <div class="sec2-dots">
+      <button type="button" class="sec2-next" aria-label="Screen 1 of 3. Next screen">
+        <i class="on"></i><i></i><i></i>
+      </button>
     </div>
 
     <!-- iPad with videos -->
@@ -894,7 +919,7 @@
 <section class="bctworks" id="works">
   <div class="bw-inner">
     <div class="bw-head reveal in"><h2>More case studies</h2>
-      <p class="bw-sub">We design systems and experiences that elevate how people connect, work, and grow.</p></div>
+      <p class="bw-sub">We design systems and experiences that elevate how people connect, work, and&nbsp;grow.</p></div>
     <div class="bw-grid">
       <a class="bw-card" href="../middle-platform/">
         <img src="uploads/card_platform.webp?v=2" alt="Middle Platform" loading="lazy">
@@ -959,7 +984,7 @@
     <div class="f-col"><h4>Company</h4><ul class="f-links">
       <li><a href="BCT Taipei Dark.html#about">About Us</a></li>
       <li><a href="BCT Taipei Dark.html#process">Our Process</a></li>
-      <li><a href="BCT Taipei Dark.html#cases">Case Studies</a></li>
+      <li><a href="BCT Taipei Dark.html#cases">Case studies</a></li>
       <li style="display:none"><a href="#">Careers</a></li>
     </ul></div>
     <div class="f-col"><h4>Contact</h4><ul class="f-links">
@@ -989,15 +1014,24 @@
     const ipadDevice = document.querySelector('.ipad-device');
     const slides    = Array.from(document.querySelectorAll('.sec2-slide'));
     const videos    = Array.from(document.querySelectorAll('.sec2-video'));
+    const dotBtn   = document.querySelector('.sec2-next');
+    const dotMarks  = Array.from(dotBtn.querySelectorAll('i'));
     let current   = 0;
     let started   = false;
     let advanceTimer = null;
     let run = 0;      // bumped on reset: callbacks from an earlier play bail out
+    let playId = 0;   // bumped on every switch: a click cancels the previous video's advance
     let timers = [];
     const later = (f, ms) => { const r = run; timers.push(setTimeout(() => { if (r === run) f(); }, ms)); };
     const SLIDE_DURATION = 500; // ms — matches CSS transition
 
+    function setDots(idx) {
+      dotMarks.forEach((mark, i) => mark.classList.toggle('on', i === idx));
+      dotBtn.setAttribute('aria-label', 'Screen ' + (idx + 1) + ' of ' + slides.length + '. Next screen');
+    }
+
     function enterSlide(idx) {
+      slides[idx].classList.remove('exit');
       slides[idx].classList.add('active');
     }
 
@@ -1030,8 +1064,10 @@
     }
 
     function switchTo(nextIdx, isFirst) {
+      const token = ++playId;
       const prevIdx = current;
       current = nextIdx;
+      setDots(nextIdx);
 
       if (!isFirst) {
         exitSlide(prevIdx);
@@ -1047,21 +1083,29 @@
       // refuse programmatic playback (low-power / data-saver), where 'ended'
       // never fires and the carousel would stall on 01.
       const v = videos[nextIdx];
-      const r = run;
       const arm = () => {
-        if (r !== run) return;
+        if (token !== playId) return;
         clearTimeout(advanceTimer);
         const ms = (isFinite(v.duration) && v.duration > 0) ? v.duration * 1000 + 1600 : 9000;
-        advanceTimer = setTimeout(() => switchTo((nextIdx + 1) % videos.length, false), ms);
+        advanceTimer = setTimeout(() => { if (token === playId) switchTo((nextIdx + 1) % videos.length, false); }, ms);
       };
       if (isFinite(v.duration) && v.duration > 0) arm();
       else { arm(); v.addEventListener('loadedmetadata', arm, { once: true }); }
       v.addEventListener('ended', () => {
-        if (r !== run) return;
+        if (token !== playId) return;
         clearTimeout(advanceTimer);
         switchTo((nextIdx + 1) % videos.length, false);
       }, { once: true });
     }
+
+    dotBtn.addEventListener('click', () => {
+      if (!started) {
+        started = true;
+        switchTo(0, true);
+        return;
+      }
+      switchTo((current + 1) % slides.length, false);
+    });
 
     // Back to the pre-entrance state: nothing shown, every video stopped at 0
     function reset() {
@@ -1070,6 +1114,7 @@
       videos.forEach(v => { v.classList.remove('active'); v.pause(); v.currentTime = 0; });
       ipadDevice.classList.remove('zoom-enter');
       current = 0; started = false;
+      setDots(0);
     }
 
     // Trigger when sec2 scrolls into view — replays from 01 each time it comes

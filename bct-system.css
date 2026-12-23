@@ -18,7 +18,7 @@
 /* ---- 1. Tokens (from the homepage) ---- */
 :root{
   --bct-blue:#0092D7;
-  --bct-blue-deep:#0042B7;
+  --bct-blue-deep:#0092D7;
   --bct-ink:#1a1a1a;
   --bct-paper:#faf8f5;
   --bct-muted:#5d6673;
@@ -67,21 +67,21 @@
 #bctnav .navdrop.shut .caret,
 #bctnav .navdrop.shut:hover .caret,
 #bctnav .navdrop.shut:focus-within .caret{transform:none}
-#bctnav .dropmenu a{color:#3b4552;font-size:13px;font-weight:500;text-align:left;padding:10px 18px;border-radius:12px;white-space:nowrap;text-decoration:none;transition:color .18s var(--bct-ease),background .18s var(--bct-ease)}
+#bctnav .dropmenu a{color:#3b4552;font-size:10pt;font-weight:500;text-align:left;padding:10px 18px;border-radius:12px;white-space:nowrap;text-decoration:none;transition:color .18s var(--bct-ease),background .18s var(--bct-ease)}
 #bctnav .menu>a,#bctnav .droptrig{position:relative}
 #bctnav .menu>a::after,#bctnav .droptrig::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:2px;background:var(--bct-blue);border-radius:2px;transform:scaleX(0);transform-origin:center;transition:transform .3s var(--bct-ease)}
 #bctnav .menu>a.active::after,#bctnav .droptrig.active::after{transform:scaleX(1)}
 #bctnav .menu>a.active,#bctnav .droptrig.active,#bctnav.on-dark .droptrig.active,#bctnav.on-dark .menu>a.active{color:var(--bct-blue)}
 #bctnav .dropmenu a:hover,#bctnav .dropmenu a.current{color:var(--bct-blue);background:rgba(0,146,215,.08)}
 #bctnav .nm-sub a.current{color:var(--bct-blue);font-weight:600}
-#bctnav .cta{font-size:12.5px;font-weight:700;color:#fff;background:var(--bct-blue);text-decoration:none;padding:7px 15px;border-radius:999px;white-space:nowrap;transition:transform .18s var(--bct-ease),box-shadow .18s var(--bct-ease)}
+#bctnav .cta{font-size:10pt;font-weight:700;color:#fff;background:var(--bct-blue);text-decoration:none;padding:7px 15px;border-radius:999px;white-space:nowrap;transition:transform .18s var(--bct-ease),box-shadow .18s var(--bct-ease)}
 #bctnav .cta:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(0,146,215,.35)}
 #bctnav .navmenu{display:none}
 /* dark-page theme: white bar text/logo */
 #bctnav.on-dark .menu>a,#bctnav.on-dark .droptrig{color:rgba(255,255,255,.82)}
 #bctnav.on-dark .menu>a:hover,#bctnav.on-dark .droptrig:hover{color:#fff}
 #bctnav.on-dark .burger span{background:#fff}
-@media(max-width:760px){
+@media(max-width:900px){
   #bctnav .menu{display:none}
   #bctnav .burger{display:flex}
   #bctnav .bar{justify-content:flex-start}
@@ -124,11 +124,11 @@
   padding:4px 2px;cursor:pointer;letter-spacing:.04em;transition:color .18s var(--bct-ease)}
 .langsw button:hover{color:var(--bct-blue)}
 .langsw button[aria-current="true"]{color:var(--bct-ink)}
-.langsw span{color:#c9c3ba;font-size:12px}
+.langsw span{color:#c9c3ba;font-size:10pt}
 body.bct-dark .langsw button{color:rgba(255,255,255,.55)}
 body.bct-dark .langsw button[aria-current="true"]{color:#fff}
 body.bct-dark .langsw span{color:rgba(255,255,255,.25)}
-@media(max-width:760px){
+@media(max-width:900px){
   #bctnav .langsw-nav{display:none}
   #bctnav .navmenu{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
   #bctnav .langsw-m{justify-content:flex-start;gap:14px;margin:auto 0 0;padding:0;background:none}
@@ -145,7 +145,7 @@ html[lang="zh-Hant"] #bctnav .navmenu{gap:26px}
 /* ---- 3. Shared footer (homepage footer; !important so page footer{} rules can't restyle it) ---- */
 #bctftr{background:var(--bct-paper)!important;border:0!important;border-top:1px solid #e6e1d8!important;
   padding:13px var(--bct-gutter)!important;margin:0!important;text-align:center!important;color:var(--bct-muted)!important;
-  font-size:12.5px!important;line-height:1.6!important;letter-spacing:normal!important;font-weight:400!important;
+  font-size:10pt!important;line-height:1.6!important;letter-spacing:normal!important;font-weight:400!important;
   width:auto!important;max-width:none!important;position:static!important;display:block!important;
   font-family:var(--bct-font)!important}
 #bctftr *{color:inherit!important;font:inherit!important;background:none!important;margin:0!important;padding:0!important}
@@ -166,13 +166,15 @@ body.bct-scale p,body.bct-scale li{font-size:var(--bct-body-size)!important;line
 .bct-body{font-size:var(--bct-body-size)!important;line-height:var(--bct-body-lh)!important;font-weight:400!important;letter-spacing:0!important}
 /* the shared chrome keeps its own sizes regardless of the scale */
 #bctnav .menu>a,#bctnav .droptrig{font-size:14px!important}
-#bctnav .cta{font-size:12.5px!important}
-#bctftr{font-size:12.5px!important}
+#bctnav .cta{font-size:10pt!important}
+#bctftr{font-size:10pt!important}
 
 /* ---- 5b. Eyebrow labels (source of truth: fitting "Design & UX") ---- */
-body .sec3-eyebrow,body .sec4-feature-label,body .sec-label,body p.sec-label,body .features .sec-h2{
-  font-size:12px!important;font-weight:600!important;letter-spacing:0!important;
-  text-transform:none!important;color:#aaa!important}
+body .sec3-eyebrow,body .sec4-feature-label,body .sec-label,body p.sec-label,body .feature-num,body .features .sec-h2{
+  font-weight:600!important;letter-spacing:0!important;
+  text-transform:none!important;color:#5D6673!important}
+body .sec3-eyebrow,body .sec4-feature-label,body .sec-label,body p.sec-label,body .feature-num{font-size:10pt!important}
+small{font-size:max(10pt,.83em)}
 
 /* ---- 6. Mobile safety ---- */
 @media(max-width:768px){
@@ -185,7 +187,7 @@ body .sec3-eyebrow,body .sec4-feature-label,body .sec-label,body p.sec-label,bod
 #bctnav .dropmenu .soon,#bctnav .nm-sub .soon{display:flex;align-items:center;justify-content:space-between;gap:8px;
   cursor:default;pointer-events:none;opacity:.5}
 #bctnav .nm-sub .soon{justify-content:flex-start}
-#bctnav .soon-tag{font-style:normal;font-size:9px;font-weight:700;letter-spacing:0;text-transform:none;
+#bctnav .soon-tag{font-style:normal;font-size:10pt;font-weight:700;letter-spacing:0;text-transform:none;
   padding:2px 7px;border-radius:99px;background:rgba(0,0,0,.08);color:#8a929c;white-space:nowrap}
 #bctnav.on-dark .soon-tag{background:rgba(255,255,255,.12);color:rgba(255,255,255,.6)}
 
@@ -223,8 +225,11 @@ body.bct-dark .bctworks .bw-grid::-webkit-scrollbar-thumb{background:rgba(255,25
 .bctworks .bw-name{font-size:20px;font-weight:700;color:#fff}
 .bctworks .bw-desc{font-size:13.5px;line-height:1.5;color:rgba(255,255,255,.85);margin:0;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:640px){
+  .bctworks .bw-desc{-webkit-line-clamp:3}
+}
 .bctworks .bw-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
-.bctworks .bw-pills span{font-size:11.5px;font-weight:500;color:#fff;white-space:nowrap;
+.bctworks .bw-pills span{font-size:10pt;font-weight:500;color:#fff;white-space:nowrap;
   border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:4px 12px}
 /* theme: section backdrop + card border only (the overlay is image-anchored) */
 body.bct-dark .bctworks{background:#121212}

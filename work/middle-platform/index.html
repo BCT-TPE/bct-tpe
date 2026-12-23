@@ -62,7 +62,7 @@
 /* annotation chips */
 .hero-chip{position:absolute;display:flex;align-items:center;gap:9px;padding:9px 13px 9px 11px;border-radius:12px;
   background:#fff;border:1px solid #eef1f5;
-  box-shadow:0 8px 24px rgba(20,40,60,.10);font-size:13px;font-weight:500;color:#1b2430;white-space:nowrap;transform:translate(-50%,-50%)}
+  box-shadow:0 8px 24px rgba(20,40,60,.10);font-size:10pt;font-weight:500;color:#1b2430;white-space:nowrap;transform:translate(-50%,-50%)}
 .hero-chip i{width:8px;height:8px;border-radius:50%;background:#0092D7;box-shadow:0 0 0 4px rgba(0,146,215,.22)}
 .hero-chip b{font-weight:600}.hero-chip small{color:#6b7684;font-weight:400;margin-left:-2px}
 .hero-chip small::before{content:"·";margin-right:5px;color:#9aa4b0}
@@ -70,7 +70,7 @@
 /* ── copy, fade, card ── */
 .hero-fade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(243,244,246,.9) 0%,rgba(243,244,246,.5) 10%,rgba(243,244,246,0) 20%)}
 .hero-copy{position:absolute;left:80px;top:50%;transform:translateY(-62%);z-index:2;max-width:560px}
-.hero-eyebrow{font-size:12px;font-weight:600;letter-spacing:0;text-transform:none;color:#0042B7;margin-bottom:22px}
+.hero-eyebrow{font-size:10pt;font-weight:600;letter-spacing:0;text-transform:none;color:#0092D7;margin-bottom:22px}
 .hero-title{font-size:40px;font-weight:700;line-height:1.15;letter-spacing:-.02em;color:#121212;margin-bottom:24px;text-shadow:none}
 .hero-title span{display:block;color:#0092D7;background:linear-gradient(135deg,#7DDBF5 0%,#0092D7 45%,#052870 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-right:.08em}
 .hero-sub{font-size:16px;line-height:1.6;color:#6d777f;max-width:34ch}
@@ -126,6 +126,11 @@
       .hero-fade { display: none; }
       .hero-copy { position: static; transform: none; max-width: none; padding: 0 6vw; order: -1; }
       .hero-title { font-size: 34px; }
+      .hero-title span{text-wrap:balance}
+      @media (max-width: 640px) {
+        .hero-title { font-size: 28px; }
+        .sec2 h2, .sec3-title { font-size: 26px; }
+      }
       .hero-sub { font-size: 16px; line-height: 1.6; }
       .hero-stage { position: relative; height: 78vw; margin-top: 8px; overflow: hidden; }
       .scene { height: 140%; top: -16%; left: 50%; right: auto; translate: -64% 0; }
@@ -135,15 +140,15 @@
       .hero-card > div { border: 0; padding: 0; gap: 12px; }
       .hero-ic, .hero-ic img { width: 40px; height: 40px; }
       .hero-card b { font-size: 15px; }
-      .hero-card p { font-size: 13px; }
+      .hero-card p { font-size: 10pt; }
     }
 
     /* ── SEC2: THE CHALLENGE (white, centred, like fitting .sec2) ── */
     .sec2 { background: #fff; padding: 100px 40px 120px; text-align: center; }
     .sec2-inner { max-width: 1100px; margin: 0 auto; }
     .feature-num {
-      font-size: 11px; font-weight: 600; letter-spacing:0; text-transform:none;
-      color: #aaa; margin-bottom: 18px;
+      font-size: 10pt; font-weight: 600; letter-spacing:0; text-transform:none;
+      color: #5D6673; margin-bottom: 18px;
     }
     .sec2 h2 {
       font-size: 36px; font-weight: 700; line-height: 1.2; letter-spacing: -1px;
@@ -157,8 +162,9 @@
 .pc .obj img{max-width:78%;max-height:104px;width:auto;height:auto;transition:transform .6s cubic-bezier(.22,.61,.36,1)}
 .pc:hover .obj img{transform:translateY(-4px) scale(1.02)}
 .pc .txt{padding:22px 24px;display:flex;flex-direction:column;justify-content:center;min-width:0}
-.pc .n{font-size:12px;font-weight:600;letter-spacing:2px;color:#0042B7;margin-bottom:10px}
+.pc .n{font-size:10pt;font-weight:600;letter-spacing:2px;color:#0092D7;margin-bottom:10px}
 .pc h3{font-size:18px;font-weight:600;line-height:1.3;color:#121212;margin-bottom:6px}
+.pc h3.two-lines{max-width:8.4em}
 .pc p{font-size:15px;line-height:1.5;color:#666}
 
 
@@ -175,14 +181,14 @@
     .why-knob { position: absolute; top: 50%; left: var(--x); width: 44px; height: 44px; translate: -50% -50%; border-radius: 50%; background: #fff; box-shadow: 0 6px 20px rgba(20,40,60,.18); display: grid; place-items: center; outline: none; }
     .why-knob:focus-visible { box-shadow: 0 0 0 3px rgba(0,146,215,.35), 0 6px 20px rgba(20,40,60,.18); }
     .why-knob svg { width: 20px; height: 20px; stroke: #1b2430; stroke-width: 1.6; fill: none; }
-    .why-side { position: absolute; top: 2.5%; z-index: 1; padding: 6px 12px; border-radius: 999px; background: #fff; border: 1px solid #eef1f5; box-shadow: 0 4px 14px rgba(20,40,60,.08); font-size: 11px; font-weight: 600; line-height: 1; letter-spacing:0; text-transform:none; transition: opacity .3s; }
+    .why-side { position: absolute; top: 2.5%; z-index: 1; padding: 6px 12px; border-radius: 999px; background: #fff; border: 1px solid #eef1f5; box-shadow: 0 4px 14px rgba(20,40,60,.08); font-size: 10pt; font-weight: 600; line-height: 1; letter-spacing:0; text-transform:none; transition: opacity .3s; }
     .why-side.b { left: 0; color: #8a96a3; } .why-side.a { right: 0; color: #0092D7; }
     /* what each column is: channels, the middle (changes with the slider), regional ERP */
     .why-labs { position: relative; max-width: 760px; height: 40px; margin: 6px auto 0; }
     .why-lab { position: absolute; top: 0; translate: -50% 0; text-align: center; pointer-events: none; white-space: nowrap; transition: opacity .35s; }
     .why-lab.l { left: 18%; } .why-lab.m { left: 50%; } .why-lab.r { left: 82%; }
-    .why-lab b { display: block; font-size: 11px; font-weight: 600; letter-spacing:0; text-transform:none; color: #1b2430; }
-    .why-lab small { display: block; margin-top: 4px; font-size: 12px; color: #6d777f; }
+    .why-lab b { display: block; font-size: 10pt; font-weight: 600; letter-spacing:0; text-transform:none; color: #1b2430; }
+    .why-lab small { display: block; margin-top: 4px; font-size: 10pt; color: #6d777f; }
     .why-lab.mp b { color: #0092D7; }
     .why-labs .why-lab.m { transition: opacity .2s; } .why-labs .why-lab.p2p { transition-delay: .2s; }   /* one fades out before the other fades in */
     .why-labs .why-lab.mp { opacity: 0; } .why-labs.show-after .why-lab.mp { opacity: 1; transition-delay: .2s; } .why-labs.show-after .why-lab.p2p { opacity: 0; transition-delay: 0s; }
@@ -190,9 +196,9 @@
     /* the two lists follow the slider: the side shown more reads brighter */
     .why-lists { display: flex; justify-content: space-between; gap: 48px; max-width: 760px; margin: 16px auto 0; padding-top: 20px; border-top: 1px solid #f0f3f6; }   /* Before starts at the picture's left edge, After ends at its right edge */
     .why-lists > div { transition: opacity .3s; }
-    .why-lists h3 { display: flex; align-items: baseline; gap: 10px; font-size: 12px; font-weight: 600; letter-spacing:0; text-transform:none; color: #8a96a3; margin-bottom: 12px; }
+    .why-lists h3 { display: flex; align-items: baseline; gap: 10px; font-size: 10pt; font-weight: 600; letter-spacing:0; text-transform:none; color: #8a96a3; margin-bottom: 12px; }
     .why-lists h3 b { font-size: 22px; letter-spacing: -.3px; color: #9aa8b6; }
-    .why-lists h3 small { font-size: 12.5px; letter-spacing: 0; text-transform: none; font-weight: 500; color: #6b7684; }
+    .why-lists h3 small { font-size: 10pt; letter-spacing: 0; text-transform: none; font-weight: 500; color: #6b7684; }
     .why-lists .a h3 { color: #0092D7; } .why-lists .a h3 b { color: #0092D7; }
     .why-lists ul { list-style: none; display: grid; gap: 8px; }
     .why-lists li { font-size: 14px; line-height: 1.5; color: #555; display: flex; gap: 10px; }
@@ -200,13 +206,22 @@
     @media (max-width: 900px) {
       .why { padding: 0 6vw 64px; }
       .why-labs { height: 64px; } .why-lab small { white-space: normal; width: 110px; }
-      .why-lab.l small { width: 212px; }   /* one line, so App is not stranded */
+      .why-lab.l small { width: 150px; }   /* "Dealer portal · Stores ·" / "Online · App" */
+      .why-lab.mp small, .why-lab.r small { width: auto; white-space: nowrap; }
+      .why-lab.p2p small { width: 100px; }   /* "Every channel" / "to every ERP" */
       .why-lists { flex-direction: column; gap: 24px; }
       .why-lists > div { opacity: 1 !important; }
     }
     @media (max-width: 580px) {
-      .why-lab.l { left: 14%; }
-      .why-lab.l small { width: 136px; }   /* "Dealer portal · Stores ·" / "Online · App" */
+      .why { padding-left: 12px; padding-right: 12px; }
+      .why-labs { display: grid; grid-template-columns: 146px max-content 90px; justify-content: space-between; column-gap: 4px; height: auto; }
+      .why-lab { position: static; translate: none; white-space: normal; }
+      .why-lab b { white-space: nowrap; }
+      .why-lab.l { grid-column: 1; grid-row: 1; }
+      .why-lab.m { grid-column: 2; grid-row: 1; }
+      .why-lab.r { grid-column: 3; grid-row: 1; }
+      .why-lab.l small { width: 146px; }
+      .why-lab.r small { width: 80px; white-space: normal; }   /* "Legacy ERP" / "or SAP" */
     }
     /* ── S1: the platform cut open (stage is drawn at 880px and scaled to fit) ── */
     .sec3.s1 { padding: 96px 80px 110px; background: #f5f8fb; }   /* .sec3 is declared later; this must win */
@@ -233,14 +248,15 @@
     /* tiers: three dotted boundaries, each tier named at its top-left */
     .s1-tiers { position: absolute; left: 60px; top: 0; bottom: 0; pointer-events: none; }
     .s1-tiers i { position: absolute; left: 0; border-top: 1px dotted #b9c3ce; }   /* each runs in until it meets the figure */
-    .s1-tier { position: absolute; left: 60px; font-size: 11px; font-weight: 600; line-height: 1; letter-spacing:0; text-transform:none; color: #1b2430; }
+    .s1-tier { position: absolute; left: 60px; font-size: 10pt; font-weight: 600; line-height: 1; letter-spacing:0; text-transform:none; color: #1b2430; }
     .s1-tier.mid { color: #0092D7; }
     .s1-tier small.erp + small.erp { margin-top: 10px; }
     .s1-tier small.erp b { display: block; font-weight: 500; color: #4b5560; }   /* quieter than the ERP heading */
-    .s1-tier small { display: block; margin-top: 8px; font-size: 12.5px; line-height: 1.5; font-weight: 400; letter-spacing: 0; text-transform: none; color: #6d777f; }
+    .s1-tier small { display: block; margin-top: 8px; font-size: 10pt; line-height: 1.5; font-weight: 400; letter-spacing: 0; text-transform: none; color: #6d777f; }
     /* services: titles only; hovering one opens its line, pushes the rest down and leaves only its slab lit */
     .s1-note { position: absolute; left: 640px; width: 220px; cursor: default; outline: none; }
-    .s1-note .n { display: inline; margin-right: 8px; font-size: 11.5px; font-weight: 600; letter-spacing: 2px; color: #0042B7; }
+    .s1-stage > .s1-note:nth-last-child(-n+2) { left: 600px; }   /* 03 and 04 sit closer to the chevron */
+    .s1-note .n { display: inline; margin-right: 8px; font-size: 10pt; font-weight: 600; letter-spacing: 2px; color: #0092D7; }
     .s1-note h3 { display: inline; font-size: 16px; font-weight: 600; color: #0a0a12; }
     .s1-note p { position: absolute; left: 0; top: 100%; width: 210px; margin-top: 4px; font-size: 13.5px !important; line-height: 1.5 !important; color: #666; opacity: 0; transform: translateY(-4px); transition: opacity .3s, transform .3s; pointer-events: none; }
     .s1-note.on p { opacity: 1; transform: none; }
@@ -302,12 +318,13 @@
     .d1-head { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; margin-bottom: 32px; }
     .d1-head > p { padding-top: 6px; }
     .d1-head .sec3-title .ln { white-space: nowrap; }
+    .why .d1-head .sec3-title .ln { white-space: nowrap; }
     .d1-fig { position: relative; aspect-ratio: 2400 / 968; }
     .d1-fig img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-    .d1-live { position: absolute; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 7px; background: #fff; border: 1px solid #eef1f5; border-radius: 999px; padding: 6px 12px 6px 10px; font-size: 12px; font-weight: 600; color: #1b2430; box-shadow: 0 8px 20px rgba(20,40,60,.1); white-space: nowrap; }
+    .d1-live { position: absolute; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 7px; background: #fff; border: 1px solid #eef1f5; border-radius: 999px; padding: 6px 12px 6px 10px; font-size: 10pt; font-weight: 600; color: #1b2430; box-shadow: 0 8px 20px rgba(20,40,60,.1); white-space: nowrap; }
     .d1-live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #2cc08b; box-shadow: 0 0 0 3px rgba(44,192,139,.18); }
-    .d1-erp { position: absolute; z-index: 2; transform: translate(-50%, -50%); font-size: 10.5px; font-weight: 600; letter-spacing:0; text-transform:none; white-space: nowrap; text-shadow: 0 0 6px rgba(255,255,255,.9), 0 0 2px rgba(255,255,255,.9); }
-    .d1-erp.old { color: #5c6672; } .d1-erp.new { color: #0042B7; }
+    .d1-erp { position: absolute; z-index: 2; transform: translate(-50%, -50%); font-size: 10pt; font-weight: 600; letter-spacing:0; text-transform:none; white-space: nowrap; text-shadow: 0 0 6px rgba(255,255,255,.9), 0 0 2px rgba(255,255,255,.9); }
+    .d1-erp.old { color: #5c6672; } .d1-erp.new { color: #0092D7; }
     /* the world arc: a half globe over the row; its left foot is legacy ERP, its right foot SAP, and each region sits where its move stands */
     .d1-world { position: relative; margin-top: 120px; }
     .d1-arc { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
@@ -325,20 +342,20 @@
     .d1-pin i { position: absolute; inset: 0; border-radius: 50%; background: #c3ccd6; box-shadow: 0 0 0 4px rgba(195,204,214,.35), 0 0 0 1.5px #fff inset; }
     .d1-pin.sap i { background: #0092D7; box-shadow: 0 0 0 4px rgba(0,146,215,.18); }
     .d1-pin.mid i { background: #7DDBF5; box-shadow: 0 0 0 4px rgba(125,219,245,.25); }
-    .d1-pin b { position: absolute; left: 50%; bottom: calc(100% + 9px); transform: translateX(-50%); font-size: 12px; font-weight: 600; color: #1b2430; background: #fff; border: 1px solid #eef1f5; border-radius: 999px; padding: 4px 10px; box-shadow: 0 6px 16px rgba(20,40,60,.08); white-space: nowrap; }
-    .d1-pin b small { font-weight: 500; color: #8a96a3; margin-left: 5px; font-size: 11.5px; }
-    .d1-pin.sap b small { color: #0042B7; } .d1-pin.mid b small { color: #7DDBF5; }
+    .d1-pin b { position: absolute; left: 50%; bottom: calc(100% + 9px); transform: translateX(-50%); font-size: 10pt; font-weight: 600; color: #1b2430; background: #fff; border: 1px solid #eef1f5; border-radius: 999px; padding: 4px 10px; box-shadow: 0 6px 16px rgba(20,40,60,.08); white-space: nowrap; }
+    .d1-pin b small { font-weight: 500; color: #8a96a3; margin-left: 5px; font-size: 10pt; }
+    .d1-pin.sap b small { color: #0092D7; } .d1-pin.mid b small { color: #7DDBF5; }
     @keyframes d1ping { 0% { box-shadow: 0 0 0 0 rgba(125,219,245,.55); } 100% { box-shadow: 0 0 0 14px rgba(125,219,245,0); } }
     .d1-world .d1-fig { margin-top: 0; }
-    .d1-sub { font-size: 12px; font-weight: 600; letter-spacing:0; text-transform:none; color: #aaa; margin: 64px 0 20px; }
+    .d1-sub { font-size: 10pt; font-weight: 600; letter-spacing:0; text-transform:none; color: #5D6673; margin: 64px 0 20px; }
     .d1-say { font-size: 24px; font-weight: 600; line-height: 1.35; letter-spacing: -.2px; color: #0a0a12; max-width: 760px; margin: -6px 0 28px; }
     .d1 .impact-points { max-width: none; margin: 0; }
     @media (max-width: 900px) {
       .d1 { padding: 56px 6vw 64px; }
       .d1-head { grid-template-columns: minmax(0, 1fr); gap: 16px; }
       .d1-head .sec3-title .ln { white-space: normal; }
-      .d1-live { font-size: 9.5px; padding: 3px 7px 3px 6px; gap: 4px; } .d1-live::before { width: 5px; height: 5px; }
-      .d1-pin b { font-size: 10px; padding: 3px 7px; } .d1-pin b small { display: none; }
+      .d1-live { font-size: 10pt; padding: 3px 7px 3px 6px; gap: 4px; } .d1-live::before { width: 5px; height: 5px; }
+      .d1-pin b { font-size: 10pt; padding: 3px 7px; } .d1-pin b small { display: none; }
       .d1-sub { margin-top: 48px; }
     }
     /* ── SEC3: THE SOLUTION (like fitting .sec3: text 1fr / visual 2fr) ── */
@@ -347,7 +364,7 @@
       max-width: 1280px; margin: 0 auto;
       display: grid; grid-template-columns: 1fr 2fr; column-gap: 80px; row-gap: 72px; align-items: center;
     }
-    .sec3-eyebrow { font-size: 12px; font-weight: 600; letter-spacing:0; text-transform:none; color: #aaa; margin-bottom: 20px; }
+    .sec3-eyebrow { font-size: 10pt; font-weight: 600; letter-spacing:0; text-transform:none; color: #5D6673; margin-bottom: 20px; }
     .sec3-title { font-size: 36px; font-weight: 700; color: #0a0a12; line-height: 1.2; margin-bottom: 20px; }
     .sec3-body { font-size: 16px; color: #555; line-height: 1.75; letter-spacing: -0.1px; }
     .sec3-img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
@@ -362,7 +379,7 @@
     .sec4-img { position: relative; overflow: hidden; }
     .sec4-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .sec4-right-col { padding: 100px 80px 80px 60px; display: flex; flex-direction: column; justify-content: center; }
-    .sec4-feature-label { font-size: 12px; font-weight: 600; letter-spacing:0; text-transform:none; color: var(--accent); margin-bottom: 20px; }
+    .sec4-feature-label { font-size: 10pt; font-weight: 600; letter-spacing:0; text-transform:none; color: var(--accent); margin-bottom: 20px; }
     .sec4-title { font-size: 28px; font-weight: 500; color: var(--accent); line-height: 44px; letter-spacing: 0.28px; margin-bottom: 24px; }
     .sec4-body { font-size: var(--bct-body-size, 16px); font-weight: 400; color: #fff; line-height: var(--bct-body-lh, 1.6); letter-spacing: 0; }
     .sec4-body + .sec4-body { margin-top: 24px; color: rgba(255,255,255,.72); }
@@ -395,7 +412,12 @@
     }
     @media (max-width: 768px) {
       .sec2 { padding: 64px 6vw; }
-      .sec2 h2, .sec3-title { font-size: 30px; line-height: 1.15; }
+      .pc .obj { flex: 0 0 96px; min-width: 96px; }
+      .pc .txt { padding: 18px 16px; }
+      .pc h3:not(.two-lines) { white-space: nowrap; }
+      .pc .txt { flex: 1 0 180px; padding: 20px 16px; }
+      .sec2 h2, .sec3-title { font-size: 30px; line-height: 1.15; text-wrap: balance; }
+      .pc h3, .s1 b { text-wrap: balance; white-space: nowrap; }
       .sec2-lede { font-size: 16px; line-height: 1.6; }
       .pain-grid { grid-template-columns: 1fr; gap: 32px; margin-top: 44px; }
         .sec3 { padding: 0 6vw 64px; }
@@ -413,12 +435,12 @@
       .deliver-close { font-size: 16px; line-height: 1.7; margin-top: 36px; }
     }
   </style>
-<link rel="stylesheet" href="../../bct-system.css?v=pad">
+<link rel="stylesheet" href="../../bct-system.css?v=eyebrow">
 <style>
-  /* header sits on the hero; keep the same canvas colour, including while scrolling */
+  /* header colour follows the screen behind it; this is the hero canvas before script runs */
   #bctnav{background:#f3f4f6!important}
 </style>
-<script src="../../bct-system.js?v=blue" defer></script>
+<script src="../../bct-system.js?v=headerbg" defer></script>
 </head>
 <body class="bct-dark">
 
@@ -436,7 +458,7 @@
         </div>
       </div>
       <div class="navdrop">
-        <a class="droptrig" href="../../index.html">Case Studies <svg class="caret" width="11" height="7" viewBox="0 0 11 7" fill="none" aria-hidden="true"><path d="M1 1.3 5.5 5.7 10 1.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="droptrig" href="../../index.html">Case studies <svg class="caret" width="11" height="7" viewBox="0 0 11 7" fill="none" aria-hidden="true"><path d="M1 1.3 5.5 5.7 10 1.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <div class="dropmenu">
           <a href="./" data-tc="商務中台">Middle Platform</a>
           <a href="../drug-review/" data-tc="新藥審查 AI">Drug Review AI</a>
@@ -457,7 +479,7 @@
       </div>
     </div>
     <p class="langsw langsw-nav" data-noi18n aria-label="Language"></p>
-    <a class="cta" href="mailto:taipei-bct@bahwancybertek.com">Contact Us</a>
+    <a class="cta" href="mailto:taipei-bct@bahwancybertek.com">Contact us</a>
   </div>
   <div class="navmenu" aria-hidden="true">
     <a href="../../index.html">Services</a>
@@ -469,7 +491,7 @@
       </div>
     </div>
     <div class="nm-work">
-      <button class="nm-worktrig" aria-expanded="false">Case Studies <svg class="nm-caret" width="16" height="10" viewBox="0 0 11 7" fill="none" aria-hidden="true"><path d="M1 1.3 5.5 5.7 10 1.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="nm-worktrig" aria-expanded="false">Case studies <svg class="nm-caret" width="16" height="10" viewBox="0 0 11 7" fill="none" aria-hidden="true"><path d="M1 1.3 5.5 5.7 10 1.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="nm-sub">
           <a href="./" data-tc="商務中台">Middle Platform</a>
           <a href="../drug-review/" data-tc="新藥審查 AI">Drug Review AI</a>
@@ -560,7 +582,7 @@
       </div>
       <div class="pc reveal">
         <div class="obj"><img src="img/ch-apart.webp" alt="Three glass vaults fed by one shared line, each sealed off from the others." loading="lazy" decoding="async"></div>
-        <div class="txt"><h3 data-tc="資料必須隔離">Data that must stay apart</h3><p data-tc="共用服務，但各市場的商業資料必須嚴格分開。">Shared services, but each market's data has to stay strictly apart.</p></div>
+        <div class="txt"><h3 class="two-lines" data-tc="資料必須隔離">Data that must stay apart</h3><p data-tc="共用服務，但各市場的商業資料必須嚴格分開。">Shared services, but each market's data has to stay strictly apart.</p></div>
       </div>
     </div>
   </div>
@@ -572,7 +594,7 @@
   <div class="why-inner">
     <div class="sec3-eyebrow reveal" data-tc="為什麼需要中台">Why a middle platform</div>
     <div class="d1-head reveal">
-      <div><h2 class="sec3-title"><span class="ln" data-tc="沒有中台，">Without one, every channel</span><span class="ln" data-tc="每個通路都得接上每套 ERP。">wires into every ERP.</span></h2></div>
+      <div><h2 class="sec3-title"><span class="ln" data-tc="沒有中台，">Without one,</span><span class="ln" data-tc="每個通路">every channel</span><span class="ln" data-tc="都得接上每套 ERP。">wires into every ERP.</span></h2></div>
       <p class="sec3-body bct-body" data-tc="每個前台都得各自接上每一區的 ERP，區域一換系統就得重做。中台把這張網收成一層共用服務。">Every front end wired into every region's ERP and redid it when a region moved. The middle platform turns that web into one shared layer.</p>
     </div>
     <div class="why-cmp reveal" id="whyCmp">
@@ -673,7 +695,7 @@
 <section class="bctworks" id="works">
   <div class="bw-inner">
     <div class="bw-head reveal in"><h2>More case studies</h2>
-      <p class="bw-sub">We design systems and experiences that elevate how people connect, work, and grow.</p></div>
+      <p class="bw-sub">We design systems and experiences that elevate how people connect, work, and&nbsp;grow.</p></div>
     <div class="bw-grid">
       <a class="bw-card" href="../drug-review/">
         <img src="../Claude/uploads/card_drugreview.webp?v=2" alt="Drug Review AI" loading="lazy">
