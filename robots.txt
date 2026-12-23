@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tpe.bahwancybertek.com/sitemap.xml

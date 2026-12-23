@@ -4,6 +4,15 @@
 
 ## 2026-12-23
 
+SEO
+
+- 每一頁都有自己的標題、描述和標準網址（canonical）。案例頁標題統一成「名稱 · Case Study | BCT Taipei」。
+- 新增 `sitemap.xml` 和 `robots.txt`。之後新增頁面時，網址也要加進 `sitemap.xml`。
+- 首頁加上公司結構化資料，其他頁加上麵包屑結構化資料。
+- 首頁和 `/life/` 的預設語言標記改成英文，和實際顯示的內容一致。
+- `clay-world-b.html` 和 `work/Claude/BCT Taipei Dark.html` 不再讓搜尋引擎收錄。
+- 刪掉 6 個案例頁裡看不見的舊頁尾，裡面是舊信箱和失效連結。
+
 服務卡
 
 - 桌機「Let's take it」後面的小卡會在字型載入後重新對準句子裡的位置，不再壓到 from。
