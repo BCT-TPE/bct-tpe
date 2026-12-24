@@ -5,7 +5,7 @@ Tokens live in the homepage `:root` and in `bct-system.css`.
 
 Out of this check:
 
-- NOVA (`work/Claude/BCT Taipei Dark.html`) keeps its own type. Its nav blue is BCT Blue.
+- NOVA (`work/BCT Taipei Dark.html`) keeps its own type. Its nav blue is BCT Blue.
 - Design Team (`design/index.html`) uses Poppins and the shared blue. Its page art keeps its own colours.
 - Drug Review AI, Dynamic Cycling Fit, and FLIR keep their own palettes. Drug Review's content blue stays `#0A7BC4`.
 - Clay service-card photographs stay the original clay images. Their field colours are part of the photo, not UI colour.
