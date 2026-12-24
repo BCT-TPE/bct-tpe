@@ -1,0 +1,7 @@
+{
+  "name": "bct-tpe",
+  "private": true,
+  "scripts": {
+    "deploy": "scripts/deploy-s3.sh"
+  }
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Usage: scripts/deploy-s3.sh [--dry-run]
+# Usage: npm run deploy [-- --dry-run]
 # Publishes origin/release to production, whichever branch is checked out.
 # Reads S3_BUCKET, CLOUDFRONT_DISTRIBUTION_ID and SITE_URL from the environment, or from .env.deploy.
 set -euo pipefail
@@ -14,11 +14,13 @@ fi
 : "${SITE_URL:?SITE_URL is required}"
 
 dry_run=false
-case "${1:-}" in
+case "$*" in
   '') ;;
   --dry-run) dry_run=true ;;
-  *) echo "Unknown option: $1 (only --dry-run is supported)" >&2; exit 2 ;;
+  *) echo "Unknown option: $* (only --dry-run is supported)" >&2; exit 2 ;;
 esac
+# "npm run deploy --dry-run", without "--", keeps the flag for npm and passes nothing to this script.
+if [ "${npm_config_dry_run:-}" = true ]; then dry_run=true; fi
 
 s3() {
   if "$dry_run"; then aws s3 "$@" --dryrun; else aws s3 "$@" --no-progress; fi
@@ -29,20 +31,22 @@ if ! aws sts get-caller-identity >/dev/null; then
   exit 1
 fi
 
-git fetch --quiet origin release
-version=$(git log -1 --format='%h %s' FETCH_HEAD)
+# The full ref name skips a tag called release. The commit is fixed here, so a later fetch cannot swap it.
+git fetch --quiet origin +refs/heads/release:refs/remotes/origin/release
+commit=$(git rev-parse --verify refs/remotes/origin/release)
+version=$(git log -1 --format='%h %s' "$commit")
 
 site=$(mktemp -d)
 live=$(mktemp)
 trap 'rm -rf "$site" "$live"' EXIT
 
 # Only committed files of release go out, never anything lying around in this folder.
-git archive FETCH_HEAD | tar -x -C "$site"
-rm -rf "$site/motion" "$site/scripts"
+git archive "$commit" | tar -x -C "$site"
+rm -rf "$site/motion" "$site/scripts" "$site/package.json"
 find "$site" -mindepth 1 -name '.*' -prune -exec rm -rf {} +
 find "$site" -name '*.md' -delete
 
-# The last step deletes whatever release does not have. Refuse a broken release and another site's bucket.
+# The last step deletes whatever release does not have, so first check that the bucket holds this site.
 canonical=$(grep -o 'rel="canonical" href="[^"]*"' "$site/index.html" || true)
 if [ -z "$canonical" ] || ! aws s3 cp "s3://$S3_BUCKET/index.html" - | grep -F "$canonical" >/dev/null; then
   echo "index.html in release and in s3://$S3_BUCKET must have the same canonical URL. Nothing was uploaded." >&2
